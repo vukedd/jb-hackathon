@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import type { QuestionSet } from '../../core/api/api.models';
 import {
   ANSWER_MS,
-  CLIMB_MS,
+  CARD_MS,
   FACEPLANT_MS,
   INTRO_MS,
   NERVOUS_AT_MS,
@@ -12,6 +12,7 @@ import {
   READ_MS,
   RESOLVED_MS,
   THANK_YOU_MS,
+  climbMsFor,
 } from '../../core/config/game.config';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
 import { OutboxService } from '../../core/sync/outbox.service';
@@ -88,12 +89,20 @@ export class GameEngine implements OnDestroy {
     const d = this.deadline();
     return d === null ? 0 : Math.max(0, d - this.now());
   });
-  readonly phaseTotalMs = computed(() => PHASE_DURATION[this.phase()] ?? 0);
+  readonly phaseTotalMs = computed(() => {
+    const d = this.deadline();
+    return d === null ? 0 : d - this.phaseStartedAt();
+  });
+  /** How long Kodee travels for the answer just accepted (longer trips take longer); 0 otherwise. */
+  readonly climbMs = computed(() => {
+    const r = this.lastResult();
+    return r?.tier ? climbMsFor(r.meters) : 0;
+  });
   /** True once Kodee has finished climbing (accepted) or straight away (timeout). */
   readonly showResultCard = computed(
     () =>
       this.phase() === 'resolved' &&
-      (this.resolvedOutcome() === 'timeout' || this.now() - this.phaseStartedAt() >= CLIMB_MS),
+      (this.resolvedOutcome() === 'timeout' || this.now() - this.phaseStartedAt() >= this.climbMs()),
   );
 
   readonly kodeeState = computed<KodeeState>(() => {
@@ -113,7 +122,7 @@ export class GameEngine implements OnDestroy {
       }
       case 'resolved':
         if (this.resolvedOutcome() === 'timeout') return 'disappointed';
-        return this.now() - this.phaseStartedAt() < CLIMB_MS ? 'climbing' : 'celebrating';
+        return this.now() - this.phaseStartedAt() < this.climbMs() ? 'climbing' : 'celebrating';
       default:
         return 'celebrating';
     }
@@ -180,7 +189,8 @@ export class GameEngine implements OnDestroy {
     this.resolvedOutcome.set('accepted');
     this.lastOutcome.set('accepted');
     this.lastWrong.set(null);
-    this.enter('resolved', t);
+    // The card's reading time starts when Kodee arrives, so long trips don't eat into it.
+    this.enter('resolved', t, climbMsFor(result.meters) + CARD_MS);
     return 'accepted';
   }
 
@@ -257,10 +267,9 @@ export class GameEngine implements OnDestroy {
     }
   }
 
-  private enter(phase: Phase, at: number): void {
+  private enter(phase: Phase, at: number, duration = PHASE_DURATION[phase]): void {
     this.phase.set(phase);
     this.phaseStartedAt.set(at);
-    const duration = PHASE_DURATION[phase];
     this.deadline.set(duration === undefined ? null : at + duration);
   }
 

@@ -2,7 +2,7 @@ import { Component, computed, inject, isDevMode, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TIER_KEYS } from '../../core/api/api.models';
 import { SoundEffectsService } from '../../core/audio/sound-effects.service';
-import { CLIMB_MS, QUESTIONS_PER_SESSION } from '../../core/config/game.config';
+import { QUESTIONS_PER_SESSION, climbMsFor } from '../../core/config/game.config';
 import { LeaderboardRepository } from '../../core/leaderboard/leaderboard.repository';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
 import { AppUpdateService } from '../../core/sync/app-update.service';
@@ -32,7 +32,7 @@ export class Home {
   protected readonly kodeeStates = KODEE_STATES;
   protected readonly demoMeters = signal(0);
   protected readonly demoState = signal<KodeeState>('idle');
-  protected readonly travelMs = CLIMB_MS;
+  protected readonly travelMs = signal(0);
   /** Kodee waits in Belgrade (the design controls move him along the trip). */
   protected readonly demoKodee = computed(() => ({ username: '', meters: this.demoMeters() }));
 
@@ -48,9 +48,11 @@ export class Home {
   }
 
   protected demoClimb(meters: number): void {
+    const ms = climbMsFor(meters);
+    this.travelMs.set(ms);
     this.demoState.set('climbing');
     this.demoMeters.update((m) => m + meters);
-    setTimeout(() => this.demoState.set('celebrating'), 1200);
+    setTimeout(() => this.demoState.set('celebrating'), ms);
   }
 
   protected demoReset(): void {

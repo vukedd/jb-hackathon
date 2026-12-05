@@ -17,46 +17,55 @@
     <image href="/map/world.svg" x="0" y="0" [attr.width]="mapWidth" [attr.height]="mapHeight" />
     <image href="/map/world.svg" [attr.x]="mapWidth" y="0" [attr.width]="mapWidth" [attr.height]="mapHeight" />
 
-    <path class="route" [attr.d]="route" [attr.stroke-width]="unit() * 0.35"
-      [attr.stroke-dasharray]="unit() * 1.2 + ' ' + unit() * 0.9" />
+    <path class="route" [attr.d]="route" [attr.stroke-width]="officeUnit() * 0.35"
+      [attr.stroke-dasharray]="officeUnit() * 1.2 + ' ' + officeUnit() * 0.9" />
     @if (travelled(); as t) {
-      <path class="travelled" [attr.d]="t" [attr.stroke-width]="unit() * 0.6" />
+      <path class="travelled" [attr.d]="t" [attr.stroke-width]="officeUnit() * 0.6" />
     }
 
     @for (o of offices(); track o.key) {
       <g class="office" [class.reached]="o.reached" [class.start]="o.km === 0">
         <title>{{ o.city }}, {{ o.country }} · {{ o.role }} · {{ o.km }} km · {{ o.sprite.name }}</title>
-        <g [attr.transform]="o.transform">
-          <g class="building">
-            @for (l of o.sprite.layers; track l.cls) {
-              <path [class]="l.cls" [attr.d]="l.d" />
-            }
+        @if (o.dot) {
+          <circle class="office-dot" [attr.cx]="o.x" [attr.cy]="o.y" [attr.r]="o.dotR" [attr.stroke-width]="o.dotR * 0.5" />
+        } @else {
+          <g [attr.transform]="o.transform">
+            <g class="building">
+              @for (l of o.sprite.layers; track l.cls) {
+                <path [class]="l.cls" [attr.d]="l.d" />
+              }
+            </g>
           </g>
-        </g>
-        <text [attr.x]="o.x + unit() * (o.labelSide === 'left' ? -1.6 : o.labelSide === 'right' ? 1.6 : 0)"
-          [attr.y]="o.y + unit() * (o.labelSide ? 0.8 : 3.6)"
-          [attr.text-anchor]="o.labelSide === 'left' ? 'end' : o.labelSide === 'right' ? 'start' : 'middle'"
-          [attr.font-size]="unit() * 2.3"
-          [attr.stroke-width]="unit() * 0.6">{{ o.city }}</text>
+        }
+        @if (!o.hidden) {
+          <text [attr.x]="o.lx" [attr.y]="o.ly" [attr.text-anchor]="o.anchor"
+            [attr.font-size]="officeUnit() * 2.3"
+            [attr.stroke-width]="officeUnit() * 0.6">{{ o.city }}</text>
+        }
       </g>
     }
 
     @for (p of pins(); track p.key) {
       <g class="player" [class.passed]="p.passed">
         <title>{{ p.label }} · {{ p.meters }} km</title>
-        <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="unit() * 0.9" [attr.stroke-width]="unit() * 0.3" />
-        <text [attr.x]="p.lx" [attr.y]="p.ly" [attr.text-anchor]="p.anchor" [attr.font-size]="unit() * 2"
-          [attr.stroke-width]="unit() * 0.55">{{ p.passed ? '✔' : '⚑' }} {{ p.label }}</text>
+        @if (zoomedOut()) {
+          <!-- Zoomed far out: other players are small dots only (names are in the top 5 / the tooltip). -->
+          <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="officeUnit() * 0.5" [attr.stroke-width]="officeUnit() * 0.2" />
+        } @else {
+          <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="officeUnit() * 0.9" [attr.stroke-width]="officeUnit() * 0.3" />
+          <text [attr.x]="p.lx" [attr.y]="p.ly" [attr.text-anchor]="p.anchor" [attr.font-size]="officeUnit() * 2"
+            [attr.stroke-width]="officeUnit() * 0.55">{{ p.passed ? '✔' : '⚑' }} {{ p.label }}</text>
+        }
       </g>
     }
 
     @if (mePoint(); as m) {
-      <circle class="me-dot" [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="unit() * 1.1" [attr.stroke-width]="unit() * 0.4" />
+      <circle class="me-dot" [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="officeUnit() * 1.1" [attr.stroke-width]="officeUnit() * 0.4" />
     }
   </svg>
 
   @if (kodeeAt(); as k) {
-    <div class="kodee" [class.at-office]="k.atOffice" [style.left.%]="k.left" [style.top.%]="k.top">
+    <div class="kodee" [class.at-office]="k.atOffice" [style.left.%]="k.left" [style.top.%]="k.top" [style.--kodee-size.px]="kodeeSize()">
       <app-kodee [state]="kodeeState()" />
       @if (me()!.username) {
         <span class="me-label">{{ me()!.username }}</span>

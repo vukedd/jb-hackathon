@@ -1,5 +1,5 @@
 import { Component, computed, input, linkedSignal } from '@angular/core';
-import { CLIMB_EASING, CLIMB_MS, METERS_PER_RUNG } from '../../core/config/game.config';
+import { CLIMB_EASING, CLIMB_MS_MIN, METERS_PER_RUNG } from '../../core/config/game.config';
 import type { KodeeState } from '../../game/engine/game.models';
 import { type Rival, overtakes } from '../../game/scoring/overtakes';
 import { careerLevels } from '../../game/scoring/scoring';
@@ -54,7 +54,7 @@ const LAYERS = careerLevels().map((level, i, all) => ({
 export class Ladder {
   readonly meters = input(0);
   readonly kodeeState = input<KodeeState>('idle');
-  readonly climbMs = input(CLIMB_MS);
+  readonly climbMs = input(CLIMB_MS_MIN);
   /** Other players' runs, drawn as flags on the ladder (Krillion-style). */
   readonly rivals = input<readonly Rival[]>([]);
 
