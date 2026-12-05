@@ -3,10 +3,6 @@
     <p class="eyebrow">// staff only</p>
     <h1 class="heading">Tablet setup</h1>
 
-    @if (settings.keyInvalid()) {
-      <p class="badge-error" role="alert">Device key invalid: the server answered 401. Syncing is paused.</p>
-    }
-
     <form class="form" (submit)="save($event)">
       <label>
         <span>Server URL <small>(blank = same origin)</small></span>
@@ -18,18 +14,6 @@
           spellcheck="false"
           [value]="serverUrl()"
           (input)="serverUrl.set(value($event))"
-        />
-      </label>
-      <label>
-        <span>Device key</span>
-        <input
-          class="input"
-          type="text"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          [value]="deviceKey()"
-          (input)="deviceKey.set(value($event))"
         />
       </label>
       <div class="actions">

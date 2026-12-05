@@ -3,7 +3,7 @@
 # Build from the REPOSITORY ROOT (the image needs content/ and contract/ too):
 #   docker build -f backend/Dockerfile -t jetbrillion .
 # Run:
-#   docker run -p 8080:8080 -e DEVICE_KEYS=tablet1,tablet2 -v jetbrillion-data:/data jetbrillion
+#   docker run -p 8080:8080 -v jetbrillion-data:/data jetbrillion
 
 FROM golang:1.26-alpine AS build
 WORKDIR /src/backend

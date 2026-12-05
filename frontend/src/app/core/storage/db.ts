@@ -33,7 +33,6 @@ export interface DeadLetterEntry extends OutboxEntry {
 
 export interface DeviceSettingsValue {
   readonly serverUrl: string;
-  readonly deviceKey: string;
 }
 
 export interface StoreValues {

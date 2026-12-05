@@ -2,7 +2,6 @@ package config
 
 import (
 	"log/slog"
-	"slices"
 	"strings"
 	"testing"
 )
@@ -12,7 +11,7 @@ func env(m map[string]string) func(string) string {
 }
 
 func TestLoadDefaults(t *testing.T) {
-	cfg, err := Load(env(map[string]string{"DEVICE_KEYS": "tablet1"}))
+	cfg, err := Load(env(map[string]string{}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +40,6 @@ func TestLoadOverrides(t *testing.T) {
 		"PORT":               "9000",
 		"CONTENT_DIR":        "/srv/content",
 		"DB_DSN":             "file::memory:",
-		"DEVICE_KEYS":        " a , b,,c ",
 		"ADMIN_KEY":          "secret",
 		"TIMEZONE":           "UTC",
 		"STATIC_DIR":         "/srv/www",
@@ -60,9 +58,6 @@ func TestLoadOverrides(t *testing.T) {
 	if cfg.Blocklist != "/etc/blocklist.json" || cfg.LogLevel != slog.LevelDebug {
 		t.Errorf("Blocklist = %q, LogLevel = %v", cfg.Blocklist, cfg.LogLevel)
 	}
-	if !slices.Equal(cfg.DeviceKeys, []string{"a", "b", "c"}) {
-		t.Errorf("DeviceKeys = %q, want [a b c] (trimmed, empty entries dropped)", cfg.DeviceKeys)
-	}
 }
 
 func TestLoadErrors(t *testing.T) {
@@ -71,12 +66,10 @@ func TestLoadErrors(t *testing.T) {
 		env     map[string]string
 		wantErr string
 	}{
-		{"missing device keys", map[string]string{}, "DEVICE_KEYS"},
-		{"only blank device keys", map[string]string{"DEVICE_KEYS": " , ,"}, "DEVICE_KEYS"},
-		{"bad port", map[string]string{"DEVICE_KEYS": "k", "PORT": "abc"}, "PORT"},
-		{"port out of range", map[string]string{"DEVICE_KEYS": "k", "PORT": "70000"}, "PORT"},
-		{"bad timezone", map[string]string{"DEVICE_KEYS": "k", "TIMEZONE": "Mars/Olympus"}, "TIMEZONE"},
-		{"bad log level", map[string]string{"DEVICE_KEYS": "k", "LOG_LEVEL": "loud"}, "LOG_LEVEL"},
+		{"bad port", map[string]string{"PORT": "abc"}, "PORT"},
+		{"port out of range", map[string]string{"PORT": "70000"}, "PORT"},
+		{"bad timezone", map[string]string{"TIMEZONE": "Mars/Olympus"}, "TIMEZONE"},
+		{"bad log level", map[string]string{"LOG_LEVEL": "loud"}, "LOG_LEVEL"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

@@ -1,7 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { ApiClient, ApiError } from '../api/api.client';
+import { ApiClient } from '../api/api.client';
 import type { Tier } from '../api/api.models';
-import { DeviceSettings } from '../config/device-settings';
 import { FALLBACK_TIERS, PREFETCH_DAYS } from '../config/game.config';
 import { AppStorage, type CachedQuestionSet } from '../storage/db';
 import { CLOCK } from '../../game/engine/clock';
@@ -25,7 +24,6 @@ export function chooseSet<T extends { date: string }>(sets: readonly T[], today:
 export class QuestionSetRepository {
   private readonly storage = inject(AppStorage);
   private readonly api = inject(ApiClient);
-  private readonly settings = inject(DeviceSettings);
   private readonly clock = inject(CLOCK);
 
   readonly sets = signal<readonly CachedQuestionSet[]>([]);
@@ -59,7 +57,6 @@ export class QuestionSetRepository {
       this.lastError.set(null);
       return true;
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) this.settings.keyInvalid.set(true);
       this.lastError.set(err instanceof Error ? err.message : String(err));
       return false;
     }

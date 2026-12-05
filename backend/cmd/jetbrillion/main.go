@@ -76,7 +76,7 @@ func contentRules() content.Rules {
 }
 
 // envOr reads one variable for the operator commands, which must work
-// without the full server config (no DEVICE_KEYS needed).
+// without the full server config.
 func envOr(key, def string) string {
 	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
 		return v
@@ -224,7 +224,6 @@ func serve() error {
 		Handler: httpapi.NewRouter(httpapi.Deps{
 			Content:    lib,
 			Sessions:   session.NewService(lib, st).WithBlocklist(blocklist),
-			DeviceKeys: cfg.DeviceKeys,
 			AdminKey:   cfg.AdminKey,
 			Location:   cfg.Location,
 			Static:     static,

@@ -92,8 +92,6 @@ export const mockBackendInterceptor: HttpInterceptorFn = (req, next) => {
 
   if (path === '/healthz') return json(200, { status: 'ok' });
 
-  if (!req.headers.get('X-Device-Key')) return fail(req, 401, 'unauthorized', 'missing device key');
-
   const today = new Date().toISOString().slice(0, 10);
 
   if (req.method === 'GET' && path === '/api/v1/question-sets') {

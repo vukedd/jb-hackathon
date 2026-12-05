@@ -3,7 +3,7 @@
 # secure contexts (plan §2.3).
 #
 #   cd backend/deploy
-#   cp .env.example .env      # then set real keys
+#   cp .env.example .env      # then set ADMIN_KEY and SITE_ADDRESS
 #   docker compose up -d --build
 #
 # Operator commands run inside the app container, e.g.:
@@ -16,7 +16,6 @@ services:
       context: ../..
       dockerfile: backend/Dockerfile
     environment:
-      DEVICE_KEYS: ${DEVICE_KEYS:?set DEVICE_KEYS in deploy/.env}
       ADMIN_KEY: ${ADMIN_KEY:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     volumes:

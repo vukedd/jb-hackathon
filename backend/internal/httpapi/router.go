@@ -14,7 +14,6 @@ import (
 type Deps struct {
 	Content    *content.Library
 	Sessions   *session.Service
-	DeviceKeys []string
 	AdminKey   string           // empty = admin endpoints disabled
 	Location   *time.Location   // defines "today"; nil = UTC
 	Now        func() time.Time // nil = time.Now (tests inject a fixed clock)
@@ -31,7 +30,8 @@ func NewRouter(d Deps) http.Handler {
 		d.Location = time.UTC
 	}
 
-	// Everything under /api/v1 needs a device key (plan §1.1).
+	// /api/v1 is open: players join from their own phones via a QR code, so
+	// there is no shared secret to send (see JETBRILLION_PLAN.md §1.1).
 	api := http.NewServeMux()
 	api.HandleFunc("GET /api/v1/question-sets", handleQuestionSets(d))
 	api.HandleFunc("POST /api/v1/sessions", handleSubmitSession(d))
@@ -41,9 +41,8 @@ func NewRouter(d Deps) http.Handler {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", handleHealthz)
-	mux.Handle("/api/v1/", requireDeviceKey(d.DeviceKeys, api))
-	// Admin uses X-Admin-Key instead of the device key; this pattern is more
-	// specific than /api/v1/, so it never reaches the device-key check.
+	mux.Handle("/api/v1/", api)
+	// Admin needs X-Admin-Key; this pattern is more specific than /api/v1/.
 	mux.Handle("POST /api/v1/admin/sessions/{id}/hide", requireAdminKey(d.AdminKey, handleHideSession(d)))
 	mux.HandleFunc("/api/", handleNotFound) // e.g. /api/v2: JSON 404, never the SPA
 	if d.Static != nil {

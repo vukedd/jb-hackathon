@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"crypto/subtle"
 	"errors"
 	"net/http"
 
@@ -10,6 +11,7 @@ import (
 
 // requireAdminKey guards admin endpoints with X-Admin-Key (plan §1.1, §1.9).
 // With no ADMIN_KEY configured, admin endpoints do not exist (404).
+// The compare is constant-time so response time does not leak the key.
 func requireAdminKey(adminKey string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if adminKey == "" {
@@ -17,7 +19,7 @@ func requireAdminKey(adminKey string, next http.Handler) http.Handler {
 			return
 		}
 		got := r.Header.Get("X-Admin-Key")
-		if got == "" || !validKey([]string{adminKey}, got) {
+		if got == "" || subtle.ConstantTimeCompare([]byte(adminKey), []byte(got)) != 1 {
 			writeError(w, http.StatusUnauthorized, CodeUnauthorized, "missing or invalid X-Admin-Key header")
 			return
 		}

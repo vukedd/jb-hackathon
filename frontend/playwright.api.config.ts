@@ -27,7 +27,6 @@ export default defineConfig({
       PORT: '8080',
       CONTENT_DIR: '../content',
       DB_DSN: 'file:jetbrillion-e2e?mode=memory&cache=shared',
-      DEVICE_KEYS: 'e2e-tablet',
       STATIC_DIR: '../frontend/dist/frontend/browser',
       CORS_ORIGIN: '',
       USERNAME_BLOCKLIST: '../contract/username_blocklist.json',

@@ -1,7 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { ApiClient, ApiError } from '../api/api.client';
 import type { SessionPayload } from '../api/api.models';
-import { DeviceSettings } from '../config/device-settings';
 import { AppStorage, type OutboxEntry } from '../storage/db';
 import { CLOCK } from '../../game/engine/clock';
 import type { SessionResult } from '../../game/engine/game.models';
@@ -38,7 +37,6 @@ export function toPayload(result: SessionResult): SessionPayload {
 export class OutboxService {
   private readonly storage = inject(AppStorage);
   private readonly api = inject(ApiClient);
-  private readonly settings = inject(DeviceSettings);
   private readonly clock = inject(CLOCK);
 
   /** Entries not yet fully delivered (for the setup screen and the leaderboard merge). */
@@ -118,8 +116,6 @@ export class OutboxService {
   }
 
   private async flushOnce(): Promise<void> {
-    if (this.settings.keyInvalid()) return;
-
     const now = this.clock.wallNow();
     const due = (await this.storage.getAll('outbox'))
       .filter((e) => e.nextAttemptAt <= now)
@@ -152,12 +148,6 @@ export class OutboxService {
         }
       } catch (err) {
         const status = err instanceof ApiError ? err.status : 0;
-        if (status === 401) {
-          this.settings.keyInvalid.set(true);
-          const latest = await this.storage.get('outbox', id);
-          await this.storage.put('outbox', id, { ...entry, contact: latest?.contact ?? entry.contact });
-          break;
-        }
         if (status === 400) {
           await this.storage.delete('outbox', id);
           await this.storage.put('deadLetter', id, { ...entry, error: err instanceof Error ? err.message : 'bad request' });

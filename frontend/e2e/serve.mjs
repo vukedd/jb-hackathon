@@ -63,8 +63,6 @@ async function api(req, res, url) {
     return send(res, 204);
   }
 
-  if (!req.headers['x-device-key']) return send(res, 401, { error: { code: 'unauthorized', message: 'missing key' } });
-
   if (req.method === 'GET' && path === '/api/v1/question-sets') {
     const from = url.searchParams.get('from');
     const days = Number(url.searchParams.get('days') ?? 3);

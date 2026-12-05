@@ -21,7 +21,7 @@ type Session struct {
 	StartedAt  time.Time
 	FinishedAt time.Time
 	ReceivedAt time.Time
-	Device     string // short hash of the device key that submitted it
+	Device     string // unused since device keys were removed; always ""
 	Hidden     bool
 	Answers    []SessionAnswer // in question order
 }
