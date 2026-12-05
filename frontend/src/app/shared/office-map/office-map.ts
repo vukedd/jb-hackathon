@@ -47,10 +47,20 @@ const FOCUS_KM = 2500;
 const FOLLOW_BEHIND_KM = 180;
 const FOLLOW_AHEAD_KM = 320;
 const MIN_VIEW_WIDTH = 300;
+/** Phones, follow mode: a fixed, closer zoom (map units across; Belgrade → Munich is ≈100) centred on Kodee. */
+const PHONE_VIEW_WIDTH = 120;
+/** Phones, follow mode: Kodee's pin sits this far below the centre (share of the view height), so he and his name tag fit above it. */
+const PHONE_PIN_DROP = 0.12;
+/** Same breakpoint as the phone layout in styles.css. */
+const PHONE_QUERY = '(max-width: 639px)';
 /** On-screen size of one label "unit", in CSS px. Fonts are 2–2.3 units. */
 const UNIT_PX = 6.4;
 /** One pixel of an office building sprite, in label units (≈2.9 CSS px, so a 16-row building is ≈46 px tall). */
 const SPRITE_PIXEL = 0.45;
+/** Zoomed far out (e.g. the finish screen's whole trip), offices shrink so they don't pile up: full size up to
+ *  this view width (map units), then smaller, down to ICON_MIN_SCALE. City names shrink less (square root). */
+const ICON_FULL_VIEW = 600;
+const ICON_MIN_SCALE = 0.35;
 
 /**
  * The office trip map (Dokle-style). Kodee travels from Belgrade through the JetBrains offices;
@@ -85,6 +95,8 @@ export class OfficeMap {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** Rendered size of the map box, for the camera's aspect ratio and label sizes. */
   private readonly size = signal({ w: 640, h: 360 });
+  /** Phone layout (viewport below 640 px): follow mode uses the closer, Kodee-centred camera. */
+  private readonly phone = signal(false);
 
   protected readonly mapWidth = MAP_WIDTH;
   protected readonly mapHeight = MAP_HEIGHT;
@@ -101,6 +113,8 @@ export class OfficeMap {
       const measure = () => {
         const r = frame.getBoundingClientRect();
         if (r.width > 0 && r.height > 0) this.size.set({ w: r.width, h: r.height });
+        // The frame always resizes when the layout crosses the breakpoint, so checking here is enough.
+        this.phone.set(typeof matchMedia !== 'undefined' && matchMedia(PHONE_QUERY).matches);
       };
       measure();
       const observer = new ResizeObserver(measure);
@@ -147,7 +161,9 @@ export class OfficeMap {
     const me = this.me();
     const focus = me ? me.meters : this.overviewKm();
     const next = legAt(focus).next;
-    const points: Point[] = [OFFICES[0], positionAt(focus), ...(next ? [next] : [])];
+    // A finished trip (summary): every office Kodee reached, not the next one (it can be across an ocean).
+    const points: Point[] = [OFFICES[0], positionAt(focus), ...(next && !me ? [next] : [])];
+    if (me) for (const o of OFFICES) if (o.km <= me.meters) points.push(o);
     // Everyone behind the focus (or in the European part) stays in frame; runs further ahead become chips.
     const frameUpTo = Math.max(focus, FOCUS_KM);
     for (const p of this.players()) if (p.meters <= frameUpTo) points.push(positionAt(p.meters));
@@ -160,6 +176,19 @@ export class OfficeMap {
   });
 
   protected readonly camera = computed(() => {
+    const { w: pxW, h: pxH } = this.size();
+    const aspect = pxW / pxH;
+
+    // Phones: a fixed zoom that rides along with Kodee, so the map glides under him every frame.
+    const me = this.mePoint();
+    if (this.follow() && me && this.phone()) {
+      const w = PHONE_VIEW_WIDTH;
+      const h = w / aspect;
+      const cy = me.y - h * PHONE_PIN_DROP;
+      const y = Math.min(Math.max(cy - h / 2, 0), Math.max(MAP_HEIGHT - h, 0));
+      return { x: me.x - w / 2, y, w, h };
+    }
+
     const points = this.framePoints();
     let minX = Math.min(...points.map((p) => p.x));
     let maxX = Math.max(...points.map((p) => p.x));
@@ -172,8 +201,6 @@ export class OfficeMap {
     minY -= padY * 1.4; // room for Kodee above his pin
     maxY += padY;
 
-    const { w: pxW, h: pxH } = this.size();
-    const aspect = pxW / pxH;
     let w = Math.max(maxX - minX, MIN_VIEW_WIDTH * Math.min(1, aspect));
     let h = maxY - minY;
     if (w / h < aspect) w = h * aspect;
@@ -182,11 +209,12 @@ export class OfficeMap {
     // Follow mode on a tall panel: the HUD covers the top, so frame the route a bit lower.
     const hudShift = this.follow() && aspect < 1.2 ? h * 0.08 : 0;
     // Follow mode on a wide screen (the full-screen map behind the overlay): keep Kodee in the open
-    // middle of the screen, between the title/question at the top and the buttons/answer box at the bottom.
+    // part of the screen (Home: between title and buttons; Play: above the question and answer box).
     // His point sits at `kodeeAtY` of the height (he is drawn above it).
     const centreOnKodee = this.follow() && this.me() && aspect >= 1.2;
     const cy = centreOnKodee ? positionAt(this.shownKm()).y + h * (0.5 - this.kodeeAtY()) : (minY + maxY) / 2 - hudShift;
-    const y = Math.min(Math.max(cy - h / 2, 0), Math.max(MAP_HEIGHT - h, 0));
+    // Taller than the map (a very long trip): centre it, so the empty band is split above and below.
+    const y = h > MAP_HEIGHT ? (MAP_HEIGHT - h) / 2 : Math.min(Math.max(cy - h / 2, 0), MAP_HEIGHT - h);
     return { x: cx - w / 2, y, w, h };
   });
 
@@ -198,20 +226,84 @@ export class OfficeMap {
   /** One label unit in map coordinates: labels stay the same size on screen whatever the zoom. */
   protected readonly unit = computed(() => (this.camera().w / this.size().w) * UNIT_PX);
 
+  /** 1 at normal zoom; smaller when the camera shows a wide area, so office buildings don't overlap. */
+  protected readonly iconScale = computed(() =>
+    Math.min(1, Math.max(ICON_MIN_SCALE, ICON_FULL_VIEW / this.camera().w)),
+  );
+  /** Zoomed far out: offices are dots instead of buildings, other players are dots without names. */
+  protected readonly zoomedOut = computed(() => this.iconScale() < 1);
+  /** Label unit for office names: shrinks with the zoom too, but less than the buildings. */
+  protected readonly officeUnit = computed(() => this.unit() * Math.sqrt(this.iconScale()));
+  /** Kodee's size (px) when zoomed far out; null = the normal size from CSS. */
+  protected readonly kodeeSize = computed(() => {
+    const k = this.iconScale();
+    return k < 1 ? Math.round(Math.max(30, 48 * Math.sqrt(k))) : null;
+  });
+
   protected readonly offices = computed(() => {
     const travelled = this.me() ? this.shownKm() : -1;
     const c = this.camera();
     const px = this.unit() * SPRITE_PIXEL;
-    return OFFICES.filter((o) => o.x >= c.x - 50 && o.x <= c.x + c.w + 50).map((o) => {
+    const ou = this.officeUnit();
+    // Zoomed far out (the finish screen's whole trip): no buildings, just a small dot with the name beside it.
+    const dot = this.zoomedOut();
+    // Dot mode: each name takes the first free spot around its dot (right, left, above, below), in route order.
+    const placed: Box[] = [];
+    const labelBox = (lx: number, ly: number, anchor: string, city: string): Box => {
+      const w = city.length * 2.3 * ou * 0.62;
+      return { x: anchor === 'start' ? lx : anchor === 'end' ? lx - w : lx - w / 2, y: ly - 2.3 * ou, w, h: 2.8 * ou };
+    };
+    const freeSpot = (o: (typeof OFFICES)[number]) => {
+      const spots = [
+        { lx: o.x + ou * 1.1, ly: o.y + ou * 0.8, anchor: 'start' },
+        { lx: o.x - ou * 1.1, ly: o.y + ou * 0.8, anchor: 'end' },
+        { lx: o.x, ly: o.y - ou * 1.2, anchor: 'middle' },
+        { lx: o.x, ly: o.y + ou * 3.0, anchor: 'middle' },
+      ];
+      if (o.labelSide === 'left') spots.unshift(spots.splice(1, 1)[0]);
+      const cost = (sp: (typeof spots)[number]) =>
+        placed.reduce((sum, t) => sum + overlapArea(t, labelBox(sp.lx, sp.ly, sp.anchor, o.city)), 0);
+      const best = spots.reduce((x, y) => (cost(y) < cost(x) ? y : x));
+      // No free spot: draw no name (the dot stays; hovering shows the city). Belgrade and Kodee's last office always get one.
+      const keep = o.km === 0 || o.key === lastReached;
+      if (cost(best) > 0 && !keep) return { ...best, hidden: true };
+      placed.push(labelBox(best.lx, best.ly, best.anchor, o.city));
+      return { ...best, hidden: false };
+    };
+    const visible = OFFICES.filter((o) => o.x >= c.x - 50 && o.x <= c.x + c.w + 50);
+    const lastReached = [...visible].reverse().find((o) => travelled >= o.km)?.key;
+    const labels = new Map<string, ReturnType<typeof freeSpot>>();
+    if (dot) {
+      // Every dot is an obstacle; names are placed by priority: start, last office reached, then route order.
+      for (const o of visible) placed.push({ x: o.x - ou * 0.7, y: o.y - ou * 0.7, w: ou * 1.4, h: ou * 1.4 });
+      const order = [...visible].sort((x, y) => rank(x) - rank(y) || x.km - y.km);
+      for (const o of order) labels.set(o.key, freeSpot(o));
+    }
+    function rank(o: (typeof OFFICES)[number]): number {
+      return o.km === 0 ? 0 : o.key === lastReached ? 1 : 2;
+    }
+    return visible.map((o) => {
       const sprite = SPRITES[o.key];
       // The building stands on the office's point: bottom centre of the sprite = (o.x, o.y).
       const w = sprite.w * px;
       const h = sprite.h * px;
+      const side = o.labelSide;
+      const spot = dot
+        ? labels.get(o.key)!
+        : {
+            hidden: false,
+            lx: o.x + ou * (side === 'left' ? -1.6 : side === 'right' ? 1.6 : 0),
+            ly: o.y + ou * (side ? 0.8 : 3.6),
+            anchor: side === 'left' ? 'end' : side === 'right' ? 'start' : 'middle',
+          };
       return {
         ...o,
         reached: travelled >= o.km,
         sprite,
-        box: { x: o.x - w / 2, y: o.y - h, w, h } satisfies Box,
+        dot,
+        dotR: ou * 0.55,
+        ...spot,
+        box: (dot ? { x: o.x - ou, y: o.y - ou, w: ou * 2, h: ou * 2 } : { x: o.x - w / 2, y: o.y - h, w, h }) satisfies Box,
         transform: `translate(${(o.x - w / 2).toFixed(2)} ${(o.y - h).toFixed(2)}) scale(${px.toFixed(4)})`,
       };
     });
@@ -244,7 +336,7 @@ export class OfficeMap {
 
   /** Players whose pins would overlap are merged: "ana_dev +2". */
   protected readonly pins = computed<Pin[]>(() => {
-    const u = this.unit();
+    const u = this.officeUnit(); // player labels shrink with the zoom like office names
     const minGap = u * 7;
     const shown = this.me() ? this.shownKm() : -1;
     const sorted = [...this.players()].sort((a, b) => b.meters - a.meters);
@@ -259,12 +351,11 @@ export class OfficeMap {
 
     // Label placement: try four spots around each pin and keep the one that overlaps the least with
     // office labels and earlier player labels. Sizes are estimates (monospace, ~0.62 em per character).
+    const ou = this.officeUnit();
     const taken: Box[] = this.offices().flatMap((o) => {
-      const w = o.city.length * 2.3 * u * 0.62;
-      const side = o.labelSide;
-      const x = side === 'left' ? o.x - 1.6 * u - w : side === 'right' ? o.x + 1.6 * u : o.x - w / 2;
-      const base = o.y + u * (side ? 0.8 : 3.6);
-      return [{ x, y: base - 2.3 * u, w, h: 2.8 * u }, o.box];
+      const w = o.city.length * 2.3 * ou * 0.62;
+      const x = o.anchor === 'start' ? o.lx : o.anchor === 'end' ? o.lx - w : o.lx - w / 2;
+      return o.hidden ? [o.box] : [{ x, y: o.ly - 2.3 * ou, w, h: 2.8 * ou }, o.box];
     });
     const spots = [
       { dx: 1.5, dy: -1.2, anchor: 'start' },

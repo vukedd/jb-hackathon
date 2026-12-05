@@ -83,3 +83,29 @@
     text-shadow: none;
   }
 }
+
+/* Phones, finish screen: a collapsing map header. The map overlays the top of the pane, which
+   reserves its full height as padding, so content scrolls 1:1 with the finger while the map shrinks
+   (height set from the pane's scroll position in play.page.ts). At FINISH_MAP_MIN it stops shrinking
+   and stays fixed at the top; the rest of the page scrolls underneath it. */
+@media (max-width: 639px) {
+  .page.finish {
+    position: relative;
+  }
+
+  .page.finish > .pane {
+    flex: 1 1 auto;
+    padding-top: calc(var(--finish-map-full) + 20px);
+  }
+
+  .page.finish > .side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: var(--finish-map-h);
+    min-height: 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+}

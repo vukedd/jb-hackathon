@@ -4,14 +4,15 @@ import { QuestionSetRepository } from '../../../core/content/question-set.reposi
 import { LeaderboardRepository } from '../../../core/leaderboard/leaderboard.repository';
 import { GameEngine } from '../../../game/engine/game-engine.service';
 import { careerLevelFor, tierInfo } from '../../../game/scoring/scoring';
+import { Kodee } from '../../../shared/kodee/kodee';
 import { IdleResetDirective } from '../../../shared/idle-reset.directive';
 import { LeaderboardTable } from '../../../shared/leaderboard-table/leaderboard-table';
 import { OfficeMap } from '../../../shared/office-map/office-map';
 
-/** Per-question breakdown, total distance, career level and today's top 5. */
+/** Per-question breakdown (tap one for every answer and its km), total distance, career level, the trip map, today's top 5, social links. */
 @Component({
   selector: 'app-summary-view',
-  imports: [LeaderboardTable, OfficeMap],
+  imports: [LeaderboardTable, OfficeMap, Kodee],
   hostDirectives: [IdleResetDirective],
   templateUrl: './summary-view.html',
   styleUrl: './summary-view.css',
@@ -33,11 +34,15 @@ export class SummaryView implements OnInit {
 
   protected readonly rows = computed(() => {
     const set = this.engine.questionSet();
-    return (this.result()?.answers ?? []).map((a) => ({
-      ...a,
-      prompt: set?.questions.find((q) => q.id === a.questionId)?.prompt ?? a.questionId,
-      info: a.tier ? tierInfo(a.tier, this.content.tiers()) : null,
-    }));
+    const tiers = this.content.tiers();
+    return (this.result()?.answers ?? []).map((a) => {
+      const q = set?.questions.find((x) => x.id === a.questionId);
+      // Every accepted answer, furthest first (then A–Z); the player's own answer is marked.
+      const all = (q?.answers ?? [])
+        .map((ans) => ({ id: ans.id, text: ans.text, info: tierInfo(ans.tier, tiers), mine: ans.id === a.answerId }))
+        .sort((x, y) => y.info.meters - x.info.meters || x.text.localeCompare(y.text));
+      return { ...a, prompt: q?.prompt ?? a.questionId, info: a.tier ? tierInfo(a.tier, tiers) : null, all };
+    });
   });
 
   /** Everyone else today, as pins on the office map. */

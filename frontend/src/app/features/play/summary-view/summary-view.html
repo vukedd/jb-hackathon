@@ -14,27 +14,75 @@
       </div>
     </dl>
 
+    <p class="recap-hint">Tap a question to see every answer and how far it would have taken Kodee.</p>
     <ol class="recap">
       @for (row of rows(); track row.questionId) {
         <li>
-          <span class="q">{{ row.prompt }}</span>
-          @if (row.info; as info) {
-            <span class="a" [style.--accent]="info.accent">
-              <span class="badge">{{ info.badge }} {{ info.label }}</span>
-              {{ row.answerText }} · +{{ row.meters }} km
-            </span>
-          } @else {
-            <span class="a none">— time's up · 0 km</span>
-          }
+          <details class="q-details">
+            <summary>
+              <span class="q">{{ row.prompt }}</span>
+              @if (row.info; as info) {
+                <span class="a" [style.--accent]="info.accent">
+                  <span class="badge">{{ info.badge }} {{ info.label }}</span>
+                  {{ row.answerText }} · +{{ row.meters }} km
+                </span>
+              } @else {
+                <span class="a none">— time's up · 0 km</span>
+              }
+              <span class="more" aria-hidden="true">{{ row.all.length }} answers ▾</span>
+            </summary>
+            <ul class="all" [attr.aria-label]="'All answers: ' + row.prompt">
+              @for (ans of row.all; track ans.id) {
+                <li [class.mine]="ans.mine" [style.--accent]="ans.info.accent">
+                  <span class="badge">{{ ans.info.badge }} {{ ans.info.label }}</span>
+                  <span class="ans-text">{{ ans.text }}@if (ans.mine) { <em>· you</em> }</span>
+                  <span class="ans-km">+{{ ans.info.meters }} km</span>
+                </li>
+              }
+            </ul>
+          </details>
         </li>
       }
     </ol>
 
-    <h2 class="board-title trip-map">Kodee's trip through the JetBrains offices</h2>
-    <app-office-map class="trip-map" [me]="{ username: r.username, meters: r.distance }" [players]="players()" kodeeState="celebrating" [travelMs]="2500" />
+    <h2 class="board-title">Kodee's trip through the JetBrains offices</h2>
+    <app-office-map class="tall" [me]="{ username: r.username, meters: r.distance }" [players]="players()" kodeeState="celebrating" [travelMs]="2500" />
 
     <h2 class="board-title">Today's top 5</h2>
     <app-leaderboard-table [view]="board()" />
+
+    <h2 class="board-title">Stay in touch</h2>
+    <div class="links">
+      <a class="link-card insta" href="https://www.instagram.com/jetbrains/" target="_blank" rel="noopener noreferrer">
+        <svg class="art" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <defs>
+            <linearGradient id="insta-grad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FDB60D" />
+              <stop offset="0.5" stop-color="#FF318C" />
+              <stop offset="1" stop-color="#7F52FF" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#insta-grad)" d="M3 1h10v1h1v1h1v10h-1v1h-1v1H3v-1H2v-1H1V3h1V2h1z" />
+          <path fill="#1E1F22" d="M3 3h10v10H3z" />
+          <path fill="url(#insta-grad)" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z" />
+          <path fill="#1E1F22" d="M7 6h2v1h1v2H9v1H7V9H6V7h1z" />
+          <path fill="#FFFFFF" d="M11 4h1v1h-1z" />
+        </svg>
+        <span class="link-text">
+          <strong>Follow us on Instagram</strong>
+          <span>&#64;jetbrains · booth photos, Kodee and more</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card careers" href="https://www.jetbrains.com/careers/" target="_blank" rel="noopener noreferrer">
+        <span class="art kodee-art"><app-kodee state="celebrating" /></span>
+        <span class="link-text">
+          <strong>Work with Kodee</strong>
+          <span>JetBrains careers · see the open roles</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
 
     <button type="button" class="btn btn-primary" (click)="engine.continueToEmail()">Continue →</button>
   </div>
