@@ -22,6 +22,7 @@ svg {
 /* Limbs rotate around the shoulder / hip, in the 150×150 drawing's own units. */
 .arm,
 .leg,
+.palm,
 .face,
 .eyes,
 .tear,
@@ -68,17 +69,29 @@ svg {
 }
 
 .panicking .eyes-ring,
-.panicking .m-smile,
-.faceplant .eyes-ring,
-.faceplant .m-smile {
+.panicking .m-smile {
   opacity: 0;
 }
 
 .panicking .eyes-wide,
-.panicking .m-shock,
-.faceplant .eyes-wide,
-.faceplant .m-shock {
+.panicking .m-shock {
   opacity: 1;
+}
+
+/* facepalm: the hand covers the eyes; sad brows and a frown show around it. */
+.palm {
+  opacity: 0;
+}
+
+.facepalm .palm,
+.facepalm .brows,
+.facepalm .m-frown {
+  opacity: 1;
+}
+
+.facepalm .m-smile,
+.facepalm .arm-r {
+  opacity: 0;
 }
 
 .celebrating .eyes-ring,
@@ -162,13 +175,16 @@ svg {
   animation: flail-r 0.15s linear infinite alternate-reverse;
 }
 
-/* faceplant: tips forward, lies flat for a moment, gets back up */
-.faceplant {
-  animation: faceplant 0.9s ease-out forwards;
+/* facepalm: slaps a hand over the eyes, droops and shakes his head ("ugh, of course"). */
+.facepalm {
+  animation: facepalm 0.9s ease-out forwards;
 }
 
-.faceplant .arm-l { transform: rotate(70deg); }
-.faceplant .arm-r { transform: rotate(-70deg); }
+.facepalm .palm {
+  animation: palm-slap 0.9s ease-out forwards;
+}
+
+.facepalm .arm-l { transform: rotate(-20deg); }
 
 /* disappointed: slumps, arms hang (official "sad") */
 .disappointed {
@@ -256,11 +272,19 @@ svg {
   to { transform: rotate(-118deg); }
 }
 
-@keyframes faceplant {
+@keyframes facepalm {
   0% { transform: rotate(0deg); }
-  35% { transform: rotate(80deg) translate3d(0, 4%, 0); }
-  70% { transform: rotate(85deg) translate3d(0, 4%, 0); }
-  100% { transform: rotate(0deg); }
+  20% { transform: rotate(8deg) translate3d(0, 3%, 0); }
+  40% { transform: rotate(4deg) translate3d(0, 3%, 0); }
+  60% { transform: rotate(10deg) translate3d(0, 3%, 0); }
+  80% { transform: rotate(5deg) translate3d(0, 3%, 0); }
+  100% { transform: rotate(7deg) translate3d(0, 3%, 0); }
+}
+
+@keyframes palm-slap {
+  0% { opacity: 0; transform: translate3d(14px, 10px, 0); }
+  18% { opacity: 1; transform: translate3d(-1px, 0, 0); }
+  26%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes slump {

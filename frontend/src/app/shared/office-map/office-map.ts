@@ -49,13 +49,21 @@ const FOLLOW_AHEAD_KM = 320;
 const MIN_VIEW_WIDTH = 300;
 /** Phones, follow mode: a fixed, closer zoom (map units across; Belgrade → Munich is ≈100) centred on Kodee. */
 const PHONE_VIEW_WIDTH = 120;
+/**
+ * Wide screens, follow mode (the full-screen map behind the overlay): a fixed zoom centred on Kodee,
+ * like on phones, so he stays in the middle and the map glides under him.
+ */
+const WIDE_VIEW_WIDTH = 300;
 /** Phones, follow mode: Kodee's pin sits this far below the centre (share of the view height), so he and his name tag fit above it. */
 const PHONE_PIN_DROP = 0.12;
 /** Same breakpoint as the phone layout in styles.css. */
 const PHONE_QUERY = '(max-width: 639px)';
-/** Whole-world view: left edge (mid-Atlantic) and the vertical centre (the route's latitude band), in map units. */
-const WORLD_LEFT = 1500;
-const WORLD_CENTRE_Y = 640;
+/** Whole-world view: margin around the offices (room for the outermost labels) and the vertical centre (the route's latitude band), in map units. */
+const WORLD_PAD_X = 170;
+const WORLD_CENTRE_Y = 700;
+/** Whole-world view: the offices' horizontal extent (Madrid … Boston, drawn on the map's second copy). */
+const WORLD_LEFT = Math.min(...OFFICES.map((o) => o.x)) - WORLD_PAD_X;
+const WORLD_RIGHT = Math.max(...OFFICES.map((o) => o.x)) + WORLD_PAD_X;
 /** On-screen size of one label "unit", in CSS px. Fonts are 2–2.3 units. */
 const UNIT_PX = 6.4;
 /** One pixel of an office building sprite, in label units (≈2.9 CSS px, so a 16-row building is ≈46 px tall). */
@@ -195,10 +203,21 @@ export class OfficeMap {
       return { x: me.x - w / 2, y, w, h };
     }
 
-    // Whole world: one full map width, starting in the Atlantic so Europe is on the left and the
+    // Wide screens: the same ride-along camera with a wider fixed zoom. Kodee's point sits at
+    // `kodeeAtY` of the height, in the open part of the screen (Home: between title and buttons;
+    // Play: above the question and answer box); he is drawn above it.
+    if (this.follow() && me && aspect >= 1.2) {
+      const w = WIDE_VIEW_WIDTH;
+      const h = w / aspect;
+      const cy = me.y + h * (0.5 - this.kodeeAtY());
+      const y = Math.min(Math.max(cy - h / 2, 0), Math.max(MAP_HEIGHT - h, 0));
+      return { x: me.x - w / 2, y, w, h };
+    }
+
+    // Whole world: every office from Madrid to Boston, as close as fits. Europe is on the left and the
     // Americas (drawn on the second copy) on the right. Vertically centred on the route.
     if (this.world()) {
-      const w = MAP_WIDTH;
+      const w = WORLD_RIGHT - WORLD_LEFT;
       const h = w / aspect;
       const y = h >= MAP_HEIGHT ? (MAP_HEIGHT - h) / 2 : Math.min(Math.max(WORLD_CENTRE_Y - h / 2, 0), MAP_HEIGHT - h);
       return { x: WORLD_LEFT, y, w, h };
@@ -223,11 +242,7 @@ export class OfficeMap {
     const cx = (minX + maxX) / 2;
     // Follow mode on a tall panel: the HUD covers the top, so frame the route a bit lower.
     const hudShift = this.follow() && aspect < 1.2 ? h * 0.08 : 0;
-    // Follow mode on a wide screen (the full-screen map behind the overlay): keep Kodee in the open
-    // part of the screen (Home: between title and buttons; Play: above the question and answer box).
-    // His point sits at `kodeeAtY` of the height (he is drawn above it).
-    const centreOnKodee = this.follow() && this.me() && aspect >= 1.2;
-    const cy = centreOnKodee ? positionAt(this.shownKm()).y + h * (0.5 - this.kodeeAtY()) : (minY + maxY) / 2 - hudShift;
+    const cy = (minY + maxY) / 2 - hudShift;
     // Taller than the map (a very long trip): centre it, so the empty band is split above and below.
     const y = h > MAP_HEIGHT ? (MAP_HEIGHT - h) / 2 : Math.min(Math.max(cy - h / 2, 0), MAP_HEIGHT - h);
     return { x: cx - w / 2, y, w, h };
@@ -329,7 +344,7 @@ export class OfficeMap {
     return p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h;
   }
 
-  /** Overview: players beyond the frame, furthest first ("→ lambda_lena · 3210 km · Shanghai"). */
+  /** Overview: players beyond the frame, furthest first ("→ lambda_lena · 4650 km · Foster City"). */
   protected readonly farAhead = computed(() =>
     this.follow()
       ? []

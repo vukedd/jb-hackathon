@@ -9,7 +9,7 @@ test('happy path', async ({ page }) => {
   const tiers = ['student', 'intern', 'junior', 'medior', 'senior', 'jetbrillion'];
   let expected = 0;
   const meters: Record<string, number> = {
-    student: 10, intern: 25, junior: 50, medior: 150, senior: 250, staff: 500, jetbrillion: 1000,
+    student: 100, intern: 200, junior: 350, medior: 500, senior: 650, staff: 800, jetbrillion: 1000,
   };
 
   for (let i = 0; i < 6; i++) {
@@ -41,20 +41,18 @@ test('happy path', async ({ page }) => {
 
   await expect(page.getByText('// run complete · e2e_happy')).toBeVisible();
 
-  // Kodee travels the office map in the side panel: 1485 km from Belgrade = past London, before Madrid.
-  // Players behind him are ticked off; refactor_rita (1560) is the next one ahead.
+  // Kodee travels the office map alone (no other players during the game): 2800 km from Belgrade = past Yerevan.
   const side = page.locator('app-office-map.side');
-  await expect(side.locator('.hud')).toContainText('1485 km');
-  await expect(side.locator('.hud')).toContainText('London');
-  await expect(side.locator('.hud')).toContainText('refactor_rita in 75 km');
-  await expect(side.locator('.player.passed').first()).toBeVisible();
+  await expect(side.locator('.hud')).toContainText('2800 km');
+  await expect(side.locator('.hud')).toContainText('Yerevan');
+  await expect(side.locator('.player')).toHaveCount(0);
 
-  // The results map (overview) replays the trip: 1485 km from Belgrade, past London (1200), next Madrid (1500).
-  await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('1485 km from Belgrade');
-  await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('London');
+  // The results map (whole world) replays the trip: 2800 km from Belgrade, past Yerevan (2500), next Shanghai (3000).
+  await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('2800 km from Belgrade');
+  await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('Yerevan');
   await expect(page.locator('app-summary-view app-office-map .kodee')).toBeVisible();
   await expect(page.locator('.stats dd').first()).toHaveText(`${expected} km`);
-  await expect(page.locator('app-leaderboard-table .row.me')).toContainText('e2e_happy');
+  await expect(page.locator('app-leaderboard-table .me')).toContainText('e2e_happy');
 
   await page.getByRole('button', { name: /Continue/ }).click();
   await expect(page.getByLabel('Email address')).toBeFocused();

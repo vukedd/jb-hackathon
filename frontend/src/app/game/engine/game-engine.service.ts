@@ -4,7 +4,7 @@ import type { QuestionSet } from '../../core/api/api.models';
 import {
   ANSWER_MS,
   CARD_MS,
-  FACEPLANT_MS,
+  FACEPALM_MS,
   INTRO_MS,
   NERVOUS_AT_MS,
   PANIC_AT_MS,
@@ -18,6 +18,7 @@ import { QuestionSetRepository } from '../../core/content/question-set.repositor
 import { OutboxService } from '../../core/sync/outbox.service';
 import { AnswerMatcher } from '../matching/answer-matcher';
 import { normalize } from '../matching/normalize';
+import { randomUuid } from './uuid';
 import { metersFor } from '../scoring/scoring';
 import { CLOCK } from './clock';
 import type {
@@ -114,7 +115,7 @@ export class GameEngine implements OnDestroy {
         return 'climbing';
       case 'answering': {
         const wrongAt = this.lastWrongAt();
-        if (wrongAt !== null && this.now() - wrongAt < FACEPLANT_MS) return 'faceplant';
+        if (wrongAt !== null && this.now() - wrongAt < FACEPALM_MS) return 'facepalm';
         const left = this.remainingMs();
         if (left > NERVOUS_AT_MS) return 'idle';
         if (left > PANIC_AT_MS) return 'nervous';
@@ -147,7 +148,7 @@ export class GameEngine implements OnDestroy {
     this.results.set([]);
     this.finalResult.set(null);
     this.username.set(username);
-    this.sessionId.set(crypto.randomUUID());
+    this.sessionId.set(randomUuid());
     this.startedAt = new Date(this.clock.wallNow()).toISOString();
     this.resetQuestionState();
     this.enter('intro', t);

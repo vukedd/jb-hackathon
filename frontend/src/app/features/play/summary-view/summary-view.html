@@ -49,7 +49,7 @@
     <app-office-map world [me]="{ username: r.username, meters: r.distance }" [players]="players()" kodeeState="celebrating" [travelMs]="2500" />
 
     <h2 class="board-title">Today's top 5</h2>
-    <app-leaderboard-table [view]="board()" />
+    <app-leaderboard-table [view]="board()" [total]="players().length + 1" />
 
     <h2 class="board-title">Stay in touch</h2>
     <div class="links">

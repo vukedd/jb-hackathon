@@ -19,7 +19,7 @@ import { OfficeMap } from '../../shared/office-map/office-map';
           <p class="eyebrow">// leaderboard · {{ date() }}</p>
           <h1 class="heading">Today's top travellers</h1>
           <p class="sub">{{ players().length }} players on the road · the map shows where everyone got to.</p>
-          <app-leaderboard-table [view]="view()" />
+          <app-leaderboard-table [view]="view()" [total]="players().length" />
           <div class="actions">
             <a class="btn btn-primary" routerLink="/username">Start your trip ✈</a>
             <a class="btn btn-secondary" routerLink="/">Back</a>

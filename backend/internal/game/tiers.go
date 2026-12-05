@@ -21,12 +21,12 @@ type Tier struct {
 }
 
 var tiers = []Tier{
-	{TierStudent, "Student", 10},
-	{TierIntern, "Intern", 25},
-	{TierJunior, "Junior", 50},
-	{TierMedior, "Medior", 150},
-	{TierSenior, "Senior", 250},
-	{TierStaff, "Staff", 500},
+	{TierStudent, "Student", 100},
+	{TierIntern, "Intern", 200},
+	{TierJunior, "Junior", 350},
+	{TierMedior, "Medior", 500},
+	{TierSenior, "Senior", 650},
+	{TierStaff, "Staff", 800},
 	{TierJetbrillion, "One in a JetBrillion", 1000},
 }
 

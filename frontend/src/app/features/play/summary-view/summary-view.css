@@ -253,3 +253,10 @@
   .all { animation: none; }
   .link-card { transition: none; }
 }
+
+/* Large screens: use the wider results card (play.page.css), so the world map is big enough to read. */
+@media (min-width: 1024px) {
+  .stack {
+    max-width: none;
+  }
+}

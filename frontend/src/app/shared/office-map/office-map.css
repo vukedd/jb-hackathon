@@ -311,9 +311,13 @@ text {
   aspect-ratio: 4 / 3;
 }
 
-/* Whole-world view (finish screen): a wide frame, like a world map. */
+/* Whole-world view (finish screen): a wide frame, like a world map, and a smaller Kodee. */
 :host(.world) .frame {
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 8 / 3;
+}
+
+:host(.world) .kodee {
+  --kodee-size: 32px;
 }
 
 /* Zoomed far out: offices are small dots next to their names (no buildings). */

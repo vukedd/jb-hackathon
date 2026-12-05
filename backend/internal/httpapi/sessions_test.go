@@ -23,7 +23,7 @@ func post(t *testing.T, h http.Handler, url, key, body string) *httptest.Respons
 	return rec
 }
 
-// submission builds a request body (§1.5) that scores 1210 m against the
+// submission builds a request body (§1.5) that scores 1950 m against the
 // sample set. Change fields with the mutate callback.
 func submission(id, finishedAt string, mutate ...func(map[string]any)) string {
 	body := map[string]any{
@@ -68,7 +68,7 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 	if first.Code != http.StatusCreated {
 		t.Fatalf("first submit: status %d, body %s", first.Code, first.Body.String())
 	}
-	want := fmt.Sprintf(`{"id":%q,"distance":1210}`, id1)
+	want := fmt.Sprintf(`{"id":%q,"distance":1950}`, id1)
 	if got := strings.TrimSpace(first.Body.String()); got != want {
 		t.Errorf("first body = %s, want %s", got, want)
 	}
@@ -85,7 +85,7 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 	if lb.Code != http.StatusOK {
 		t.Fatalf("leaderboard: %d %s", lb.Code, lb.Body.String())
 	}
-	wantLB := fmt.Sprintf(`{"date":"2026-12-10","entries":[{"id":%q,"username":"ana_dev","distance":1210,"finishedAt":"2026-12-10T09:16:41.877Z"}]}`, id1)
+	wantLB := fmt.Sprintf(`{"date":"2026-12-10","entries":[{"id":%q,"username":"ana_dev","distance":1950,"finishedAt":"2026-12-10T09:16:41.877Z"}]}`, id1)
 	if got := strings.TrimSpace(lb.Body.String()); got != wantLB {
 		t.Errorf("leaderboard =\n%s\nwant\n%s", got, wantLB)
 	}
@@ -163,10 +163,10 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		}
 	}
 	for _, body := range []string{
-		submission(id1, "2026-12-10T10:00:00.000Z"),             // 1210
-		submission(id2, "2026-12-10T09:30:00.000Z"),             // 1210, earlier: ranks first
-		submission(id3, "2026-12-10T09:20:00.000Z", timeout(0)), // 210
-		submission(id4, "2026-12-10T09:20:00.000Z", timeout(4)), // 1060
+		submission(id1, "2026-12-10T10:00:00.000Z"),             // 1950
+		submission(id2, "2026-12-10T09:30:00.000Z"),             // 1950, earlier: ranks first
+		submission(id3, "2026-12-10T09:20:00.000Z", timeout(0)), // 950
+		submission(id4, "2026-12-10T09:20:00.000Z", timeout(4)), // 1450
 	} {
 		if rec := post(t, h, "/api/v1/sessions", testKey, body); rec.Code != http.StatusCreated {
 			t.Fatalf("submit: %d %s", rec.Code, rec.Body.String())
@@ -193,7 +193,7 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		return out
 	}
 
-	want := []entry{{id2, 1210}, {id1, 1210}, {id4, 1060}, {id3, 210}}
+	want := []entry{{id2, 1950}, {id1, 1950}, {id4, 1450}, {id3, 950}}
 	if got := entries(""); !reflect.DeepEqual(got, want) { // date defaults to today = 2026-12-10
 		t.Errorf("order = %v\nwant    %v", got, want)
 	}
@@ -204,7 +204,7 @@ func TestLeaderboardEndpoint(t *testing.T) {
 	if err := st.HideSession(context.Background(), id2); err != nil {
 		t.Fatal(err)
 	}
-	if got := entries("?date=2026-12-10"); !reflect.DeepEqual(got, []entry{{id1, 1210}, {id4, 1060}, {id3, 210}}) {
+	if got := entries("?date=2026-12-10"); !reflect.DeepEqual(got, []entry{{id1, 1950}, {id4, 1450}, {id3, 950}}) {
 		t.Errorf("after hiding %s: %v", id2, got)
 	}
 

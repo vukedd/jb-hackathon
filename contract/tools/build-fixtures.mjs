@@ -12,12 +12,12 @@ const normalize = (s) =>
   s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9+#]/g, '');
 
 const TIERS = [
-  { key: 'student', label: 'Student', meters: 10 },
-  { key: 'intern', label: 'Intern', meters: 25 },
-  { key: 'junior', label: 'Junior', meters: 50 },
-  { key: 'medior', label: 'Medior', meters: 150 },
-  { key: 'senior', label: 'Senior', meters: 250 },
-  { key: 'staff', label: 'Staff', meters: 500 },
+  { key: 'student', label: 'Student', meters: 100 },
+  { key: 'intern', label: 'Intern', meters: 200 },
+  { key: 'junior', label: 'Junior', meters: 350 },
+  { key: 'medior', label: 'Medior', meters: 500 },
+  { key: 'senior', label: 'Senior', meters: 650 },
+  { key: 'staff', label: 'Staff', meters: 800 },
   { key: 'jetbrillion', label: 'One in a JetBrillion', meters: 1000 },
 ];
 
@@ -228,19 +228,19 @@ writeFileSync(
     {
       date,
       entries: [
-        { id: 'a1f6c2de-0000-4000-8000-000000000001', username: 'kotlin_kat', distance: 2150, finishedAt: '2026-12-10T08:02:11.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000002', username: 'ana_dev', distance: 1310, finishedAt: '2026-12-10T08:16:41.877Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000003', username: 'bytewizard', distance: 860, finishedAt: '2026-12-10T08:31:05.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000004', username: 'nullptr', distance: 410, finishedAt: '2026-12-10T08:44:50.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000001', username: 'kotlin_kat', distance: 3550, finishedAt: '2026-12-10T08:02:11.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000002', username: 'ana_dev', distance: 2700, finishedAt: '2026-12-10T08:16:41.877Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000003', username: 'bytewizard', distance: 1700, finishedAt: '2026-12-10T08:31:05.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000004', username: 'nullptr', distance: 950, finishedAt: '2026-12-10T08:44:50.000Z' },
         // More players, so the ladder flags and the office map look like a busy hackathon in dev.
-        { id: 'a1f6c2de-0000-4000-8000-000000000005', username: 'lambda_lena', distance: 3210, finishedAt: '2026-12-10T09:02:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000006', username: 'refactor_rita', distance: 1560, finishedAt: '2026-12-10T09:10:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000007', username: 'monad_milan', distance: 1010, finishedAt: '2026-12-10T09:18:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000008', username: 'gc_pause', distance: 690, finishedAt: '2026-12-10T09:25:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000009', username: 'tabs_not_spaces', distance: 525, finishedAt: '2026-12-10T09:31:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000010', username: 'segfault_sava', distance: 230, finishedAt: '2026-12-10T09:40:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000011', username: 'null_safe_nina', distance: 135, finishedAt: '2026-12-10T09:47:00.000Z' },
-        { id: 'a1f6c2de-0000-4000-8000-000000000012', username: 'compose_kaya', distance: 60, finishedAt: '2026-12-10T09:55:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000005', username: 'lambda_lena', distance: 4650, finishedAt: '2026-12-10T09:02:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000006', username: 'refactor_rita', distance: 2950, finishedAt: '2026-12-10T09:10:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000007', username: 'monad_milan', distance: 2050, finishedAt: '2026-12-10T09:18:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000008', username: 'gc_pause', distance: 1450, finishedAt: '2026-12-10T09:25:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000009', username: 'tabs_not_spaces', distance: 1200, finishedAt: '2026-12-10T09:31:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000010', username: 'segfault_sava', distance: 700, finishedAt: '2026-12-10T09:40:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000011', username: 'null_safe_nina', distance: 450, finishedAt: '2026-12-10T09:47:00.000Z' },
+        { id: 'a1f6c2de-0000-4000-8000-000000000012', username: 'compose_kaya', distance: 300, finishedAt: '2026-12-10T09:55:00.000Z' },
       ],
     },
     null,

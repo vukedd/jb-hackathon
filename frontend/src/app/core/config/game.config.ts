@@ -6,7 +6,7 @@ export const READ_MS = 5000;
 export const ANSWER_MS = 25000;
 export const NERVOUS_AT_MS = 15000;
 export const PANIC_AT_MS = 5000;
-export const FACEPLANT_MS = 900;
+export const FACEPALM_MS = 900;
 /** Pause after a timeout (the card shows straight away). An accepted answer pauses climbMsFor(km) + CARD_MS. */
 export const RESOLVED_MS = 7000; // room to read the JetBrains Air fact; tap skips
 export const THANK_YOU_MS = 4000;
@@ -27,7 +27,7 @@ export const INTRO_MS = 2000;
 /**
  * How long Kodee travels for an answer before the result card shows. It grows with the distance
  * (square root, so speed rises gently instead of 100× from Student to JetBrillion):
- * 10 km ≈ 1.2 s · 50 km ≈ 1.6 s · 150 km ≈ 2.1 s · 250 km ≈ 2.5 s · 500 km ≈ 3.1 s · 1000 km = 4 s.
+ * Student 100 km ≈ 1.9 s · Junior 350 km ≈ 2.7 s · Medior 500 km ≈ 3.1 s · Staff 800 km ≈ 3.7 s · 1000 km = 4 s.
  */
 export const CLIMB_MS_MIN = 900;
 export const CLIMB_MS_MAX = 4000;
@@ -45,11 +45,11 @@ export const METERS_PER_RUNG = 10;
 
 /** Used until the server has sent the real tier table once. */
 export const FALLBACK_TIERS: readonly Tier[] = [
-  { key: 'student', label: 'Student', meters: 10 },
-  { key: 'intern', label: 'Intern', meters: 25 },
-  { key: 'junior', label: 'Junior', meters: 50 },
-  { key: 'medior', label: 'Medior', meters: 150 },
-  { key: 'senior', label: 'Senior', meters: 250 },
-  { key: 'staff', label: 'Staff', meters: 500 },
+  { key: 'student', label: 'Student', meters: 100 },
+  { key: 'intern', label: 'Intern', meters: 200 },
+  { key: 'junior', label: 'Junior', meters: 350 },
+  { key: 'medior', label: 'Medior', meters: 500 },
+  { key: 'senior', label: 'Senior', meters: 650 },
+  { key: 'staff', label: 'Staff', meters: 800 },
   { key: 'jetbrillion', label: 'One in a JetBrillion', meters: 1000 },
 ];
