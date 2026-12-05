@@ -40,13 +40,14 @@
     {
       "id": "2026-12-10",
       "date": "2026-12-10",
-      "version": "7414b38d",
+      "version": "3f760082",
       "questions": [
         {
           "id": "jetbrains-products",
           "position": 1,
           "category": "CS",
           "prompt": "Name a JetBrains product (IDE, tool or language)",
+          "ignorePrefixes": [],
           "tip": "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings.",
           "answers": [
             {
@@ -577,6 +578,7 @@
           "position": 3,
           "category": "Maths",
           "prompt": "Name a time complexity class",
+          "ignorePrefixes": [],
           "tip": "Profile before you optimise: the JetBrains profilers show where the time really goes.",
           "answers": [
             {
@@ -720,6 +722,7 @@
           "position": 4,
           "category": "CS",
           "prompt": "Name a data structure",
+          "ignorePrefixes": [],
           "tip": "The JetBrains debugger shows maps and lists as tables, so you can inspect them while stepping.",
           "answers": [
             {
@@ -929,6 +932,7 @@
           "position": 5,
           "category": "AI",
           "prompt": "Name a machine learning model or algorithm",
+          "ignorePrefixes": [],
           "tip": "PyCharm and DataSpell run Jupyter notebooks right inside the IDE.",
           "answers": [
             {
@@ -1142,6 +1146,7 @@
           "position": 6,
           "category": "Maths",
           "prompt": "Name a famous mathematical constant or number",
+          "ignorePrefixes": [],
           "tip": "Kotlin has kotlin.math.PI and kotlin.math.E built in.",
           "answers": [
             {

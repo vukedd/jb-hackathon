@@ -61,6 +61,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "api": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/api/mock-backend.interceptor.ts",
+                  "with": "src/app/core/api/mock-backend.interceptor.prod.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -73,6 +84,10 @@
             },
             "development": {
               "buildTarget": "frontend:build:development"
+            },
+            "api": {
+              "buildTarget": "frontend:build:api",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

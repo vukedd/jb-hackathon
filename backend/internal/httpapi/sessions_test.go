@@ -219,7 +219,7 @@ func TestLeaderboardBadParams(t *testing.T) {
 		{"?date=yesterday", "date", "invalid_date"},
 		{"?date=2026-12-32", "date", "invalid_date"},
 		{"?limit=0", "limit", "out_of_range"},
-		{"?limit=21", "limit", "out_of_range"},
+		{"?limit=101", "limit", "out_of_range"},
 		{"?limit=five", "limit", "out_of_range"},
 	}
 	for _, tc := range cases {
@@ -233,8 +233,8 @@ func TestLeaderboardBadParams(t *testing.T) {
 			t.Errorf("%q: details = %+v", tc.query, body.Error.Details)
 		}
 	}
-	if rec := get(t, h, "/api/v1/leaderboard?limit=20", testKey); rec.Code != http.StatusOK {
-		t.Errorf("limit=20 must be allowed, got %d", rec.Code)
+	if rec := get(t, h, "/api/v1/leaderboard?limit=100", testKey); rec.Code != http.StatusOK {
+		t.Errorf("limit=100 must be allowed, got %d", rec.Code)
 	}
 }
 

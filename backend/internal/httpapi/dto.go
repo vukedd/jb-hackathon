@@ -35,6 +35,7 @@ type questionDTO struct {
 	Category       string      `json:"category"`
 	Prompt         string      `json:"prompt"`
 	IgnorePrefixes []string    `json:"ignorePrefixes"`
+	Tip            string      `json:"tip,omitempty"`
 	Answers        []answerDTO `json:"answers"`
 }
 
@@ -43,6 +44,7 @@ type answerDTO struct {
 	Text    string   `json:"text"`
 	Aliases []string `json:"aliases"`
 	Tier    string   `json:"tier"`
+	Fact    string   `json:"fact,omitempty"`
 }
 
 func toTierDTOs(tiers []game.Tier) []tierDTO {
@@ -58,7 +60,7 @@ func toQuestionSetDTO(s *content.QuestionSet) questionSetDTO {
 	for i, q := range s.Questions {
 		as := make([]answerDTO, len(q.Answers))
 		for j, a := range q.Answers {
-			as[j] = answerDTO{ID: a.ID, Text: a.Text, Aliases: emptyIfNil(a.Aliases), Tier: a.Tier}
+			as[j] = answerDTO{ID: a.ID, Text: a.Text, Aliases: emptyIfNil(a.Aliases), Tier: a.Tier, Fact: a.Fact}
 		}
 		qs[i] = questionDTO{
 			ID:             q.ID,
@@ -66,6 +68,7 @@ func toQuestionSetDTO(s *content.QuestionSet) questionSetDTO {
 			Category:       q.Category,
 			Prompt:         q.Prompt,
 			IgnorePrefixes: emptyIfNil(q.IgnorePrefixes),
+			Tip:            q.Tip,
 			Answers:        as,
 		}
 	}

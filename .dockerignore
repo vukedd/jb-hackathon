@@ -7,6 +7,6 @@
 **/*.db-wal
 **/contacts.csv
 **/node_modules
-client/dist
-client/.angular
+frontend/dist
+frontend/.angular
 backend/jetbrillion
