@@ -1,6 +1,5 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { type CanActivateFn, Router } from '@angular/router';
-import { CLIMB_MS } from '../../core/config/game.config';
 import { LeaderboardRepository } from '../../core/leaderboard/leaderboard.repository';
 import { GameEngine } from '../../game/engine/game-engine.service';
 import { PlayerSession } from '../../game/engine/player-session';
@@ -9,6 +8,10 @@ import { EmailView } from './email-view/email-view';
 import { QuestionView } from './question-view/question-view';
 import { SummaryView } from './summary-view/summary-view';
 import { ThanksView } from './thanks-view/thanks-view';
+
+/** Finish screen on phones: the map's collapsed height (px) and its expanded share of the screen height. */
+const FINISH_MAP_MIN = 150;
+const FINISH_MAP_SHARE = 0.5;
 
 /** /play without a username goes to /username first (plan §3.3). */
 export const requireUsername: CanActivateFn = () =>
@@ -23,8 +26,13 @@ export const requireUsername: CanActivateFn = () =>
   imports: [OfficeMap, QuestionView, SummaryView, EmailView, ThanksView],
   providers: [GameEngine],
   template: `
-    <div class="page">
-      <section class="pane">
+    <div
+      class="page"
+      [class.finish]="finish()"
+      [style.--finish-map-full.px]="finishMapFull()"
+      [style.--finish-map-h.px]="finishMapHeight()"
+    >
+      <section class="pane" #pane (scroll)="scrollTop.set(pane.scrollTop)">
         @switch (engine.phase()) {
           @case ('intro') {
             <div class="stack intro">
@@ -57,7 +65,7 @@ export const requireUsername: CanActivateFn = () =>
         [me]="me()"
         [players]="rivals()"
         [kodeeState]="engine.kodeeState()"
-        [travelMs]="climbMs"
+        [travelMs]="engine.climbMs()"
       />
     </div>
   `,
@@ -68,7 +76,31 @@ export class PlayPage implements OnInit {
   private readonly player = inject(PlayerSession);
   private readonly router = inject(Router);
   private readonly leaderboard = inject(LeaderboardRepository);
-  protected readonly climbMs = CLIMB_MS;
+
+  /**
+   * Finish screen on phones: the map starts big and collapses while the page scrolls, then stays
+   * fixed at the top (CSS in play.page.css, phones only; wider screens ignore these values).
+   */
+  protected readonly finish = computed(() => this.engine.phase() === 'summary');
+  private readonly pane = viewChild.required<ElementRef<HTMLElement>>('pane');
+  protected readonly scrollTop = signal(0);
+  /** Expanded height: half the screen. */
+  protected readonly finishMapFull = signal(FINISH_MAP_MIN);
+  protected readonly finishMapHeight = computed(() =>
+    Math.max(FINISH_MAP_MIN, this.finishMapFull() - this.scrollTop()),
+  );
+
+  constructor() {
+    // Entering the finish screen: start at the top with the map expanded.
+    effect(() => {
+      if (!this.finish()) return;
+      untracked(() => {
+        this.finishMapFull.set(Math.max(FINISH_MAP_MIN, Math.round(window.innerHeight * FINISH_MAP_SHARE)));
+        this.pane().nativeElement.scrollTop = 0;
+        this.scrollTop.set(0);
+      });
+    });
+  }
 
   /** Kodee on the map: every meter earned is one km of travel. */
   protected readonly me = computed(() => ({ username: this.engine.username(), meters: this.engine.totalDistance() }));

@@ -6,12 +6,13 @@ import { ApiClient, ApiError } from '../../core/api/api.client';
 import type { QuestionSetsResponse } from '../../core/api/api.models';
 import {
   ANSWER_MS,
-  CLIMB_MS,
+  CARD_MS,
   FACEPLANT_MS,
   INTRO_MS,
   READ_MS,
   RESOLVED_MS,
   THANK_YOU_MS,
+  climbMsFor,
 } from '../../core/config/game.config';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
 import { AppStorage, MemoryStorage } from '../../core/storage/db';
@@ -127,10 +128,11 @@ describe('GameEngine (FakeClock)', () => {
     });
     expect(engine.kodeeState()).toBe('climbing');
     expect(engine.showResultCard()).toBe(false);
-    clock.advance(CLIMB_MS);
+    expect(engine.climbMs()).toBe(climbMsFor(500));
+    clock.advance(climbMsFor(500));
     expect(engine.showResultCard()).toBe(true);
     expect(engine.kodeeState()).toBe('celebrating');
-    clock.advance(RESOLVED_MS - CLIMB_MS);
+    clock.advance(CARD_MS);
     expect(engine.phase()).toBe('reading');
     expect(engine.questionIndex()).toBe(1);
     expect(engine.wrongGuesses()).toEqual([]);
@@ -170,7 +172,9 @@ describe('GameEngine (FakeClock)', () => {
         clock.advance(ANSWER_MS); // timeout on question 3
       } else {
         expect(engine.submitGuess(answerOf(i, tiers[i]))).toBe('accepted');
-        clock.advance(RESOLVED_MS);
+        // Accepted: travel time (grows with km) + card time.
+        expect(engine.phaseTotalMs()).toBe(engine.climbMs() + CARD_MS);
+        clock.advance(engine.phaseTotalMs());
         continue;
       }
       clock.advance(RESOLVED_MS);

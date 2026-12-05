@@ -69,7 +69,7 @@ Both sides must use these values. The client keeps them in `src/app/core/config/
 | `NERVOUS_AT_MS`        | 15000 (remaining) | client |
 | `PANIC_AT_MS`          | 5000 (remaining)  | client |
 | `FACEPLANT_MS`         | 900       | client  |
-| `RESOLVED_MS`          | 7000 (pause after accept/timeout; was 2000 → 4000 → 7000 so Kodee's climb, the result card and the JetBrains Air fact fit; the player can tap to skip ahead) | client |
+| `RESOLVED_MS`          | 7000 (pause after a timeout; was 2000 → 4000 → 7000 so the result card and the JetBrains Air fact fit; the player can tap to skip ahead). After an accepted answer the pause is `climbMsFor(km) + CARD_MS` (5800), so the card's reading time starts when Kodee arrives | client |
 | `THANK_YOU_MS`         | 4000      | client  |
 | `IDLE_RESET_MS`        | 45000 (non-game screens) | client |
 | `PREFETCH_DAYS`        | 3         | client  |
@@ -93,7 +93,7 @@ Both sides must use these values. The client keeps them in `src/app/core/config/
 | Database | **SQLite** (`modernc.org/sqlite`, WAL mode). Storage sits behind an interface (Part 2 §2.4). |
 | Folders | The Angular app lives in **`frontend/`**, the Go server in **`backend/`** (this plan said `client/` and `server/` before). `contract/` and `content/` stay at the repo root. |
 | Question content | **One source:** `contract/tools/build-fixtures.mjs` (+ `facts.mjs`). It writes `content/sets/<date>.yaml` (what the server serves) and `contract/fixtures/question-sets.json` (the server's exact response for 2026-12-10; the backend golden test checks they agree). Until the fair dates are known, every date from 2026-12-05 to 2026-12-12 gets the same set. |
-| Result screen | After an accepted answer Kodee climbs for `CLIMB_MS` (1200, client-only), then a Krillion-style card shows the answer, tier badge + label, a flavour line and `+meters`. Timeout shows "TIME'S UP". Auto-advances after `RESOLVED_MS`; tap to skip ahead. |
+| Result screen | After an accepted answer Kodee travels for `climbMsFor(km)` (client-only; grows with the square root of the distance, 900 ms + up to 3100 ms: Student ≈ 1.2 s, Senior ≈ 2.5 s, JetBrillion 4 s), then a Krillion-style card shows the answer, tier badge + label, a flavour line and `+meters`. Timeout shows "TIME'S UP". Auto-advances after `RESOLVED_MS`; tap to skip ahead. |
 | Trip map (replaces the ladder, 2026-12-05) | Kodee travels a fixed route of JetBrains offices from Belgrade; every point is 1 km (`game/journey/offices.ts`). Offices sit at game km tuned to the career levels (Munich 150 … Boston 6000). Shown live in the side panel on every page (`shared/office-map`), with today's players as pins. The API still says `meters`/`distance`; only the screens say km. |
 | ~~Ladder~~ | Superseded by the trip map. Was: endless, measured in meters (1 rung = 10 m). Biome layers start at each **career level**: `QUESTIONS_PER_SESSION × tier.meters` (Intern 150 m … One in a JetBrillion 6000 m). The summary title is the career level reached by the total distance. |
 | Tier presentation | Badge (`L0`…`L5`, `★`), accent colour and flavour line per tier are client-side only (`game/scoring/scoring.ts`), keyed by tier key. Not part of the API. |
@@ -681,7 +681,7 @@ Phase transitions:
 | `reading` | `READ_MS` elapsed | `answering`; set deadline = now + `ANSWER_MS` |
 | `answering` | accepted guess | `resolved` (`accepted`); record `timeMs` |
 | `answering` | deadline reached | `resolved` (`timeout`); `answerId = null`, `timeMs = ANSWER_MS` |
-| `resolved` | `RESOLVED_MS` elapsed | `reading` (next question) or `summary` after question 6 |
+| `resolved` | `RESOLVED_MS` elapsed (timeout) or `climbMsFor(km) + CARD_MS` (accepted) | `reading` (next question) or `summary` after question 6 |
 | `summary` | entering summary | **write the session to the outbox right away**, before the email screen, so it is not lost if the player walks off |
 | `summary` | player taps Continue | `email` |
 | `email` | submitted or skipped | `thanks`; if an email was given, attach it to the outbox entry |
@@ -702,7 +702,7 @@ answering        → faceplant active (< FACEPLANT_MS since last wrong guess) ? 
                    : remaining > NERVOUS_AT_MS ? 'idle'
                    : remaining > PANIC_AT_MS   ? 'nervous'
                    : 'panicking'
-resolved/accepted→ 'climbing' for CLIMB_MS, then 'celebrating' (while the result card shows)
+resolved/accepted→ 'climbing' for climbMsFor(km), then 'celebrating' (while the result card shows)
 resolved/timeout → 'disappointed'
 summary+         → 'celebrating'
 ```

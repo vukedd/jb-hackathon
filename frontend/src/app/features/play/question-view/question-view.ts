@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SoundEffectsService } from '../../../core/audio/sound-effects.service';
-import { ANSWER_MS, CLIMB_MS, READ_MS } from '../../../core/config/game.config';
+import { ANSWER_MS, READ_MS } from '../../../core/config/game.config';
 import { QuestionSetRepository } from '../../../core/content/question-set.repository';
 import { LeaderboardRepository } from '../../../core/leaderboard/leaderboard.repository';
 import { GameEngine } from '../../../game/engine/game-engine.service';
@@ -121,7 +121,7 @@ export class QuestionView {
     const to = this.engine.totalDistance();
     const from = to - result.meters;
     const passed = overtakes(from, to, this.leaderboard.rivalsFor(set.date, this.engine.sessionId()));
-    const climbSeconds = CLIMB_MS / 1000;
+    const climbSeconds = this.engine.climbMs() / 1000;
     this.sound.climb(
       result.tier,
       passed.map((o) => o.atFraction * climbSeconds),

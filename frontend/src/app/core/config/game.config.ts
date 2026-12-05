@@ -7,7 +7,7 @@ export const ANSWER_MS = 25000;
 export const NERVOUS_AT_MS = 15000;
 export const PANIC_AT_MS = 5000;
 export const FACEPLANT_MS = 900;
-/** Pause after accept/timeout. Client-only; raised from 2000 so the climb + result card fit. */
+/** Pause after a timeout (the card shows straight away). An accepted answer pauses climbMsFor(km) + CARD_MS. */
 export const RESOLVED_MS = 7000; // room to read the JetBrains Air fact; tap skips
 export const THANK_YOU_MS = 4000;
 export const IDLE_RESET_MS = 45000;
@@ -24,8 +24,20 @@ export const TIMEZONE = 'Europe/Belgrade';
 
 /** Client-only presentation timings. */
 export const INTRO_MS = 2000;
-/** Part of RESOLVED_MS spent climbing before the result card shows. */
-export const CLIMB_MS = 1200;
+/**
+ * How long Kodee travels for an answer before the result card shows. It grows with the distance
+ * (square root, so speed rises gently instead of 100× from Student to JetBrillion):
+ * 10 km ≈ 1.2 s · 50 km ≈ 1.6 s · 150 km ≈ 2.1 s · 250 km ≈ 2.5 s · 500 km ≈ 3.1 s · 1000 km = 4 s.
+ */
+export const CLIMB_MS_MIN = 900;
+export const CLIMB_MS_MAX = 4000;
+const CLIMB_MS_FULL_KM = 1000;
+export function climbMsFor(meters: number): number {
+  const share = Math.sqrt(Math.min(Math.max(meters, 0), CLIMB_MS_FULL_KM) / CLIMB_MS_FULL_KM);
+  return Math.round(CLIMB_MS_MIN + (CLIMB_MS_MAX - CLIMB_MS_MIN) * share);
+}
+/** The result card stays this long after Kodee arrives (time to read the JetBrains Air fact; tap skips). */
+export const CARD_MS = 5800;
 /** Easing of the climb (CSS cubic-bezier). Sounds use the same curve to stay in sync with the ladder. */
 export const CLIMB_EASING: readonly [number, number, number, number] = [0.45, 0, 0.2, 1];
 /** Ladder scale: one rung is this many meters. */
