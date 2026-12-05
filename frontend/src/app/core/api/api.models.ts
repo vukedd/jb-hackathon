@@ -1,4 +1,4 @@
-/** Types that match JETBRILLION_PLAN.md Part 1 exactly. */
+/** Types that match JETBRILLION_PLAN.md (repo root) Part 1 exactly. */
 
 export type TierKey = 'student' | 'intern' | 'junior' | 'medior' | 'senior' | 'staff' | 'jetbrillion';
 

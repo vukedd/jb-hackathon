@@ -1,13 +1,14 @@
 # Jetbrillion: Implementation Plan
 
 > **Audience:** the server team, the client team and the coding agents working for them.
+> **Location:** `JETBRILLION_PLAN.md` at the repository root is the only copy (merged on 2026-12-05 from the former `frontend/` and `backend/docs/` copies). Status and how-to-run: `README.md`; frontend task board: `frontend/FRONTEND_TASKS.md`.
 > **Rule for agents:** this file is the source of truth. If an implementation needs to deviate from the API contract (Part 1), update this file in the same change and flag it to the other team. Do not invent endpoints, fields or folders that are not described here without doing so.
 
 ---
 
 ## 0. Product summary
 
-Jetbrillion is a Krillion-style booth game for the JetBrains job-fair stand, played on staff-provided tablets. A player answers **6 questions** (CS, Maths, AI). For each question they type answers; the **more niche** an accepted answer, the higher Kodee climbs the career ladder.
+Jetbrillion is a Krillion-style booth game for the JetBrains job-fair stand, played on staff-provided tablets. A player answers **6 questions** (CS, Maths, AI). For each question they type answers; the **more niche** an accepted answer, the further Kodee travels: from the Belgrade office through every JetBrains office on a map (Dokle-style; 1 point = 1 km).
 
 | Tier key       | Label                 | Meters |
 |----------------|-----------------------|-------:|
@@ -22,7 +23,7 @@ Jetbrillion is a Krillion-style booth game for the JetBrains job-fair stand, pla
 ### Session flow
 
 ```
-Home ──► Username ──► Intro (Kodee at the bottom of the ladder)
+Home ──► Username ──► Intro (Kodee in Belgrade, at the start of the trip)
                           │
           ┌───────────────┘
           ▼
@@ -68,7 +69,7 @@ Both sides must use these values. The client keeps them in `src/app/core/config/
 | `NERVOUS_AT_MS`        | 15000 (remaining) | client |
 | `PANIC_AT_MS`          | 5000 (remaining)  | client |
 | `FACEPLANT_MS`         | 900       | client  |
-| `RESOLVED_MS`          | 2000 (pause after accept/timeout) | client |
+| `RESOLVED_MS`          | 7000 (pause after accept/timeout; was 2000 → 4000 → 7000 so Kodee's climb, the result card and the JetBrains Air fact fit; the player can tap to skip ahead) | client |
 | `THANK_YOU_MS`         | 4000      | client  |
 | `IDLE_RESET_MS`        | 45000 (non-game screens) | client |
 | `PREFETCH_DAYS`        | 3         | client  |
@@ -90,6 +91,12 @@ Both sides must use these values. The client keeps them in `src/app/core/config/
 | Stale leaderboard while offline | Accepted; it corrects itself on the next sync. |
 | Email consent | Left out of the demo. Keep a placeholder in the email screen for the real fair. |
 | Database | **SQLite** (`modernc.org/sqlite`, WAL mode). Storage sits behind an interface (Part 2 §2.4). |
+| Folders | The Angular app lives in **`frontend/`**, the Go server in **`backend/`** (this plan said `client/` and `server/` before). `contract/` and `content/` stay at the repo root. |
+| Question content | **One source:** `contract/tools/build-fixtures.mjs` (+ `facts.mjs`). It writes `content/sets/<date>.yaml` (what the server serves) and `contract/fixtures/question-sets.json` (the server's exact response for 2026-12-10; the backend golden test checks they agree). Until the fair dates are known, every date from 2026-12-05 to 2026-12-12 gets the same set. |
+| Result screen | After an accepted answer Kodee climbs for `CLIMB_MS` (1200, client-only), then a Krillion-style card shows the answer, tier badge + label, a flavour line and `+meters`. Timeout shows "TIME'S UP". Auto-advances after `RESOLVED_MS`; tap to skip ahead. |
+| Trip map (replaces the ladder, 2026-12-05) | Kodee travels a fixed route of JetBrains offices from Belgrade; every point is 1 km (`game/journey/offices.ts`). Offices sit at game km tuned to the career levels (Munich 150 … Boston 6000). Shown live in the side panel on every page (`shared/office-map`), with today's players as pins. The API still says `meters`/`distance`; only the screens say km. |
+| ~~Ladder~~ | Superseded by the trip map. Was: endless, measured in meters (1 rung = 10 m). Biome layers start at each **career level**: `QUESTIONS_PER_SESSION × tier.meters` (Intern 150 m … One in a JetBrillion 6000 m). The summary title is the career level reached by the total distance. |
+| Tier presentation | Badge (`L0`…`L5`, `★`), accent colour and flavour line per tier are client-side only (`game/scoring/scoring.ts`), keyed by tier key. Not part of the API. |
 
 ---
 
@@ -158,8 +165,9 @@ Returns the sets for `from` through `from + days - 1`. `from` defaults to today,
           "category": "CS",
           "prompt": "Name a Git command",
           "ignorePrefixes": ["git"],
+          "tip": "The Git tool window in JetBrains IDEs can do an interactive rebase without the terminal.",
           "answers": [
-            { "id": "clone", "text": "clone", "aliases": [], "tier": "student" },
+            { "id": "clone", "text": "clone", "aliases": [], "tier": "student", "fact": "git clone copies the whole repository, including its full history." },
             { "id": "cherrypick", "text": "cherry-pick", "aliases": [], "tier": "medior" },
             { "id": "rerere", "text": "rerere", "aliases": [], "tier": "jetbrillion" }
           ]
@@ -173,6 +181,7 @@ Returns the sets for `from` through `from + days - 1`. `from` defaults to today,
 Field notes:
 
 - `id` of a set is its date. There is one set per date.
+- `fact` (per answer) and `tip` (per question) are optional, display-only strings for the "JetBrains Air suggests" box on the result card. The server returns them only when set (`omitempty`) and never scores with them.
 - `version` is a short hash of the set's content. The client replaces its cached copy when the version changes.
 - `answers[].id` is the **normalized form of `text`** (see §1.8). It is unique within its question and is what the client sends back.
 - `ignorePrefixes` are stripped from the start of the player's normalized input before matching, so "git rebase" matches "rebase". Always present; `[]` when the question has none (likewise `aliases`).
@@ -223,7 +232,7 @@ Responses: `204 No Content`; `404` if the session is not stored yet (the client 
 
 ### 1.7 `GET /api/v1/leaderboard?date=2026-12-10&limit=5`
 
-`date` defaults to today, `limit` defaults to 5 (maximum 20). Hidden sessions are excluded. An invalid `date` (reason `invalid_date`) or a `limit` outside 1–20 (reason `out_of_range`) returns `400 validation_failed`. A date with no sessions returns `"entries": []`.
+`date` defaults to today, `limit` defaults to 5 (maximum 100: the client asks for 100 to draw every player of the day on the office map; the tables still show the top 5). Hidden sessions are excluded. An invalid `date` (reason `invalid_date`) or a `limit` outside 1–100 (reason `out_of_range`) returns `400 validation_failed`. A date with no sessions returns `"entries": []`.
 
 ```json
 {
@@ -273,7 +282,7 @@ The shared test vectors live in `contract/normalize_cases.json`. **Both the Go a
 - `log/slog` for structured logs, configuration through environment variables.
 - `gopkg.in/yaml.v3` for content files.
 - `golang.org/x/text/unicode/norm` for the NFKD step of normalization (§1.8); the standard library has no Unicode normalization.
-- Database driver: `modernc.org/sqlite` (pure Go, no cgo) if SQLite is chosen, or `jackc/pgx` for Postgres.
+- Database driver: `modernc.org/sqlite` (pure Go, no cgo).
 - Migrations: plain `.sql` files embedded with `embed`, run at startup by a small runner (or `pressly/goose`).
 - Keep dependencies to this list unless there is a clear reason to add one.
 
@@ -281,22 +290,25 @@ The shared test vectors live in `contract/normalize_cases.json`. **Both the Go a
 
 ```
 jb-hackathon/                    ← repository root
+├── JETBRILLION_PLAN.md          ← this file
+├── README.md                    ← status, how to run and test, open issues
 ├── contract/
-│   ├── normalize_cases.json     ← shared normalization test vectors
+│   ├── normalize_cases.json     ← shared normalization test vectors (hand-maintained)
 │   ├── username_blocklist.json  ← shared username blocklist (§2.6)
-│   └── fixtures/                ← example API responses (client mocks, server golden tests)
-│       ├── question-sets.json
-│       └── leaderboard.json
+│   ├── fixtures/                ← client mocks + server golden test
+│   │   ├── question-sets.json   ← GENERATED by tools/build-fixtures.mjs; do not hand-edit
+│   │   └── leaderboard.json     ← GENERATED (dev mock players)
+│   └── tools/
+│       ├── build-fixtures.mjs   ← question content source: run `node contract/tools/build-fixtures.mjs .`
+│       └── facts.mjs            ← "JetBrains Air suggests" facts and tips
 ├── content/
-│   └── sets/
-│       ├── 2026-12-10.yaml
-│       └── 2026-12-11.yaml
+│   └── sets/                    ← GENERATED <date>.yaml, one per day (what the server serves)
 ├── backend/                     ← Go server (module `jetbrillion`)
-│   ├── docs/JETBRILLION_PLAN.md ← this file
-│   ├── Dockerfile               ← build from the repo root: docker build -f backend/Dockerfile .
-│   ├── requests.http            ← every endpoint with checks (GoLand HTTP client; http-client.env.json)
+│   ├── Dockerfile               ← build from the repo root: docker build -f backend/Dockerfile . (builds frontend/ too)
+│   ├── requests.http            ← every endpoint with checks (JetBrains HTTP client; http-client.env.json)
+│   ├── testdata/content/        ← fixed sample set the Go tests use (never the real content/)
 │   └── deploy/                  ← docker-compose.yml + Caddyfile (HTTPS), .env.example
-└── client/
+└── frontend/                    ← Angular client
 ```
 
 ```
@@ -349,6 +361,8 @@ Dependencies only point inward: `httpapi → session → (content, game, store)`
 | `USERNAME_BLOCKLIST` | `../contract/username_blocklist.json` | The server refuses to start if the file is missing or invalid |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. One log line per request (method, path, status, duration; never bodies, headers, emails or keys). `/healthz` is logged only at `debug` |
 
+Locally the server also reads `backend/.env` (copy `.env.example`; it is gitignored); real environment variables win. The example accepts the device keys `dev` and `dev-tablet` (the frontend's dev-build default) and allows `CORS_ORIGIN=http://localhost:4200`.
+
 With `STATIC_DIR` set: existing files are served as-is; paths without a file extension (client routes such as `/leaderboard`) get `index.html`; missing paths with an extension are a real `404`, never HTML; `/api/*` never falls back to the app; `index.html`, `ngsw.json` and `ngsw-worker.js` are sent with `Cache-Control: no-cache`. The server refuses to start if `STATIC_DIR` has no `index.html`. With `CORS_ORIGIN` set, that one origin may call the API (methods `GET, POST`, headers `Content-Type, X-Device-Key`); preflights are answered before the device-key check.
 
 Serving the client from the Go server (`STATIC_DIR`) is the recommended setup: one origin, no CORS, and one HTTPS certificate. HTTPS is **required**, because service workers and `crypto.randomUUID()` only work in secure contexts.
@@ -357,7 +371,7 @@ Serving the client from the Go server (`STATIC_DIR`) is the recommended setup: o
 
 Question content is **read-only and lives in memory** (loaded from YAML at startup). The database stores only sessions, their answers and contacts.
 
-**Recommendation:** SQLite in WAL mode. The booth runs a single server, the write load is a few sessions per minute, there is nothing to operate, and backup means copying one file. Choose Postgres only if the server will run on shared infrastructure that already provides it. The SQL below works on both.
+**Decision:** SQLite in WAL mode. The booth runs a single server, the write load is a few sessions per minute, there is nothing to operate, and backup is one command (`backup`, §2.7).
 
 ```sql
 CREATE TABLE sessions (
@@ -427,7 +441,7 @@ Idempotent insert: `INSERT … ON CONFLICT (id) DO NOTHING`, then check the affe
 
 ### 2.5 Content files and validation
 
-One YAML file per date in `content/sets/`. Quote every string, so values like `null`, `1.10` or `true` stay strings.
+One YAML file per date in `content/sets/`. Quote every string, so values like `null`, `1.10` or `true` stay strings. **The files are generated** by `contract/tools/build-fixtures.mjs`: edit the questions there and run `node contract/tools/build-fixtures.mjs .` from the repo root, never edit the YAML by hand. Optional display-only fields: `tip` per question, `fact` per answer.
 
 ```yaml
 id: "2026-12-10"
@@ -462,15 +476,15 @@ Note: non-Latin letters are dropped by normalization, so `"O(α(n))"` normalizes
 - **No collisions:** the normalized forms of all `text` and `aliases` values are unique within a question (two answers must not normalize to the same key).
 - Warning (not an error) for fewer than 30 answers in a question, and for any date in the configured fair period that has no set.
 
-Content-editing rule for the fair: **once a set's day has started, never change an answer's `text`**, because that changes its ID. Add aliases instead. Changing tiers or adding answers is fine.
+Content-editing rule for the fair: **once a set's day has started, never change an answer's `text`**, because that changes its ID. Add aliases instead. Changing tiers or adding answers is fine. Careful: the generator rewrites **every** date, including today's, so during the fair change answer texts only for future days.
 
-`version` is the first 8 hex characters of SHA-256 over the set's canonical JSON form (the loaded set, including derived answer IDs and positions, with an empty `version`), computed at load time. Comments and formatting in the YAML do not change it. After changing `content/sets/2026-12-10.yaml`, regenerate the fixture with `go test ./internal/httpapi -run Golden -update`.
+`version` is the first 8 hex characters of SHA-256 over the set's canonical JSON form (the loaded set, including derived answer IDs and positions, with an empty `version`, encoded like Go's `json.Marshal`), computed at load time. Comments and formatting in the YAML do not change it. The generator computes the same hash for the fixture; `TestQuestionSetsGolden` fails if the generator and the server ever disagree (`go test ./internal/httpapi -run Golden -update` takes the server's output instead).
 
 ### 2.6 Submission handling (`session.Service.Submit`)
 
 1. Decode with `http.MaxBytesReader` (64 KB) and `DisallowUnknownFields`.
 2. Validate structure (these return `400`):
-   - `id` is a UUID; `username` is trimmed, `USERNAME_MIN` to `USERNAME_MAX` characters (counted as Unicode characters), letters (any script, so `Đorđe` is fine), digits, space, `_` or `-`.
+   - `id` is a UUID; `username` is trimmed, `USERNAME_MIN` to `USERNAME_MAX` characters (counted as Unicode code points), letters (any script, so `Đorđe` is fine), decimal digits (`unicode.IsDigit`; the client uses `\p{Nd}`, so `x²` is refused on both sides), space, `_` or `-`.
    - `questionSetVersion` is not empty. `startedAt` and `finishedAt` are present.
    - `questionSetId` exists in the loaded content.
    - `answers` has exactly 6 entries; `answers[i].questionId` equals the set's question `i`.
@@ -482,7 +496,7 @@ Content-editing rule for the fair: **once a set's day has started, never change 
 4. Sum the meters into `distance`; set `received_at` and `device`.
 5. `InsertSession`; respond `201`, or `200` with the stored record if it already existed.
 
-Username blocklist: `contract/username_blocklist.json` (a JSON array of strings), shared by server and client. A username is rejected (`400 validation_failed`, reason `username_not_allowed`) when `normalize(username)` (§1.8) contains `normalize(entry)` for any entry, so `FUCK`, `f u c k`, `f-u-c-k` and `fück` all match `fuck`. The client must use exactly this rule before the game starts. Known cost: removing spaces causes false positives (`pick a card` contains `picka`); add common names that must pass to `TestSharedBlocklist` before adding an entry.
+Username blocklist: `contract/username_blocklist.json` (a JSON array of strings), shared by server and client (`frontend/src/app/core/config/username-rules.ts` imports the same file). A username is rejected (`400 validation_failed`, reason `username_not_allowed`) when `normalize(username)` (§1.8) contains `normalize(entry)` for any entry, so `FUCK`, `f u c k`, `f-u-c-k` and `fück` all match `fuck`. Client and server must use exactly this rule: a name the client accepts but the server refuses ends up as a dead letter. Known cost: substring matching causes false positives (`pick a card` contains `picka`; see the open issues in `README.md`); add common names that must pass to `TestSharedBlocklist` before adding an entry.
 
 ### 2.7 CLI subcommands
 
@@ -499,7 +513,8 @@ Username blocklist: `contract/username_blocklist.json` (a JSON array of strings)
 - `game`: scoring table tests, including unknown answer IDs and timeouts.
 - `session`: submission validation table tests; idempotency (submitting twice gives `inserted=false` and the same distance).
 - `store`: run against an in-memory SQLite database (`file::memory:?cache=shared`): insert, conflict, leaderboard ordering with ties, hidden sessions excluded, contact upsert, contact for an unknown session.
-- `httpapi`: `httptest` tests for each endpoint and error code; golden test comparing `GET /question-sets` with `contract/fixtures/question-sets.json`.
+- `httpapi`: `httptest` tests for each endpoint and error code; golden test comparing `GET /question-sets` (real `content/`) with `contract/fixtures/question-sets.json`.
+- Tests other than the golden test and `TestRealContentIsValid` load `backend/testdata/content`, a fixed sample, so changing the real questions never breaks them.
 
 ### 2.9 Server milestones
 
@@ -525,7 +540,7 @@ Username blocklist: `contract/username_blocklist.json` (a JSON array of strings)
 ### 3.2 Folder structure
 
 ```
-client/src/app/
+frontend/src/app/
 ├── app.config.ts
 ├── app.routes.ts
 ├── core/
@@ -569,7 +584,8 @@ client/src/app/
 │   └── setup/                   # hidden staff screen
 └── shared/
     ├── kodee/                   # KodeeComponent
-    ├── ladder/                  # LadderComponent (tier floors, camera follows Kodee)
+    ├── office-map/              # OfficeMapComponent: the trip map (side panel + summary + leaderboard)
+    ├── ladder/                  # (unused since the trip map; kept for now)
     ├── leaderboard-table/       # used by the leaderboard page and the summary
     ├── timer-bar/
     └── idle-reset.directive.ts
@@ -579,7 +595,7 @@ client/src/app/
 
 | Path | Component | Notes |
 |------|-----------|-------|
-| `/` | Home | Buttons: **Climb career ladder**, **Leaderboard** |
+| `/` | Home | Buttons: **Start the trip**, **Leaderboard** |
 | `/leaderboard` | Leaderboard page | Today's top 5 from cache; refreshes in the background when online |
 | `/username` | Username | Then goes to `/play` |
 | `/play` | Play page | The **whole game runs inside this one route**, driven by the engine's phase. No route changes mid-game. |
@@ -618,7 +634,8 @@ Remove question sets and leaderboards older than today − 1 at startup.
 A single injectable service, scoped to the Play page, that owns all game state as signals. Components only read signals and call methods; they **contain no timing or game logic**.
 
 ```ts
-type Phase = 'intro' | 'reading' | 'answering' | 'resolved' | 'summary' | 'email' | 'thanks';
+// 'idle' = engine created, no game started yet (client addition).
+type Phase = 'idle' | 'intro' | 'reading' | 'answering' | 'resolved' | 'summary' | 'email' | 'thanks';
 type ResolvedOutcome = 'accepted' | 'timeout';
 type KodeeState = 'climbing' | 'idle' | 'nervous' | 'panicking'
                 | 'faceplant' | 'disappointed' | 'celebrating';
@@ -649,7 +666,7 @@ interface SessionResult {
 Public API:
 
 ```ts
-start(username: string): void          // picks the set, creates the session id, phase = 'intro'
+start(username: string): boolean       // picks the set, creates the session id, phase = 'intro'; false = no content
 submitGuess(raw: string): GuessOutcome // 'empty' | 'wrong' | 'accepted' (only while answering)
 submitEmail(email: string | null): void
 // signals: phase, questionIndex, currentQuestion, remainingMs, kodeeState,
@@ -685,7 +702,7 @@ answering        → faceplant active (< FACEPLANT_MS since last wrong guess) ? 
                    : remaining > NERVOUS_AT_MS ? 'idle'
                    : remaining > PANIC_AT_MS   ? 'nervous'
                    : 'panicking'
-resolved/accepted→ 'climbing'
+resolved/accepted→ 'climbing' for CLIMB_MS, then 'celebrating' (while the result card shows)
 resolved/timeout → 'disappointed'
 summary+         → 'celebrating'
 ```
@@ -729,6 +746,7 @@ interface OutboxEntry {
   attempts: number;
   nextAttemptAt: number;       // epoch ms, for backoff
   createdAt: number;
+  distance: number;            // client-computed, only to show unsent runs on the leaderboard; never sent
 }
 ```
 
@@ -780,7 +798,7 @@ interface OutboxEntry {
 ### 3.13 Testing (required)
 
 - **Unit:** normalization vectors, matcher cases (§3.7), Jaro–Winkler values, engine transitions and Kodee thresholds with `FakeClock`, outbox status-code handling with a mocked `HttpClient`, leaderboard merge (ties, duplicates, outside row).
-- **End-to-end (Playwright):**
+- **End-to-end (Playwright):** `npm run e2e` runs 1–3 below against the dev mock and a fake API; `npm run e2e:api` (`playwright.api.config.ts`, needs Go) plays a full game against the real Go server serving the production build.
   1. Happy path: username → 6 questions using fixture content → summary → email → thanks → home.
   2. Offline: load online, run setup, go offline (`context.setOffline(true)`), reload, play a full game, check the summary shows the merged leaderboard, go back online, check that the submission reaches a mock server exactly once.
   3. Wrong guesses, then timeout: question scores 0 and Kodee is in the disappointed state.
@@ -791,7 +809,7 @@ interface OutboxEntry {
 |---|-------|-----------|
 | C1 | Scaffold, routes, setup screen, API client + interceptor, IndexedDB, question-set fetch/cache/choose (use `contract/fixtures` until server S1 is ready) | A set is cached and survives a reload without network |
 | C2 | Game engine + matcher + scoring with plain placeholder UI | A full game can be played start to finish; unit tests pass |
-| C3 | Real screens: Home, Username, question view with timer bar, Kodee states, ladder, summary, email, thanks | Matches the flow in Part 0 |
+| C3 | Real screens: Home, Username, question view with timer bar, Kodee states, ladder (since replaced by the office trip map), summary, email, thanks | Matches the flow in Part 0 |
 | C4 | Outbox + sync, leaderboard merge + outside row, PWA offline shell | E2E offline scenario passes |
 | C5 | Kiosk polish: idle reset, input attributes, fullscreen manifest, performance on the actual booth tablets | Tested on the real devices |
 
@@ -800,7 +818,7 @@ interface OutboxEntry {
 ## Part 4: Working agreements (for people and agents)
 
 1. **The contract comes first.** Part 1 and `contract/` are agreed before either side builds against them. A contract change is one commit that updates this file, `contract/fixtures` and both implementations (or opens a task for the other team).
-2. **Parallel work:** the client develops against `contract/fixtures/*.json` through the Angular dev-server proxy or a mock interceptor until the matching server milestone is ready.
+2. **Parallel work:** the client develops against `contract/fixtures/*.json` through the mock interceptor (`npm start`), or against the real server through the dev-server proxy (`npm run start:api`, `frontend/proxy.conf.json`).
 3. **Folders are fixed.** New code goes in the folder this plan prescribes. If no folder fits, extend this plan first.
 4. **Logic lives in services, not components.** Components render signals and forward user events.
 5. **Tests are not optional** for: normalization, matching, scoring, submission validation, idempotency, the outbox and the leaderboard merge.
@@ -812,8 +830,9 @@ interface OutboxEntry {
 
 | Item | Owner | Default if not decided |
 |------|-------|------------------------|
-| Hosting and HTTPS certificate for the booth | Server | **Done:** `backend/deploy/` runs the server behind Caddy. With a public domain: Let's Encrypt. On a booth LAN without one: Caddy's local CA, whose root certificate must be installed on each tablet once |
+| Hosting and HTTPS certificate for the booth | Server | **Done:** `backend/deploy/` runs the server behind Caddy. With a public domain: Let's Encrypt. On a booth LAN without one: Caddy's local CA, whose root certificate must be installed on each tablet once. Not yet tried end to end. |
 | Kodee asset format and the actual animations | Client + design | Placeholder SVGs per state |
-| Fair dates (for the content validator's coverage warning) | Content | — |
+| Fair dates (for the content validator's coverage warning) | Content | **Unknown.** Placeholder: 2026-12-05 to 2026-12-12 (`FIRST_DATE`/`LAST_DATE` in `build-fixtures.mjs`), same questions every day. Needed: the real dates and a different set per fair day. |
 | Email consent text for the real fair | Product | Not in the demo |
-| Optional: after each question, show the 1–2 most niche answers ("A JetBrillion would have said: `rerere`") | Product | Not in v1; easy to add in `resolved` |
+| ~~Optional: after each question, show the 1–2 most niche answers~~ | Product | **Done** in the result card: "JetBrains Air suggests" shows the answer's `fact` (or the question's `tip`) and one One-in-a-JetBrillion answer you could have given. |
+| Office trip (Dokle-style map) | Client | Meters = game km along a fixed route of JetBrains offices from Belgrade (`game/journey/offices.ts`). Shown on the summary and the leaderboard page. Map art: Natural Earth 110m land (public domain) in `public/map/world.svg`. |
