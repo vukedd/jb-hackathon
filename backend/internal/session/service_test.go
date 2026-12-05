@@ -20,7 +20,8 @@ var received = time.Date(2026, 12, 10, 9, 17, 0, 0, time.UTC)
 
 func newTestService(t *testing.T) (*Service, store.Store) {
 	t.Helper()
-	lib, rep := content.Load(filepath.Join("..", "..", "..", "content"), content.Rules{
+	// backend/testdata/content: a fixed sample, so content changes never break these tests.
+	lib, rep := content.Load(filepath.Join("..", "..", "testdata", "content"), content.Rules{
 		QuestionsPerSession: game.QuestionsPerSession,
 		Tiers:               game.TierKeys(),
 	})
@@ -39,7 +40,7 @@ func newTestService(t *testing.T) (*Service, store.Store) {
 
 func id(s string) *string { return &s }
 
-// validSubmission scores 1000 + 50 + 0 + 0 + 150 + 10 = 1210 m against content/sets/2026-12-10.yaml.
+// validSubmission scores 1000 + 50 + 0 + 0 + 150 + 10 = 1210 m against backend/testdata/content/sets/2026-12-10.yaml.
 func validSubmission() Submission {
 	return Submission{
 		ID:                 "7b1e4c1e-1f0b-4f7a-9a59-0f4a1a7f1c2d",

@@ -1,0 +1,86 @@
+<section class="setup">
+  <div class="stack">
+    <p class="eyebrow">// staff only</p>
+    <h1 class="heading">Tablet setup</h1>
+
+    @if (settings.keyInvalid()) {
+      <p class="badge-error" role="alert">Device key invalid: the server answered 401. Syncing is paused.</p>
+    }
+
+    <form class="form" (submit)="save($event)">
+      <label>
+        <span>Server URL <small>(blank = same origin)</small></span>
+        <input
+          class="input"
+          type="url"
+          placeholder="https://jetbrillion.example.com"
+          autocomplete="off"
+          spellcheck="false"
+          [value]="serverUrl()"
+          (input)="serverUrl.set(value($event))"
+        />
+      </label>
+      <label>
+        <span>Device key</span>
+        <input
+          class="input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [value]="deviceKey()"
+          (input)="deviceKey.set(value($event))"
+        />
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">Save &amp; sync</button>
+        <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="testConnection()">Test connection</button>
+      </div>
+      @if (saved()) {
+        <p class="ok">Saved.</p>
+      }
+      @if (testResult(); as result) {
+        <p class="result">{{ result }}</p>
+      }
+    </form>
+
+    <h2 class="sub">Status</h2>
+    <dl class="status">
+      <dt>Network</dt>
+      <dd [class]="'net-' + connectivity.status()">{{ connectivity.status() }}</dd>
+      <dt>Last sync</dt>
+      <dd>{{ content.lastSyncAt() ? (content.lastSyncAt() | date: 'HH:mm:ss') : 'never' }}</dd>
+      @if (content.lastError(); as err) {
+        <dt>Last sync error</dt>
+        <dd class="net-offline">{{ err }}</dd>
+      }
+      <dt>Cached sets</dt>
+      <dd>
+        @for (set of content.sets(); track set.date) {
+          <span class="set">{{ set.date }} · v{{ set.version }}</span>
+        } @empty {
+          none
+        }
+      </dd>
+      <dt>Playing</dt>
+      <dd>{{ content.chooseSet()?.date ?? '—' }}</dd>
+      <dt>Pending outbox</dt>
+      <dd>{{ outbox.entries().length }}</dd>
+      <dt>Dead letters</dt>
+      <dd>{{ outbox.deadLetterCount() }}</dd>
+    </dl>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="syncNow()">Sync now</button>
+      <button
+        type="button"
+        class="btn btn-danger"
+        [disabled]="busy() || outbox.deadLetterCount() === 0"
+        (click)="clearDeadLetters()"
+      >
+        Clear dead letters
+      </button>
+      <a class="btn btn-secondary" routerLink="/">Done</a>
+    </div>
+  </div>
+</section>

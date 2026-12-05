@@ -1,5 +1,6 @@
 # local build output and database
 /jetbrillion
+/jetbrillion.exe
 *.db
 *.db-shm
 *.db-wal

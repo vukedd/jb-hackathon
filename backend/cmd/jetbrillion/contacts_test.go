@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -104,7 +105,8 @@ func TestExportContactsCommand(t *testing.T) {
 	}
 
 	info, _ := os.Stat(out)
-	if info.Mode().Perm() != 0o600 {
+	// Windows has no Unix permission bits (Go reports 0666), so only check elsewhere.
+	if runtime.GOOS != "windows" && info.Mode().Perm() != 0o600 {
 		t.Errorf("file mode = %v, want 0600 (personal data)", info.Mode().Perm())
 	}
 }

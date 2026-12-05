@@ -1,0 +1,89 @@
+@if (!follow() && leg(); as l) {
+  <p class="caption">
+    <span class="km">✈ {{ me()!.meters }} km from Belgrade</span>
+    · reached <strong>{{ l.reached.city }}</strong>
+    @if (l.next; as n) {
+      · next: {{ n.city }} in {{ n.km - me()!.meters }} km
+    } @else {
+      · the whole trip, around the world! 🌍
+    }
+  </p>
+}
+
+<div class="frame">
+  <svg [attr.viewBox]="viewBox()" preserveAspectRatio="xMidYMid slice" role="img"
+    [attr.aria-label]="me() ? 'Kodee is ' + shownKm().toFixed(0) + ' km from Belgrade' : 'Map of the JetBrains offices trip'">
+    <rect [attr.x]="camera().x" [attr.y]="camera().y" [attr.width]="camera().w" [attr.height]="camera().h" fill="#1A1C2B" />
+    <image href="/map/world.svg" x="0" y="0" [attr.width]="mapWidth" [attr.height]="mapHeight" />
+    <image href="/map/world.svg" [attr.x]="mapWidth" y="0" [attr.width]="mapWidth" [attr.height]="mapHeight" />
+
+    <path class="route" [attr.d]="route" [attr.stroke-width]="unit() * 0.35"
+      [attr.stroke-dasharray]="unit() * 1.2 + ' ' + unit() * 0.9" />
+    @if (travelled(); as t) {
+      <path class="travelled" [attr.d]="t" [attr.stroke-width]="unit() * 0.6" />
+    }
+
+    @for (o of offices(); track o.key) {
+      <g class="office" [class.reached]="o.reached" [class.start]="o.km === 0">
+        <title>{{ o.city }}, {{ o.country }} · {{ o.role }} · {{ o.km }} km</title>
+        <rect [attr.x]="o.x - unit()" [attr.y]="o.y - unit()" [attr.width]="unit() * 2" [attr.height]="unit() * 2"
+          [attr.rx]="unit() * 0.3" [attr.stroke-width]="unit() * 0.35" />
+        <text [attr.x]="o.x + unit() * (o.labelSide === 'left' ? -1.6 : o.labelSide === 'right' ? 1.6 : 0)"
+          [attr.y]="o.y + unit() * (o.labelSide ? 0.8 : 3.6)"
+          [attr.text-anchor]="o.labelSide === 'left' ? 'end' : o.labelSide === 'right' ? 'start' : 'middle'"
+          [attr.font-size]="unit() * 2.3"
+          [attr.stroke-width]="unit() * 0.6">{{ o.city }}</text>
+      </g>
+    }
+
+    @for (p of pins(); track p.key) {
+      <g class="player" [class.passed]="p.passed">
+        <title>{{ p.label }} · {{ p.meters }} km</title>
+        <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="unit() * 0.9" [attr.stroke-width]="unit() * 0.3" />
+        <text [attr.x]="p.lx" [attr.y]="p.ly" [attr.text-anchor]="p.anchor" [attr.font-size]="unit() * 2"
+          [attr.stroke-width]="unit() * 0.55">{{ p.passed ? '✔' : '⚑' }} {{ p.label }}</text>
+      </g>
+    }
+
+    @if (mePoint(); as m) {
+      <circle class="me-dot" [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="unit() * 1.1" [attr.stroke-width]="unit() * 0.4" />
+    }
+  </svg>
+
+  @if (kodeeAt(); as k) {
+    <div class="kodee" [style.left.%]="k.left" [style.top.%]="k.top">
+      <app-kodee [state]="kodeeState()" />
+      @if (me()!.username) {
+        <span class="me-label">{{ me()!.username }}</span>
+      }
+    </div>
+  }
+
+  @if (follow() && leg(); as l) {
+    <div class="hud">
+      <strong>✈ {{ shownKm().toFixed(0) }} km</strong>
+      <span class="hud-office">📍 {{ l.reached.city }}</span>
+      @if (l.next; as n) {
+        <span class="hud-line">next office: {{ n.city }} in {{ (n.km - shownKm()).toFixed(0) }} km</span>
+      }
+      @if (nextRival(); as r) {
+        @if (r.username) {
+          <span class="hud-line rival">↑ {{ r.username }} in {{ r.gap }} km · you're #{{ r.rank }}</span>
+        } @else {
+          <span class="hud-line lead">★ furthest today</span>
+        }
+      }
+    </div>
+  }
+
+  @if (farAhead().length) {
+    <ul class="far" aria-label="Players further along the trip">
+      @for (p of farAhead().slice(0, 4); track p.id) {
+        <li>→ {{ p.username }} · {{ p.meters }} km · {{ p.near }}</li>
+      }
+      @if (farAhead().length > 4) {
+        <li>→ +{{ farAhead().length - 4 }} more</li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #8C8F97;
+  font-size: 13px;
+}
+
+.level {
+  margin: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(26px, 6vw, 44px);
+  line-height: 1.15;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+.stats div {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #2B2D30;
+  border: 1px solid #393B40;
+  border-radius: 8px;
+}
+
+.stats dt {
+  font-size: 10px;
+  color: #8C8F97;
+  text-transform: uppercase;
+}
+
+.stats dd {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: #00E5FF;
+}
+
+.recap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-size: 13px;
+}
+
+.recap li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.q {
+  color: #8C8F97;
+}
+
+.a {
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  color: #1E1F22;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.a.none {
+  color: #6F737A;
+}
+
+.board-title {
+  margin: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: 16px;
+  color: #FDB60D;
+}

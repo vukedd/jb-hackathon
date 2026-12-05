@@ -14,6 +14,7 @@
   { "input": "Naïve Bayes", "expected": "naivebayes" },
   { "input": "Apéry's constant", "expected": "aperysconstant" },
   { "input": "Banach–Tarski paradox", "expected": "banachtarskiparadox" },
+  { "input": "Kolmogorov–Arnold network", "expected": "kolmogorovarnoldnetwork" },
   { "input": "O(n log n)", "expected": "onlogn" },
   { "input": "O(2^n)", "expected": "o2n" },
   { "input": "x²", "expected": "x2" },

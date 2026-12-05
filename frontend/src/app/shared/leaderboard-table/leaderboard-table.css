@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.empty {
+  margin: 0;
+  color: #8C8F97;
+  font-size: 13px;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #2B2D30;
+  border: 1px solid #393B40;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.row.me {
+  border-color: #FC801D;
+  background: rgba(252, 128, 29, 0.1);
+}
+
+.row.outside {
+  margin-top: 6px;
+  border-style: dashed;
+}
+
+.rank {
+  font-family: 'Silkscreen', monospace;
+  color: #FDB60D;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dist {
+  color: #00E5FF;
+}

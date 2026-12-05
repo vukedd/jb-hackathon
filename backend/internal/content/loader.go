@@ -111,6 +111,7 @@ func build(raw rawSet) *QuestionSet {
 			Category:       rq.Category,
 			Prompt:         rq.Prompt,
 			IgnorePrefixes: nonNil(rq.IgnorePrefixes),
+			Tip:            rq.Tip,
 			Answers:        make([]Answer, len(rq.Answers)),
 		}
 		for j, ra := range rq.Answers {
@@ -119,6 +120,7 @@ func build(raw rawSet) *QuestionSet {
 				Text:    ra.Text,
 				Aliases: nonNil(ra.Aliases),
 				Tier:    ra.Tier,
+				Fact:    ra.Fact,
 			}
 		}
 		set.Questions[i] = q

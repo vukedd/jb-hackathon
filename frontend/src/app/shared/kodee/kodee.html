@@ -1,0 +1,62 @@
+<!--
+  Kodee, the Kotlin mascot. Body, visor, eye, leg and smile geometry come from JetBrains'
+  official asset pack (kotlin_mascot_2/Digital/SVG/Kodee_Assets_Digital_Kodee-regular-156px-more.svg),
+  rebuilt as separate parts so each KodeeState can pose limbs and swap the face.
+  Guidelines: keep the proportions, the 4° body tilt is part of the drawing, eyes and mouth move together.
+-->
+<div [class]="'sprite ' + state()">
+  <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="limbs" fill="none" stroke="#7F52FF" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="arm arm-l" d="M37 66 Q18 76 8 104" />
+      <path class="arm arm-r" d="M107 65 Q126 75 136 101" />
+      <path class="leg leg-l" d="M64.9 85.4 L52.9 134.5 H43.8" />
+      <path class="leg leg-r" d="M76.2 85.4 L88.6 134.5 H97.2" />
+    </g>
+
+    <!-- Body with the two ears (official path) -->
+    <path
+      fill="#7F52FF"
+      d="M39 89.8l68.2-4.8c5.3-.4 9.3-5 9-10.3l-3.8-54c-.6-8.6-10.8-12.9-17.4-7.2L71.7 33.9c-1.3 1.1-3.2 1.3-4.7.3l-25.9-17c-7.3-4.7-16.8.9-16.2 9.6l3.8 53.9C29.1 86.1 33.7 90.1 39 89.8z"
+    />
+    <!-- Black visor (official path) -->
+    <path
+      fill="#000000"
+      d="M105.6 80.3l-65.7 4.6c-3.3.2-6.2-2.3-6.5-5.6l-2.1-30.7c-.2-3.3 2.3-6.2 5.6-6.5l65.7-4.6c3.3-.2 6.2 2.3 6.5 5.6l2.1 30.7c.2 3.3-2.3 6.3-5.6 6.5z"
+    />
+
+    <!-- Face: everything inside moves together (guideline: the mouth keeps its distance from the eyes). -->
+    <g class="face" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Ring eyes: idle, climbing, nervous, disappointed -->
+      <g class="eyes eyes-ring" stroke-width="4.85">
+        <circle cx="55.4" cy="60.5" r="10.95" />
+        <circle cx="86.9" cy="58.3" r="10.95" />
+      </g>
+      <!-- Wide oval eyes: panicking, faceplant (official "frightened" / "shocked") -->
+      <g class="eyes eyes-wide" stroke-width="4.85">
+        <ellipse cx="55.4" cy="59" rx="10.2" ry="12.6" />
+        <ellipse cx="86.9" cy="56.8" rx="10.2" ry="12.6" />
+      </g>
+      <!-- Closed happy arcs: celebrating (official "happy") -->
+      <g class="eyes eyes-happy" stroke-width="4.85">
+        <path d="M46 63.2 A9.4 9.4 0 0 1 64.8 61.9" />
+        <path d="M77.5 61 A9.4 9.4 0 0 1 96.3 59.7" />
+      </g>
+      <!-- Sad brows: disappointed (official "sad") -->
+      <g class="brows" stroke-width="2.4">
+        <path d="M46.5 46.5 Q52 45.5 57.5 42.5" />
+        <path d="M82.5 41 Q88 41 93.5 44" />
+      </g>
+
+      <!-- Mouths -->
+      <path class="mouth m-smile" stroke-width="1.9" d="M66.6 74 c1.9 .7 4 .9 5.9 .7 c2-.2 4-.7 5.8-1.7" />
+      <path class="mouth m-frown" stroke-width="2.2" d="M68 77 Q71.8 71.2 75.6 76.4" />
+      <path class="mouth m-shock" stroke-width="1.8" fill="#000000"
+        d="M65.3 77.6 Q66.5 73.4 71.3 74.3 Q76.2 73 77.8 77 Q78.2 79.3 75.6 78.3 Q71.3 76.3 67.3 79.4 Q64.8 80.2 65.3 77.6 Z" />
+      <circle class="mouth m-o" stroke-width="1.8" fill="#000000" cx="71.5" cy="73.8" r="2.3" />
+    </g>
+
+    <!-- Tear (disappointed) and sweat drop (nervous / panicking) -->
+    <path class="tear" fill="#6FD0FF" d="M47 71.5 q3 4.6 0 7.2 q-3-2.6 0-7.2z" />
+    <path class="sweat" fill="#6FD0FF" d="M122 24 q5.5 8.5 0 11.8 q-5.5-3.3 0-11.8z" />
+  </svg>
+</div>

@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #8C8F97;
+  font-size: 13px;
+}
+
+.heading {
+  margin: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(22px, 5vw, 32px);
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #BCBEC4;
+}
+
+.input.invalid {
+  border-color: #FF5F57;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: #FF8A84;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Large Skip button (plan §3.11) */
+.btn-skip {
+  flex: 1 1 160px;
+  min-height: 56px;
+  font-size: 16px;
+  color: #DFE1E5;
+  background: #393B40;
+  border: 0;
+}
+
+.btn-skip:hover {
+  background: #4E5157;
+}

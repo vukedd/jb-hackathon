@@ -1,0 +1,182 @@
+# Jetbrillion: Frontend Status Board
+
+> Source of truth for **what is done** and **who owns what**. Update it in the same commit as the work.
+> Spec: `../JETBRILLION_PLAN.md` (repo root, the only copy) · Project status, how to run, open issues: `../README.md` · Angular rules: `ai_agent_instructions.md`.
+>
+> Status: ✅ done · 🟡 works, needs polish · ⬜ to do · 🔒 blocked
+
+Last updated: 2026-12-05 (F8: connected to the Go server).
+
+---
+
+## How to run
+
+```bash
+cd frontend
+npm start          # http://localhost:4200, uses the built-in mock server (no Go server needed)
+npm run start:api  # http://localhost:4200 against the real Go server on :8080 (proxy.conf.json, mock off)
+npm test           # unit tests (Vitest)
+npm run e2e        # Playwright E2E with the mock + fake API (first time: npx playwright install chromium)
+npm run e2e:api    # Playwright E2E against the real Go server serving the prod build (needs Go)
+npx ng build       # production build (service worker on, mock server stripped out)
+```
+
+The Go server side (`go run ./cmd/jetbrillion serve` in `backend/`) is described in `../README.md`.
+
+- **Setup screen:** hold the **JETBRILLION** title on Home for 3 s.
+- **Dev mock server:** `src/app/core/api/mock-backend.interceptor.ts` answers same-origin `/api/v1/*` from `contract/fixtures`. Active only in dev builds and only while the server URL is blank. Its fake database is in localStorage (`jetbrillion-dev-mock-server`). The app itself uses IndexedDB only.
+- **Offline test:** DevTools → Network → Offline. Play a game, then go back online and the outbox flushes.
+
+---
+
+## Agent lanes (who may edit what)
+
+Run each agent in its own git worktree/branch. **Stay inside your folders.** If you need an interface change, write it in the plan and stop.
+
+| Lane | Owns (edit only these) | Fixed interfaces you build against |
+|------|------------------------|-------------------------------------|
+| **Core** (engine, data, sync) | `src/app/core/**`, `src/app/game/**`, `app.config.ts`, `app.routes.ts` | Plan Part 1 + §3.6–3.9 |
+| **Animation** | `src/app/shared/kodee/**`, `src/app/shared/office-map/**` (SVG/CSS; TS only for visuals) | `<app-kodee [state]="KodeeState">` · `<app-office-map [me] [players] [kodeeState] [travelMs] follow>` |
+| **Screens / UI** | `src/app/features/**` (HTML/CSS), `src/styles.css`, `src/app/app.html/.css`, `shared/timer-bar`, `shared/leaderboard-table` | `GameEngine` signals (`game/engine/game-engine.service.ts`) |
+| **Content** | `../contract/tools/build-fixtures.mjs` → regenerates `../contract/fixtures/question-sets.json` | Plan §1.4, §2.5. Run `node contract/tools/build-fixtures.mjs .` from the repo root, then `npm test` (fixtures.spec checks the rules) |
+| **QA / E2E** | `e2e/**`, `playwright.config.ts` | The running app |
+
+`KodeeState` = `'idle' | 'climbing' | 'nervous' | 'panicking' | 'faceplant' | 'disappointed' | 'celebrating'` (`game/engine/game.models.ts`).
+
+---
+
+## F0: Groundwork
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F0.1 | Folder layout per plan §3.2 | ✅ | Prototype code moved/replaced. Folder name `frontend/` recorded in the plan. |
+| F0.2 | Shared constants | ✅ | `core/config/game.config.ts` (+ `FALLBACK_TIERS`, `INTRO_MS`, `CLIMB_MS`, `METERS_PER_RUNG`). |
+| F0.3 | API types | ✅ | `core/api/api.models.ts` |
+| F0.4 | Contract fixtures | ✅ | `contract/normalize_cases.json`, `contract/fixtures/*.json`, generator `contract/tools/build-fixtures.mjs`. Server team confirmed them (2026-12-05 merge). `normalize_cases.json` is now hand-maintained (the server's 25 cases + `Kolmogorov–Arnold network`); the generator no longer writes it. |
+| F0.5 | Dependencies | ✅ | `idb`, `@angular/pwa`/`@angular/service-worker`, `@playwright/test`, `@fontsource/jetbrains-mono` + `@fontsource/silkscreen` (reason: offline fonts). |
+
+## F1 (C1): Data layer, setup, offline content
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F1.1 | IndexedDB (`core/storage/db.ts`) | ✅ | `AppStorage` (abstract) → `IdbStorage`; `MemoryStorage` for tests. Startup prune (today − 1). |
+| F1.2 | Device settings | ✅ | `core/config/device-settings.ts`. Dev builds default the key to `dev-tablet` (the backend's `.env.example` accepts it). |
+| F1.3 | API client + interceptor | ✅ | `api.client.ts`, `device-key.interceptor.ts`, dev mock `mock-backend.interceptor.ts` (prod: `.prod.ts` stub via fileReplacements). |
+| F1.4 | Today in Belgrade | ✅ | `game/engine/clock.ts` (`belgradeDate`, `addDays`). |
+| F1.5 | Question-set repository | ✅ | `core/content/question-set.repository.ts` |
+| F1.6 | Connectivity service | ✅ | `core/sync/connectivity.service.ts` (online flag + `/healthz`). |
+| F1.7 | Setup screen `/setup` | ✅ | Long-press the Home title for 3 s. Test connection, Save & sync, status, Sync now, Clear dead letters. |
+
+## F2 (C2): Engine, matching, scoring
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F2.1 | Clock (Real/Fake) | ✅ | `FakeClock.advance()` runs frames; `jump()` skips without frames. |
+| F2.2 | Matching (normalize, Jaro–Winkler, matcher) | ✅ | Replaces the prototype's Levenshtein. |
+| F2.3 | Scoring + tier presentation | ✅ | `game/scoring/scoring.ts`: meters, badge/accent/description, career level by distance. |
+| F2.4 | Game engine | ✅ | `game/engine/game-engine.service.ts`, deadline-based, rAF loop, provided by the Play page. |
+| F2.5 | Placeholder play page | ✅ | Superseded by F3.7. |
+
+## F3 (C3): Screens
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F3.1 | Routes + IDE shell | ✅ | `/`, `/leaderboard`, `/username`, `/play` (guard → `/username`), `/setup`. Tabs: Welcome.kt, Game.kt, Leaderboard.kt. |
+| F3.2 | Kodee: 7 states | 🟡 | **Animation lane.** Redrawn from JetBrains' official asset pack (`kotlin_mascot_2.zip`, linked from the [Kotlin Mascot Guidelines](https://resources.jetbrains.com/storage/products/kotlin/docs/Kotlin_Mascot_Guidelines.pdf) v2.1): body and ears, visor, ring eyes, smile and legs use the official paths (viewBox 150, color `#7F52FF`). Faces follow the official emotions: idle waves and blinks, climbing goes hand over hand, nervous frowns, sweats and glances, panicking has "frightened" eyes and flailing arms, faceplant has "shocked" eyes, disappointed has "sad" brows and a tear, celebrating has "happy" ∩∩ eyes and both arms up. Guideline rules: don't change proportions, the 4° tilt is built into the drawing, eyes and mouth move together, avoid low-contrast backgrounds. Still to polish: the faceplant fall looks basic. |
+| F3.3 | Ladder | 🟡 | **Animation lane.** Endless, meters-based, biome per career level, markers "150 m · Intern · Forest Canopy". Climb animates over `CLIMB_MS`. Polish: pixel-art biomes, Kodee hand-over-hand climbing, parallax. |
+| F3.4 | Timer bar | ✅ | `shared/timer-bar`, scaleX only, amber ≤ 15 s, red pulse ≤ 5 s. |
+| F3.5 | Home | ✅ | Start (disabled "Setting up…" without content), Leaderboard, tier legend, dev-only design controls, update banner. |
+| F3.6 | Username | ✅ | Rules in `core/config/username-rules.ts`; the blocklist is the shared `contract/username_blocklist.json`, matched on normalized text exactly like the server. |
+| F3.7 | Play page (intro, question, result card, summary, email, thanks) | 🟡 | Working end to end. **Screens lane:** visual polish, landscape-tablet tuning, a nicer intro. |
+| F3.8 | Leaderboard page + table | ✅ | |
+
+## F4 (C4): Sync and leaderboard
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F4.1 | Outbox | ✅ | Backoff, dead letters, 401 stop, contact 404 retry, single flight, email-during-flush race handled. |
+| F4.2 | Leaderboard repository + merge | ✅ | `mergeLeaderboard()` is pure and tested. |
+| F4.3 | PWA offline shell | ✅ | `ngsw-config.json` prefetches the app, fonts (`/media/**`) and icons; `/api/**` is not cached. Self-hosted fonts. |
+| F4.4 | Sync orchestration | ✅ | `core/sync/sync.service.ts`: init before first render; sync on start, `online` and every 60 s. |
+
+## F5 (C5): Kiosk polish and E2E
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F5.1 | Idle reset directive | ✅ | Username, Summary, Email, Leaderboard. |
+| F5.2 | Kiosk settings | ✅ | `user-scalable=no`, manifest `fullscreen` + `landscape`, 48 px touch targets, input attributes. |
+| F5.3 | Connectivity dot | ✅ | Status bar, no wording. |
+| F5.4 | Update prompt (Home only) | ✅ | `core/sync/app-update.service.ts` |
+| F5.5 | Playwright E2E | ✅ | `e2e/happy-path`, `e2e/timeout` (dev server + mock), `e2e/offline` (prod build + service worker + `e2e/serve.mjs` fake API that counts submissions). All 3 of the plan's §3.13 scenarios. |
+| F5.6 | Real-device testing | ⬜ | Needs the booth tablets. |
+
+---
+
+## Open work (pick these up)
+
+| Lane | Task |
+|------|------|
+| Animation | Polish the 7 Kodee states (F3.2) and the ladder art (F3.3). Keep transform/opacity only plus a reduced-motion fallback. Rival flags (`.rival` in `ladder.css`) are placeholders too: on big climbs they flash past in ~0.1 s, so consider a short slow-down or a "passed X!" toast. |
+| Core / Screens | Decide whether the mute toggle resets for each new player (kiosk), or moves to the setup screen. |
+| Content | Grow every question to ≥ 30 answers (big-o has 15, math-constants 20, ML/data-structures 25). A different set per fair day once the dates are known. `build-fixtures.mjs` now writes `content/sets/*.yaml` too (2026-12-05 … 12-12, same set each day). |
+| Screens | Landscape-tablet layout pass; a better intro screen; consent text placeholder on the email screen for the real fair. |
+| QA | Run E2E on the real tablets; add a Playwright mobile/tablet viewport project. |
+| Core | Optional (plan Part 5): show the 1–2 rarest answers on the result card ("A JetBrillion would have said: `rerere`"). |
+| ~~Server team~~ | **Done 2026-12-05** (F8): contract confirmed, server S1–S4 done, `limit` max 100, `fact`/`tip` served. |
+| Screens | The ladder (`shared/ladder/**`) is unused: delete it once nobody wants it back. |
+
+## F7: Hackathon features (everyone on the ladder, office map, JetBrains Air tips)
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F7.1 | Every player on the ladder | ✅ | `LeaderboardRepository.refresh` asks for `PLAYERS_LIMIT` (100) entries; tables still show the top 5. `rivalsFor()` returns everyone. The ladder draws a flag where each player landed, with players within 25 m grouped ("ana_dev +2"), and the HUD shows "↑ refactor_rita in 75 m · you're #4". Home, Leaderboard and Play ladders. |
+| F7.2 | Office trip map (Dokle-style) | 🟡 | `shared/office-map` + `game/journey/offices.ts`: meters = game km along Belgrade → Munich → Prague → Berlin → Warsaw → Amsterdam (HQ) → London → Madrid → Paphos → Limassol → Yerevan → Shanghai → Foster City → Marlton → Boston (6000 km = a perfect game). The camera frames you and your next office (or the European part on the leaderboard); players further ahead show as "→ name · km · city" chips. Shown on the summary and the leaderboard page. Map: `public/map/world.svg` (Natural Earth 110m, public domain, Mercator; Americas drawn on a copy to the east so the route crosses the Pacific). Polish: labels can still touch in very crowded spots; maybe an "✈ reached Munich!" moment on the result card; a map tab. |
+| F7.3 | "JetBrains Air suggests" on the result card | ✅ | Contract: optional `answers[].fact` and `questions[].tip` (plan §1.4). Facts live in `contract/tools/facts.mjs` (155/156 answers; the generator fails on a fact for an unknown answer). The card shows the fact (or tip) plus a rarer pick ("`fsck` would have been One in a JetBrillion"). `RESOLVED_MS` 4000 → 7000 so there is time to read; tap still skips. |
+
+### F7.4: The trip replaces the ladder (user decision, 2026-12-05)
+
+The game is now about **travelling**, not climbing. Every accepted answer moves Kodee along the office route by that many km.
+
+| What | Where |
+|------|-------|
+| Side panel on every page is `<app-office-map class="side">` (the global slot is `.page > .side` in `styles.css`) | Play (`follow`, animates over `CLIMB_MS` with the same easing as the sounds via `climbProgress()`), Home (`follow`, Kodee waits in Belgrade, design controls move him), Username (`follow`), Leaderboard (overview, everyone) |
+| Follow-mode HUD: "✈ 357 km · 📍 Prague · next office: Berlin in 143 km · ↑ tabs_not_spaces in 25 km · you're #9" | `office-map.html` |
+| Players Kodee passes turn green ✔ at the moment of the overtake ding; offices pop when reached | `office-map.css` |
+| Result card: "📍 Kodee reached Warsaw · R&D center" for every office passed by that answer | `question-view` `newOffices` |
+| Summary map replays the whole trip (2.5 s) | `summary-view.html` |
+| Wording + units: km everywhere on screen ("Start the trip ✈", "Let's go ✈", "Thanks for travelling"). API fields are still `meters`/`distance`. | features/* |
+
+**Ladder:** `shared/ladder/**` is no longer used by any page. Its files are kept on purpose (they were never committed). Delete them once nobody wants the ladder back. Sound cue names (`climb()`, "rung ticks") were left as they are.
+
+## F8: Connected to the real backend (2026-12-05)
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F8.1 | Merge `origin/main` (Go server) into `frontend` | ✅ | Contract conflicts resolved: frontend fixtures kept, normalize cases = union. |
+| F8.2 | Server follows the client contract | ✅ | Leaderboard `limit` max 100; optional `fact`/`tip` in YAML + API. |
+| F8.3 | One content source | ✅ | `build-fixtures.mjs` writes `content/sets/*.yaml` and the fixture in the server's exact JSON (same version hash); backend golden test checks it. |
+| F8.4 | Same username rules on both sides | ✅ | Shared blocklist file, normalized matching, `p{Nd}` digits, length in code points. Before: `x²` passed the client, the server refused it, the game became a dead letter. |
+| F8.5 | Dev + E2E against the real server | ✅ | `npm run start:api` (proxy, mock off), `npm run e2e:api`, `npm run e2e` script added (it was documented but missing). |
+| F8.6 | Docker image builds the client | 🟡 | `backend/Dockerfile` builds `frontend/` and sets `STATIC_DIR`. Not built yet (Docker Desktop was not running). |
+
+## Test log
+
+| Date | Suite | Result |
+|------|-------|--------|
+| 2026-12-05 | `npm test` (unit) | 8 files, 59 tests passed |
+| 2026-12-05 | `ng build` (prod) | OK, 97 kB initial transfer, no fixture content in the bundle |
+| 2026-12-05 | `npm run e2e` (Chromium, 1280×800) | 3/3 passed: happy path (50 s), wrong guesses + timeout (33 s), offline game → submitted exactly once when back online (60 s) |
+| 2026-12-05 | After F6.1 (sound): unit + prod build + dev E2E | 59/59 unit, build OK (98 kB), happy path + timeout passed |
+| 2026-12-05 | After F6.2 (climb audio + rival flags) | 69/69 unit, build OK (99.8 kB), happy path + timeout passed; flag positions measured against Kodee in the browser |
+| 2026-12-05 | Answer box auto-focus fix | Before: the input never got focus when answering opened (focus() ran before `disabled` was removed). Now `afterRenderEffect`, plus typing anywhere jumps into the box. E2E types with the keyboard only (no `fill()`), and checks the name, answer and email fields are focused. It failed with the old code and passes now. 69/69 unit, build OK |
+| 2026-12-05 | After F7.4 (trip replaces the ladder) | 75/75 unit (+ `climbProgress` inverse test), build OK (104 kB), E2E 3/3. Happy path checks the side map HUD ("1485 km", "London", "refactor_rita in 75 km"), ticked-off players and the summary replay; the timeout test checks Kodee's states on the map |
+| 2026-12-05 | After F7 (ladder players, office map, Air tips) | 74/74 unit (+ `offices.spec.ts`), build OK (105 kB; map SVG 39 kB, prefetched by the service worker), E2E 3/3 (dev + prod offline). Happy path now checks 7 flags / 6 passed, "refactor_rita in 75 m", the Air box on every card and "1485 km from Belgrade" |
+| 2026-12-05 | After F8 (real backend) | 90/90 unit, build OK (104 kB), `npm run e2e` dev 2/2, `npm run e2e:api` 1/1 (setup → full game with the Air box on every card → email → server scores 300 km and lists it). Backend: `go vet` + `go test ./...` all OK |
+| 2026-12-05 | After the official Kodee redraw (F3.2) | 69/69 unit, build OK (100.5 kB), happy path + timeout passed; all 7 states screenshotted and compared with the official art |
+
+## F6: Audio feedback
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F6.1 | Sound effects and user control | ✅ | Added `core/audio/sound-effects.service.ts`: synthesized Web Audio cues for wrong guesses (descending wobble), accepted answers (success chime + rising climb motif), timeouts (falling tone) and completed games (short fanfare). Added a global accessible SOUND ON/OFF header control, persisted in localStorage; sound unlocks on player interaction and mute stops active tones. Wired guess/timeout cues in `features/play/question-view` and the finish cue in `features/play/summary-view`. Uses no audio files or new dependency. |
+| F6.2 | Krillion-style climb audio + rival flags | ✅ | **Louder** (~4×, master gain → compressor so stacked notes don't clip). **Start sounds:** blip on Home "Start", launch whoosh on "Let's climb". **Climb:** rising rung ticks during `CLIMB_MS` (3 for Student … 16 for JetBrillion), timed to the ladder easing (`CLIMB_EASING` in `game.config.ts`, shared by CSS and audio). **Overtakes:** a ding-ding for every player on today's board Kodee passes (`game/scoring/overtakes.ts`), and those players are flags on the ladder (`<app-ladder [rivals]>`) that turn green at the moment he passes them. **Tier fanfares:** a different one per tier (blip → arpeggios → chords → brass call → full run + shimmer for JetBrillion), played when the result card appears. Tests: `overtakes.spec.ts`, `sound-effects.service.spec.ts` (fake AudioContext), E2E checks 3 of 4 flags passed. |

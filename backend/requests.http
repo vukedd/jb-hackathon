@@ -77,12 +77,12 @@ Content-Type: application/json
   "startedAt": "2026-12-10T09:14:03.120Z",
   "finishedAt": "2026-12-10T09:16:41.877Z",
   "answers": [
-    { "questionId": "git-commands",     "answerId": "cherrypick",       "wrongGuesses": 2, "timeMs": 11840 },
-    { "questionId": "big-o",            "answerId": null,               "wrongGuesses": 5, "timeMs": 25000 },
-    { "questionId": "math-constants",   "answerId": "aperysconstant",   "wrongGuesses": 0, "timeMs": 8000 },
-    { "questionId": "ml-algorithms",    "answerId": "kmeans",           "wrongGuesses": 0, "timeMs": 3000 },
-    { "questionId": "nn-architectures", "answerId": "transformer",      "wrongGuesses": 1, "timeMs": 5000 },
-    { "questionId": "famous-theorems",  "answerId": "hairyballtheorem", "wrongGuesses": 0, "timeMs": 7000 }
+    { "questionId": "jetbrains-products", "answerId": "datagrip",         "wrongGuesses": 2, "timeMs": 11840 },
+    { "questionId": "git-commands",       "answerId": null,               "wrongGuesses": 5, "timeMs": 25000 },
+    { "questionId": "big-o",              "answerId": "inverseackermann", "wrongGuesses": 0, "timeMs": 8000 },
+    { "questionId": "data-structures",    "answerId": "set",              "wrongGuesses": 0, "timeMs": 3000 },
+    { "questionId": "ml-models",          "answerId": "linearregression", "wrongGuesses": 1, "timeMs": 5000 },
+    { "questionId": "math-constants",     "answerId": "chaitinsconstant", "wrongGuesses": 0, "timeMs": 7000 }
   ]
 }
 
@@ -128,12 +128,12 @@ Content-Type: application/json
   "startedAt": "2026-12-10T10:00:00.000Z",
   "finishedAt": "2026-12-10T10:02:30.000Z",
   "answers": [
-    { "questionId": "git-commands",     "answerId": "rerere",      "wrongGuesses": 0, "timeMs": 4000 },
-    { "questionId": "big-o",            "answerId": "onlogn",      "wrongGuesses": 0, "timeMs": 3000 },
-    { "questionId": "math-constants",   "answerId": "pi",          "wrongGuesses": 0, "timeMs": 2000 },
-    { "questionId": "ml-algorithms",    "answerId": null,          "wrongGuesses": 3, "timeMs": 25000 },
-    { "questionId": "nn-architectures", "answerId": "kan",         "wrongGuesses": 0, "timeMs": 6000 },
-    { "questionId": "famous-theorems",  "answerId": "bayestheorem","wrongGuesses": 1, "timeMs": 9000 }
+    { "questionId": "jetbrains-products", "answerId": "mps",             "wrongGuesses": 0, "timeMs": 4000 },
+    { "questionId": "git-commands",       "answerId": "merge",           "wrongGuesses": 0, "timeMs": 3000 },
+    { "questionId": "big-o",              "answerId": "on",              "wrongGuesses": 0, "timeMs": 2000 },
+    { "questionId": "data-structures",    "answerId": null,              "wrongGuesses": 3, "timeMs": 25000 },
+    { "questionId": "ml-models",          "answerId": "hopfieldnetwork", "wrongGuesses": 0, "timeMs": 6000 },
+    { "questionId": "math-constants",     "answerId": "goldenratio",     "wrongGuesses": 1, "timeMs": 9000 }
   ]
 }
 

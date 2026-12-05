@@ -1,0 +1,160 @@
+/* JetBrillion global theme: JetBrains dark IDE palette */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  background: #1E1F22;
+  color: #DFE1E5;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #00E5FF;
+  outline-offset: 2px;
+}
+
+/* ---------- Shared page layout: content pane + side panel (the office trip map) ----------
+   Phone  (<640):    map is a strip on top, content below.
+   Tablet (640-1023): content left, 260px map right.
+   Desktop (>=1024):  content left, 340px map right. */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.page > .side {
+  order: -1;
+}
+
+.page > .pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 16px 28px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .page {
+    flex-direction: row;
+  }
+
+  .page > .side {
+    order: 2;
+  }
+
+  .page > .pane {
+    display: flex;
+    align-items: center;
+    padding: 32px 28px;
+  }
+
+  .stack {
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page > .pane {
+    padding: 48px 56px;
+  }
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 18px; /* >= 16px stops iOS zooming in */
+  color: #DFE1E5;
+  background: #1E1F22;
+  border: 1px solid #393B40;
+  border-radius: 6px;
+}
+
+.input:focus {
+  border-color: #7F52FF;
+  outline: none;
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 48px; /* touch target (plan §3.11) */
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter 0.2s ease, background 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border: 0;
+  color: #1E1F22;
+  background: #FC801D;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  color: #00E5FF;
+  background: transparent;
+  border: 1px solid #00E5FF;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(0, 229, 255, 0.1);
+}
+
+@media (max-width: 639px) {
+  .btn {
+    width: 100%;
+  }
+}

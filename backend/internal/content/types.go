@@ -11,6 +11,7 @@ type Answer struct {
 	Text    string   `json:"text"`
 	Aliases []string `json:"aliases"`
 	Tier    string   `json:"tier"`
+	Fact    string   `json:"fact,omitempty"` // display only ("JetBrains Air suggests"); never scored
 }
 
 type Question struct {
@@ -19,6 +20,7 @@ type Question struct {
 	Category       string   `json:"category"`
 	Prompt         string   `json:"prompt"`
 	IgnorePrefixes []string `json:"ignorePrefixes"`
+	Tip            string   `json:"tip,omitempty"` // display only, shown when the answer has no fact or on timeout
 	Answers        []Answer `json:"answers"`
 }
 
@@ -53,6 +55,7 @@ type rawQuestion struct {
 	Category       string      `yaml:"category"`
 	Prompt         string      `yaml:"prompt"`
 	IgnorePrefixes []string    `yaml:"ignorePrefixes"`
+	Tip            string      `yaml:"tip"`
 	Answers        []rawAnswer `yaml:"answers"`
 }
 
@@ -60,4 +63,5 @@ type rawAnswer struct {
 	Text    string   `yaml:"text"`
 	Tier    string   `yaml:"tier"`
 	Aliases []string `yaml:"aliases"`
+	Fact    string   `yaml:"fact"`
 }
