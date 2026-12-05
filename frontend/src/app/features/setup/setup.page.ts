@@ -64,7 +64,7 @@ export class SetupPage {
 
   protected async syncNow(): Promise<void> {
     this.busy.set(true);
-    await this.sync.syncNow();
+    await this.sync.syncNow(true);
     this.busy.set(false);
   }
 

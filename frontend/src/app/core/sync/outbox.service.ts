@@ -46,6 +46,8 @@ export class OutboxService {
 
   private running: Promise<void> | null = null;
   private again = false;
+  /** The pass scheduled by `again` should also ignore the backoff. */
+  private againNow = false;
   private readonly flushedListeners: ((dates: string[]) => void)[] = [];
 
   /** Called with the set dates whose sessions were just delivered. */
@@ -94,18 +96,27 @@ export class OutboxService {
     await this.refresh();
   }
 
-  /** Only one flush runs at a time; a call during a flush schedules one more pass. */
-  flush(): Promise<void> {
+  /**
+   * Only one flush runs at a time; a call during a flush schedules one more pass.
+   * `ignoreBackoff`: send every entry now, even ones still waiting out a retry delay. Used when the
+   * connection comes back: games played offline go out right away instead of after the backoff
+   * (which is meant for a server that is up but failing).
+   */
+  flush(ignoreBackoff = false): Promise<void> {
     if (this.running) {
       this.again = true;
+      this.againNow ||= ignoreBackoff;
       return this.running;
     }
     this.flushing.set(true);
     this.running = (async () => {
+      let now = ignoreBackoff;
       try {
         do {
           this.again = false;
-          await this.flushOnce();
+          await this.flushOnce(now);
+          now = this.againNow;
+          this.againNow = false;
         } while (this.again);
       } finally {
         this.running = null;
@@ -115,10 +126,10 @@ export class OutboxService {
     return this.running;
   }
 
-  private async flushOnce(): Promise<void> {
+  private async flushOnce(ignoreBackoff: boolean): Promise<void> {
     const now = this.clock.wallNow();
     const due = (await this.storage.getAll('outbox'))
-      .filter((e) => e.nextAttemptAt <= now)
+      .filter((e) => ignoreBackoff || e.nextAttemptAt <= now)
       .sort((a, b) => a.createdAt - b.createdAt);
     const delivered = new Set<string>();
 
