@@ -5,7 +5,7 @@
 >
 > Status: ✅ done · 🟡 works, needs polish · ⬜ to do · 🔒 blocked
 
-Last updated: 2026-12-05 (F8: connected to the Go server).
+Last updated: 2026-12-05 (F9: pixel-art office buildings, in progress).
 
 ---
 
@@ -159,10 +159,60 @@ The game is now about **travelling**, not climbing. Every accepted answer moves 
 | F8.5 | Dev + E2E against the real server | ✅ | `npm run start:api` (proxy, mock off), `npm run e2e:api`, `npm run e2e` script added (it was documented but missing). |
 | F8.6 | Docker image builds the client | 🟡 | `backend/Dockerfile` builds `frontend/` and sets `STATIC_DIR`. Not built yet (Docker Desktop was not running). |
 
+## F9: Pixel-art office buildings on the map (2026-12-05, Animation lane)
+
+**Goal (user):** on the trip map, every JetBrains office shows a pixel-art drawing of the **outside of the real building** the office is in, standing on its city.
+
+**Where we left off:** the first version works and is visible on the map. Unit tests pass (107/107). **Nothing is committed yet.** Files:
+
+- `src/app/shared/office-map/buildings.ts` (new): the drawings. One `BuildingSprite` per office key from `game/journey/offices.ts` (`name`, `source`, `rows`). Each row is a string; each character is one pixel whose colour class is in `PIXEL_CLASSES` (`.` = transparent, `K` = outline, `W` = window that lights up). `toSprite()` merges runs of one colour into one SVG path per colour; `SPRITES` is precomputed.
+- `src/app/shared/office-map/buildings.spec.ts` (new): every office has a building, rows are equally long, only known pixel letters, run-merging works.
+- `office-map.ts`: `offices()` adds `sprite`, `box` and `transform` (building's bottom centre stands on the office point). `SPRITE_PIXEL = 0.45` label units per pixel (≈2.9 CSS px, size stays the same at any zoom). Building boxes are added to `taken` so player labels avoid them.
+- `office-map.html`: the old square office marker is replaced by `<g [attr.transform]> <g class="building"> @for layer → <path [class] [attr.d]>`. Two nested groups on purpose: the CSS pop animation sets `transform` and would override the SVG `transform` attribute.
+- `office-map.css`: `.px-*` colour classes. Not reached = `filter: saturate(0.7) brightness(0.85)` and dark windows; reached = amber windows (`.office.reached .px-window`) + glow; `office-pop` now scales `.building` from its bottom centre (off under reduced motion).
+
+**How to see it:** `npm start`, open http://localhost:4200. The map is the right-hand panel on Home. The **Design controls** buttons ("Travel +500 km", "Jump to Shanghai", "Reset") move Kodee; windows light up as he reaches each office. Hover a building for its name and address.
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F9.1 | A pixel building stands on every office | ✅ | See files above. |
+| F9.2 | Draw from the real buildings | 🟡 | 10 sprites are now photo-based; 3 are from written descriptions and Paphos + Yerevan remain approximate (table below). |
+| F9.3 | Kodee covers the building he stands on | ✅ | `kodeeAt` flags when `shownKm` is within 12 km of an office; `.kodee.at-office` shifts him beside the facade (56 px desktop, 36 px phone strip). |
+| F9.4 | Barcelona office (Carrer de Tànger 86) | ⬜ | On the user's office list, not on the route. Needs an `OFFICES` entry (x/y on the 3600×1200 map, km) in `game/journey/offices.ts` (Core lane) + a sprite. Changes the km of later offices: **ask the user first**. |
+| F9.5 | Check the other screens | 🟡 | Checked Home, Play and Leaderboard at 1280×800 and 390×844. Follow HUD fits the phone strip; the European overview's office/player labels collide on Leaderboard and the phone strip. Label spacing still needs polish. |
+| F9.6 | E2E | ⬜ | Optional: assert `.office .building` exists in `e2e/`. |
+| F9.7 | Commit + push | ⬜ | Only when the user says so. Don't commit `.idea/`. |
+
+### The buildings (user's list, 2026-12-05)
+
+To redraw one: get an exterior photo, edit its rows in `buildings.ts`, set `source: 'photo'`, run `npm test`, look at it in the browser. Keep the palette small; add a colour by adding a letter to `PIXEL_CLASSES` and a `.px-*` rule in `office-map.css`.
+
+| Key | Building | Source now | What's known |
+|-----|----------|-----------|--------------|
+| amsterdam (HQ) | Terrace Tower, Gelrestraat 16, Zuidas (BIG, 2021) | photo | Dark-framed glass boxes stacked like stairs, trees on each terrace step. [zuidas.nl](https://zuidas.nl/en/project/terrace-tower) |
+| munich | MY.O, Christoph-Rapparini-Bogen 23 | photo | Matte green plaster, tall arched windows on top floor, grid of windows, arched arcades at the ground. [heinze.de](https://www.heinze.de) MY.O page |
+| prague | Kavčí Hory Office Park, Na Hřebenech II 1718/8 | photo | White blocks (6 + 11 floors), ribbon windows. [sipral.cz](https://www.sipral.cz) |
+| warsaw | Hala Koszyki, Koszykowa 61 | photo | 1909 cream market-hall front with a big arched glass window, modern office block behind. |
+| fostercity | 989 E Hillsdale Blvd (Parkside Towers) | photo (next door) | White stone office park, curved tower, dark ribbon windows. Photo is of 1001 E Hillsdale: [Commons](https://commons.wikimedia.org/wiki/File:1001_E._Hillsdale_Blvd.jpg) |
+| london | 1 Mark Square, Shoreditch (WeWork) | description | 6-storey brick building. [Knight Frank](https://www.knightfrank.co.uk/office-space/space/london-shoreditch-1-mark-square-fos1902042/) |
+| madrid | Paseo de la Castellana 43 (WeWork) | description | Granite and glass, ground + 7 floors. [LoopNet](https://loopnet.com/Listing/Paseo-Castellana-43-Madrid/28657958) |
+| boston | Watch Factory, 221 Crescent St, Waltham | description | 1870s–1910s brick mill on the Charles River, clock tower. [Wikipedia](https://en.wikipedia.com/wiki/American_Waltham_Watch_Company_Historic_District) |
+| belgrade | Belgrade Office Park, Đorđa Stanojevića 12, Novi Beograd | photo | White concrete and green-tinted glass, from [IO Partners](https://www.iopartners.com/rs/nekretnina/belgrade-office-park). |
+| berlin | Cuvrystraße 53, Haus F (Cuvry Campus) | photo | Brick wings, tall narrow windows and stepped massing, from [Janinhoff](https://janinhoff.de/en/architecture/commercial/cuvry-campusnew-spree-loft-berlin). Moving later to HAINWERK, Revaler Str. 2 (timber hybrid). |
+| paphos | 24 Nicodemou Mylona St | approximate | No reliable exterior photo found. |
+| limassol | Avenue 15, Makariou III 181 | photo | Glass-and-concrete tower with vertical facade fins, from [Cyprus Property Gallery](https://cypruspropertygallery.com/rent-en/avenue15-shop4-en). |
+| yerevan | Grigor Lusavorich St 9 | approximate | Drawn as orange tuff stone (typical of the street, from a Commons street photo), not checked for no. 9. |
+| shanghai | Agile International Plaza, 525 Xizang Zhong Rd | photo | Curved glass tower over a podium, from [Shanghai Architectural Design & Research Institute](https://www.siadr.com/projectdetails/5c3d884fe4d1cc078237ecd2/). |
+| marlton | 10 Lake Center Dr | photo | Three-storey beige office with reflective windows, from [LoopNet](https://www.loopnet.com/Listing/10-Lake-Center-Executive-Pky-Marlton-NJ/22431257/). |
+
+Research notes: Yerevan Plaza has street imagery but none verified as the building at no. 9; Paphos search results identify the JetBrains office location but yielded no reliable exterior image. Other photo references above informed the sprite redraws.
+
 ## Test log
 
 | Date | Suite | Result |
 |------|-------|--------|
+| 2026-12-05 | After F9.3 + F9.2 photo redraws | 107/107 unit tests passed. Manually checked Home, Play and Leaderboard at 1280×800 and 390×844; found label collisions on the European overview. |
+| 2026-12-05 | `npm test` (unit), after F9 buildings | 12 files, 107 tests passed |
 | 2026-12-05 | `npm test` (unit) | 8 files, 59 tests passed |
 | 2026-12-05 | `ng build` (prod) | OK, 97 kB initial transfer, no fixture content in the bundle |
 | 2026-12-05 | `npm run e2e` (Chromium, 1280×800) | 3/3 passed: happy path (50 s), wrong guesses + timeout (33 s), offline game → submitted exactly once when back online (60 s) |

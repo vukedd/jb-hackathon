@@ -15,6 +15,7 @@ import type { KodeeState } from '../../game/engine/game.models';
 import { MAP_HEIGHT, MAP_WIDTH, OFFICES, type Point, legAt, positionAt, routePath } from '../../game/journey/offices';
 import { type Rival, climbProgress } from '../../game/scoring/overtakes';
 import { Kodee } from '../kodee/kodee';
+import { SPRITES } from './buildings';
 
 interface Pin extends Point {
   readonly key: string;
@@ -48,6 +49,8 @@ const FOLLOW_AHEAD_KM = 320;
 const MIN_VIEW_WIDTH = 300;
 /** On-screen size of one label "unit", in CSS px. Fonts are 2–2.3 units. */
 const UNIT_PX = 6.4;
+/** One pixel of an office building sprite, in label units (≈2.9 CSS px, so a 16-row building is ≈46 px tall). */
+const SPRITE_PIXEL = 0.45;
 
 /**
  * The office trip map (Dokle-style). Kodee travels from Belgrade through the JetBrains offices;
@@ -191,10 +194,20 @@ export class OfficeMap {
   protected readonly offices = computed(() => {
     const travelled = this.me() ? this.shownKm() : -1;
     const c = this.camera();
-    return OFFICES.filter((o) => o.x >= c.x - 50 && o.x <= c.x + c.w + 50).map((o) => ({
-      ...o,
-      reached: travelled >= o.km,
-    }));
+    const px = this.unit() * SPRITE_PIXEL;
+    return OFFICES.filter((o) => o.x >= c.x - 50 && o.x <= c.x + c.w + 50).map((o) => {
+      const sprite = SPRITES[o.key];
+      // The building stands on the office's point: bottom centre of the sprite = (o.x, o.y).
+      const w = sprite.w * px;
+      const h = sprite.h * px;
+      return {
+        ...o,
+        reached: travelled >= o.km,
+        sprite,
+        box: { x: o.x - w / 2, y: o.y - h, w, h } satisfies Box,
+        transform: `translate(${(o.x - w / 2).toFixed(2)} ${(o.y - h).toFixed(2)}) scale(${px.toFixed(4)})`,
+      };
+    });
   });
 
   private inView(p: Point): boolean {
@@ -239,12 +252,12 @@ export class OfficeMap {
 
     // Label placement: try four spots around each pin and keep the one that overlaps the least with
     // office labels and earlier player labels. Sizes are estimates (monospace, ~0.62 em per character).
-    const taken: Box[] = this.offices().map((o) => {
+    const taken: Box[] = this.offices().flatMap((o) => {
       const w = o.city.length * 2.3 * u * 0.62;
       const side = o.labelSide;
       const x = side === 'left' ? o.x - 1.6 * u - w : side === 'right' ? o.x + 1.6 * u : o.x - w / 2;
       const base = o.y + u * (side ? 0.8 : 3.6);
-      return { x, y: base - 2.3 * u, w, h: 2.8 * u };
+      return [{ x, y: base - 2.3 * u, w, h: 2.8 * u }, o.box];
     });
     const spots = [
       { dx: 1.5, dy: -1.2, anchor: 'start' },
@@ -282,6 +295,7 @@ export class OfficeMap {
     const p = this.mePoint();
     if (!p) return null;
     const c = this.camera();
-    return { left: ((p.x - c.x) / c.w) * 100, top: ((p.y - c.y) / c.h) * 100 };
+    const atOffice = OFFICES.some((office) => Math.abs(this.shownKm() - office.km) <= 12);
+    return { left: ((p.x - c.x) / c.w) * 100, top: ((p.y - c.y) / c.h) * 100, atOffice };
   });
 }
