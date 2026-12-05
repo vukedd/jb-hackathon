@@ -34,3 +34,19 @@
   from { opacity: 0; transform: translate3d(0, 16px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
+
+/* Phones: the map takes the height left over under the question, instead of
+   a fixed 150px strip with empty space below the Submit button. The pane keeps
+   its own height (and bottom padding) and scrolls only when the map is at its
+   minimum, e.g. with the on-screen keyboard open. */
+@media (max-width: 639px) {
+  .page > .pane {
+    flex: 0 1 auto;
+  }
+
+  .page > .side {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 150px;
+  }
+}
