@@ -50,18 +50,8 @@ text {
   stroke-linejoin: round;
 }
 
-.office rect {
-  fill: #2B2D30;
-  stroke: #8C8F97;
-}
-
 .office text {
   fill: #8C8F97;
-}
-
-.office.reached rect {
-  fill: #FDB60D;
-  stroke: #FFFFFF;
 }
 
 .office.reached text {
@@ -69,9 +59,40 @@ text {
   font-weight: 700;
 }
 
-.office.start rect {
-  fill: #FC801D;
+/* ---------- Pixel-art office buildings (buildings.ts) ---------- */
+.building {
+  shape-rendering: crispEdges;
+  /* Not reached yet: faded, windows dark. */
+  filter: saturate(0.7) brightness(0.85);
 }
+
+.office.reached .building {
+  filter: drop-shadow(0 0 1.5px rgba(253, 182, 13, 0.7));
+}
+
+.px-outline { fill: #0E0F17; }
+.px-window { fill: #2B2D3A; }
+.office.reached .px-window { fill: #FDB60D; }
+.px-white { fill: #E8E9EE; }
+.px-cream { fill: #E6D3A8; }
+.px-granite { fill: #BDB5A8; }
+.px-granite-dark { fill: #8A847A; }
+.px-stone { fill: #ECE6E0; }
+.px-myo-green { fill: #8DB39A; }
+.px-arcade { fill: #34443A; }
+.px-frame { fill: #3A3633; }
+.px-glass-green { fill: #4E8C84; }
+.px-glass-arch { fill: #5E9C8E; }
+.px-glass-blue { fill: #6FA8D6; }
+.px-glass-dark { fill: #2F4F6B; }
+.px-brick { fill: #B5553C; }
+.px-brick-dark { fill: #8A3B2A; }
+.px-tuff { fill: #D8875A; }
+.px-tuff-dark { fill: #B0663F; }
+.px-tree { fill: #4CAF50; }
+.px-tree-dark { fill: #2E7D32; }
+.px-trunk { fill: #6D4C41; }
+.px-clock { fill: #F5F0E1; }
 
 .player circle {
   fill: #00E5FF;
@@ -97,6 +118,11 @@ text {
   transform: translate(-50%, calc(-100% - 2px));
   pointer-events: none;
   filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.5));
+}
+
+/* At an office, stand beside the building so Kodee doesn't hide its facade. */
+.kodee.at-office {
+  transform: translate(calc(-50% + 56px), calc(-100% - 2px));
 }
 
 .kodee app-kodee {
@@ -136,23 +162,23 @@ text {
 }
 
 /* An office lights up with a pop when Kodee reaches it. */
-.office rect {
+.office .building {
   transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: center bottom;
 }
 
-.office.reached:not(.start) rect {
+.office.reached:not(.start) .building {
   animation: office-pop 0.5s ease-out;
 }
 
 @keyframes office-pop {
   0% { transform: scale(1); }
-  40% { transform: scale(1.8); }
+  40% { transform: scale(1.35); }
   100% { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .office.reached:not(.start) rect {
+  .office.reached:not(.start) .building {
     animation: none;
   }
 }
@@ -203,6 +229,10 @@ text {
 
   :host(.side) .kodee {
     --kodee-size: 44px;
+  }
+
+  :host(.side) .kodee.at-office {
+    transform: translate(calc(-50% + 36px), calc(-100% - 2px));
   }
 
   /* The strip is short: one compact line at the bottom instead of a box over the map. */

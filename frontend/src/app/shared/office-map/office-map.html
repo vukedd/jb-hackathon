@@ -25,9 +25,14 @@
 
     @for (o of offices(); track o.key) {
       <g class="office" [class.reached]="o.reached" [class.start]="o.km === 0">
-        <title>{{ o.city }}, {{ o.country }} · {{ o.role }} · {{ o.km }} km</title>
-        <rect [attr.x]="o.x - unit()" [attr.y]="o.y - unit()" [attr.width]="unit() * 2" [attr.height]="unit() * 2"
-          [attr.rx]="unit() * 0.3" [attr.stroke-width]="unit() * 0.35" />
+        <title>{{ o.city }}, {{ o.country }} · {{ o.role }} · {{ o.km }} km · {{ o.sprite.name }}</title>
+        <g [attr.transform]="o.transform">
+          <g class="building">
+            @for (l of o.sprite.layers; track l.cls) {
+              <path [class]="l.cls" [attr.d]="l.d" />
+            }
+          </g>
+        </g>
         <text [attr.x]="o.x + unit() * (o.labelSide === 'left' ? -1.6 : o.labelSide === 'right' ? 1.6 : 0)"
           [attr.y]="o.y + unit() * (o.labelSide ? 0.8 : 3.6)"
           [attr.text-anchor]="o.labelSide === 'left' ? 'end' : o.labelSide === 'right' ? 'start' : 'middle'"
@@ -51,7 +56,7 @@
   </svg>
 
   @if (kodeeAt(); as k) {
-    <div class="kodee" [style.left.%]="k.left" [style.top.%]="k.top">
+    <div class="kodee" [class.at-office]="k.atOffice" [style.left.%]="k.left" [style.top.%]="k.top">
       <app-kodee [state]="kodeeState()" />
       @if (me()!.username) {
         <span class="me-label">{{ me()!.username }}</span>
