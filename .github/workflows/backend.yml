@@ -1,0 +1,59 @@
+name: backend
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "content/**"
+      - "contract/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "content/**"
+      - "contract/**"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"; echo "$unformatted"; exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      # Includes the normalization vectors, the golden fixture test and the
+      # check that content/ and contract/ are valid.
+      - name: go test
+        run: go test -race -count=1 ./...
+
+      - name: validate-content
+        run: go run ./cmd/jetbrillion validate-content ../content
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      # Builds the image the booth runs; the build itself re-validates content.
+      - name: docker build
+        run: docker build -f backend/Dockerfile -t jetbrillion:ci .
