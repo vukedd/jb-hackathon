@@ -21,7 +21,7 @@ func handleSubmitSession(d Deps) http.HandlerFunc {
 			return
 		}
 
-		sess, created, err := d.Sessions.Submit(r.Context(), req.toSubmission(), deviceFrom(r.Context()))
+		sess, created, err := d.Sessions.Submit(r.Context(), req.toSubmission(), "")
 		var verr *session.ValidationError
 		switch {
 		case errors.As(err, &verr):

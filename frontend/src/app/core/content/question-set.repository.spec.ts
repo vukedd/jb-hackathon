@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { ApiClient, ApiError } from '../api/api.client';
 import type { QuestionSet } from '../api/api.models';
-import { DeviceSettings } from '../config/device-settings';
 import { AppStorage, MemoryStorage } from '../storage/db';
 import { CLOCK, FakeClock, addDays, belgradeDate } from '../../game/engine/clock';
 import { QuestionSetRepository, chooseSet } from './question-set.repository';
@@ -73,16 +72,12 @@ describe('QuestionSetRepository.sync', () => {
     expect(cached?.fetchedAt).not.toBe(1);
   });
 
-  it('keeps the cache when offline, and flags 401 as an invalid key', async () => {
+  it('keeps the cache when offline', async () => {
     await storage.put('questionSets', '2026-12-09', { ...set('2026-12-09'), fetchedAt: 1 });
     await repo.loadCache();
     getQuestionSets.mockRejectedValue(new ApiError(0, 'network', 'offline'));
     expect(await repo.sync()).toBe(false);
     expect(repo.chooseSet()?.date).toBe('2026-12-09');
-
-    getQuestionSets.mockRejectedValue(new ApiError(401, 'unauthorized', 'bad key'));
-    await repo.sync();
-    expect(TestBed.inject(DeviceSettings).keyInvalid()).toBe(true);
   });
 
   it('startup cleanup drops sets and leaderboards older than today − 1', async () => {

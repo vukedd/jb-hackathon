@@ -11,13 +11,10 @@ import (
 	"testing"
 )
 
-func post(t *testing.T, h http.Handler, url, key, body string) *httptest.ResponseRecorder {
+func post(t *testing.T, h http.Handler, url, body string) *httptest.ResponseRecorder {
 	t.Helper()
 	req := httptest.NewRequest(http.MethodPost, url, strings.NewReader(body))
 	req.Header.Set("Content-Type", "application/json")
-	if key != "" {
-		req.Header.Set("X-Device-Key", key)
-	}
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	return rec
@@ -64,7 +61,7 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 	h, st := newTestRouterWithStore(t, sampleDay)
 	body := submission(id1, "2026-12-10T09:16:41.877Z")
 
-	first := post(t, h, "/api/v1/sessions", testKey, body)
+	first := post(t, h, "/api/v1/sessions", body)
 	if first.Code != http.StatusCreated {
 		t.Fatalf("first submit: status %d, body %s", first.Code, first.Body.String())
 	}
@@ -73,7 +70,7 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 		t.Errorf("first body = %s, want %s", got, want)
 	}
 
-	second := post(t, h, "/api/v1/sessions", testKey, body)
+	second := post(t, h, "/api/v1/sessions", body)
 	if second.Code != http.StatusOK {
 		t.Fatalf("retry: status %d, want 200", second.Code)
 	}
@@ -81,7 +78,7 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 		t.Errorf("retry body = %s, want %s", got, want)
 	}
 
-	lb := get(t, h, "/api/v1/leaderboard?date=2026-12-10", testKey)
+	lb := get(t, h, "/api/v1/leaderboard?date=2026-12-10")
 	if lb.Code != http.StatusOK {
 		t.Fatalf("leaderboard: %d %s", lb.Code, lb.Body.String())
 	}
@@ -90,13 +87,13 @@ func TestSubmitTwiceAppearsOnce(t *testing.T) {
 		t.Errorf("leaderboard =\n%s\nwant\n%s", got, wantLB)
 	}
 
-	// The device is stored as a short hash, never as the key itself.
+	// No device keys any more: the device column is left empty.
 	stored, err := st.GetSession(context.Background(), id1)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stored.Device != deviceID(testKey) || len(stored.Device) != 8 || strings.Contains(stored.Device, testKey) {
-		t.Errorf("device = %q, want the 8-char hash %q", stored.Device, deviceID(testKey))
+	if stored.Device != "" {
+		t.Errorf("device = %q, want empty", stored.Device)
 	}
 }
 
@@ -104,39 +101,38 @@ func TestSubmitErrors(t *testing.T) {
 	valid := submission(id1, "2026-12-10T09:16:41.877Z")
 	cases := []struct {
 		name       string
-		key, body  string
+		body       string
 		wantStatus int
 		wantCode   string
 		wantDetail *ErrorDetail
 	}{
-		{"no key", "", valid, 401, CodeUnauthorized, nil},
-		{"empty body", testKey, "", 400, CodeValidationFailed, nil},
-		{"malformed JSON", testKey, `{"id": `, 400, CodeValidationFailed, nil},
-		{"array instead of object", testKey, `[]`, 400, CodeValidationFailed, nil},
-		{"client sends a distance", testKey,
+		{"empty body", "", 400, CodeValidationFailed, nil},
+		{"malformed JSON", `{"id": `, 400, CodeValidationFailed, nil},
+		{"array instead of object", `[]`, 400, CodeValidationFailed, nil},
+		{"client sends a distance",
 			submission(id1, "2026-12-10T09:16:41.877Z", func(m map[string]any) { m["distance"] = 99999 }),
 			400, CodeValidationFailed, nil},
-		{"wrong type", testKey,
+		{"wrong type",
 			submission(id1, "2026-12-10T09:16:41.877Z", func(m map[string]any) { m["username"] = 42 }),
 			400, CodeValidationFailed, nil},
-		{"bad timestamp", testKey, submission(id1, "10.12.2026 09:16"), 400, CodeValidationFailed, nil},
-		{"two JSON objects", testKey, valid + valid, 400, CodeValidationFailed, nil},
-		{"too large", testKey,
+		{"bad timestamp", submission(id1, "10.12.2026 09:16"), 400, CodeValidationFailed, nil},
+		{"two JSON objects", valid + valid, 400, CodeValidationFailed, nil},
+		{"too large",
 			submission(id1, "2026-12-10T09:16:41.877Z", func(m map[string]any) { m["username"] = strings.Repeat("a", 70_000) }),
 			413, CodePayloadTooLarge, nil},
-		{"validation error has details", testKey,
+		{"validation error has details",
 			submission(id1, "2026-12-10T09:16:41.877Z", func(m map[string]any) {
 				m["answers"] = m["answers"].([]map[string]any)[:3]
 			}),
 			400, CodeValidationFailed, &ErrorDetail{Field: "answers", Reason: "wrong_count"}},
-		{"unknown set", testKey,
+		{"unknown set",
 			submission(id1, "2026-12-10T09:16:41.877Z", func(m map[string]any) { m["questionSetId"] = "2030-01-01" }),
 			400, CodeValidationFailed, &ErrorDetail{Field: "questionSetId", Reason: "unknown_question_set"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			h, st := newTestRouterWithStore(t, sampleDay)
-			rec := post(t, h, "/api/v1/sessions", tc.key, tc.body)
+			rec := post(t, h, "/api/v1/sessions", tc.body)
 			if rec.Code != tc.wantStatus {
 				t.Fatalf("status = %d, want %d (body %s)", rec.Code, tc.wantStatus, rec.Body.String())
 			}
@@ -168,7 +164,7 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		submission(id3, "2026-12-10T09:20:00.000Z", timeout(0)), // 210
 		submission(id4, "2026-12-10T09:20:00.000Z", timeout(4)), // 1060
 	} {
-		if rec := post(t, h, "/api/v1/sessions", testKey, body); rec.Code != http.StatusCreated {
+		if rec := post(t, h, "/api/v1/sessions", body); rec.Code != http.StatusCreated {
 			t.Fatalf("submit: %d %s", rec.Code, rec.Body.String())
 		}
 	}
@@ -178,7 +174,7 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		Distance int
 	}
 	entries := func(query string) []entry {
-		rec := get(t, h, "/api/v1/leaderboard"+query, testKey)
+		rec := get(t, h, "/api/v1/leaderboard"+query)
 		if rec.Code != http.StatusOK {
 			t.Fatalf("%q: status %d %s", query, rec.Code, rec.Body.String())
 		}
@@ -208,7 +204,7 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		t.Errorf("after hiding %s: %v", id2, got)
 	}
 
-	if rec := get(t, h, "/api/v1/leaderboard?date=2026-12-11", testKey); !strings.Contains(rec.Body.String(), `"entries":[]`) {
+	if rec := get(t, h, "/api/v1/leaderboard?date=2026-12-11"); !strings.Contains(rec.Body.String(), `"entries":[]`) {
 		t.Errorf("empty day must return \"entries\":[], got %s", rec.Body.String())
 	}
 }
@@ -223,7 +219,7 @@ func TestLeaderboardBadParams(t *testing.T) {
 		{"?limit=five", "limit", "out_of_range"},
 	}
 	for _, tc := range cases {
-		rec := get(t, h, "/api/v1/leaderboard"+tc.query, testKey)
+		rec := get(t, h, "/api/v1/leaderboard"+tc.query)
 		if rec.Code != http.StatusBadRequest {
 			t.Errorf("%q: status = %d, want 400", tc.query, rec.Code)
 			continue
@@ -233,20 +229,21 @@ func TestLeaderboardBadParams(t *testing.T) {
 			t.Errorf("%q: details = %+v", tc.query, body.Error.Details)
 		}
 	}
-	if rec := get(t, h, "/api/v1/leaderboard?limit=100", testKey); rec.Code != http.StatusOK {
+	if rec := get(t, h, "/api/v1/leaderboard?limit=100"); rec.Code != http.StatusOK {
 		t.Errorf("limit=100 must be allowed, got %d", rec.Code)
 	}
 }
 
-func TestLeaderboardNeedsKey(t *testing.T) {
-	if rec := get(t, newTestRouter(t, sampleDay), "/api/v1/leaderboard", ""); rec.Code != http.StatusUnauthorized {
-		t.Fatalf("status = %d, want 401", rec.Code)
-	}
-}
-
-func TestDeviceID(t *testing.T) {
-	a, b := deviceID("tablet-1"), deviceID("tablet-2")
-	if a == b || len(a) != 8 || deviceID("tablet-1") != a {
-		t.Errorf("deviceID must be a stable 8-char hash that differs per key: %q %q", a, b)
+func TestSubmitNeedsNoKey(t *testing.T) {
+	// Players join from their own phones (QR code), so there is no shared key.
+	// A request that still sends the old X-Device-Key header is simply accepted.
+	h := newTestRouter(t, sampleDay)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/sessions", strings.NewReader(submission(id1, "2026-12-10T09:16:41.877Z")))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Device-Key", "old-tablet-key")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("status = %d, want 201 (body %s)", rec.Code, rec.Body.String())
 	}
 }

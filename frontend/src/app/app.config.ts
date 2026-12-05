@@ -9,7 +9,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { routes } from './app.routes';
-import { deviceKeyInterceptor } from './core/api/device-key.interceptor';
+import { serverUrlInterceptor } from './core/api/server-url.interceptor';
 import { mockBackendInterceptor } from './core/api/mock-backend.interceptor';
 import { SyncService } from './core/sync/sync.service';
 
@@ -19,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     // Order matters: the device-key interceptor adds the server URL first, then the
     // dev-only mock answers same-origin requests (a pass-through in production builds).
-    provideHttpClient(withInterceptors([deviceKeyInterceptor, mockBackendInterceptor])),
+    provideHttpClient(withInterceptors([serverUrlInterceptor, mockBackendInterceptor])),
     provideAppInitializer(async () => {
       const sync = inject(SyncService);
       try {

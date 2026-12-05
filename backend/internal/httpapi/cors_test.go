@@ -16,9 +16,7 @@ func corsRequest(t *testing.T, h http.Handler, method, origin string, preflight 
 	}
 	if preflight {
 		req.Header.Set("Access-Control-Request-Method", "GET")
-		req.Header.Set("Access-Control-Request-Headers", "x-device-key")
-	} else {
-		req.Header.Set("X-Device-Key", testKey)
+		req.Header.Set("Access-Control-Request-Headers", "content-type")
 	}
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
@@ -26,15 +24,15 @@ func corsRequest(t *testing.T, h http.Handler, method, origin string, preflight 
 }
 
 func TestCORS(t *testing.T) {
-	h := NewRouter(Deps{DeviceKeys: []string{testKey}, CORSOrigin: devOrigin, Content: nil})
+	h := NewRouter(Deps{CORSOrigin: devOrigin, Content: nil})
 
-	// Preflight from the allowed origin: 204 without a device key.
+	// Preflight from the allowed origin: 204.
 	rec := corsRequest(t, h, http.MethodOptions, devOrigin, true)
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("preflight = %d, want 204", rec.Code)
 	}
 	if rec.Header().Get("Access-Control-Allow-Origin") != devOrigin ||
-		rec.Header().Get("Access-Control-Allow-Headers") != "Content-Type, X-Device-Key" {
+		rec.Header().Get("Access-Control-Allow-Headers") != "Content-Type" {
 		t.Errorf("preflight headers = %v", rec.Header())
 	}
 
@@ -50,14 +48,6 @@ func TestCORSOnRealRequest(t *testing.T) {
 	rec := corsRequest(t, h, http.MethodGet, devOrigin, false)
 	if rec.Code != http.StatusOK || rec.Header().Get("Access-Control-Allow-Origin") != devOrigin {
 		t.Errorf("GET = %d, Allow-Origin %q", rec.Code, rec.Header().Get("Access-Control-Allow-Origin"))
-	}
-	// The device key is still required on real requests.
-	req := httptest.NewRequest(http.MethodGet, "/api/v1/leaderboard", nil)
-	req.Header.Set("Origin", devOrigin)
-	rec2 := httptest.NewRecorder()
-	h.ServeHTTP(rec2, req)
-	if rec2.Code != http.StatusUnauthorized {
-		t.Errorf("GET without key = %d, want 401", rec2.Code)
 	}
 }
 

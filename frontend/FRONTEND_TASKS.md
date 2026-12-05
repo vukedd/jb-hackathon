@@ -61,7 +61,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 |---|------|--------|-------|
 | F1.1 | IndexedDB (`core/storage/db.ts`) | ✅ | `AppStorage` (abstract) → `IdbStorage`; `MemoryStorage` for tests. Startup prune (today − 1). |
 | F1.2 | Device settings | ✅ | `core/config/device-settings.ts`. Dev builds default the key to `dev-tablet` (the backend's `.env.example` accepts it). |
-| F1.3 | API client + interceptor | ✅ | `api.client.ts`, `device-key.interceptor.ts`, dev mock `mock-backend.interceptor.ts` (prod: `.prod.ts` stub via fileReplacements). |
+| F1.3 | API client + interceptor | ✅ | `api.client.ts`, `server-url.interceptor.ts` (was `device-key.interceptor.ts`; the device key was removed 2026-12-06), dev mock `mock-backend.interceptor.ts` (prod: `.prod.ts` stub via fileReplacements). |
 | F1.4 | Today in Belgrade | ✅ | `game/engine/clock.ts` (`belgradeDate`, `addDays`). |
 | F1.5 | Question-set repository | ✅ | `core/content/question-set.repository.ts` |
 | F1.6 | Connectivity service | ✅ | `core/sync/connectivity.service.ts` (online flag + `/healthz`). |
@@ -224,6 +224,7 @@ On tablet/desktop (≥640 px) the trip map fills the whole page and the content 
 
 | Date | Suite | Result |
 |------|-------|--------|
+| 2026-12-06 | Device key removed (players join from their phones via QR): no `X-Device-Key`, no key field or "key invalid" badge on the setup screen, a 401 is now just a retry; `device-key.interceptor.ts` → `server-url.interceptor.ts`. Backend no longer needs `DEVICE_KEYS` | 108/108 unit (removed the 401 test), prod build OK, backend `go test ./...` OK. E2E not rerun (port 4200 was taken by the phone test server); both e2e specs now expect the sets to load on first launch with no setup |
 | 2026-12-05 | After F10 (full-screen map overlay) | 107/107 unit, build OK, `npm run e2e` 3/3 (happy path now checks Kodee on the full-screen map; the summary's small map is hidden on desktop) |
 | 2026-12-05 | Office map zoomed far out (finish screen's whole trip, view > 600 map units): no buildings, offices are small dots with the name beside it (first free spot right/left/above/below; Belgrade and the last office reached always named, a name with no free spot is left out, hover shows it); other players are small dots without names; thinner route, smaller Kodee | Unit + prod build OK. Finish map at 390×844: no overlaps (Amsterdam and Prague shown as dots only). Normal-zoom maps keep the buildings. |
 | 2026-12-05 | Finish screen: whole-trip map (`class="tall"`, 4:3, frames every office reached, not the next one), tap a question to see every answer + km (furthest first, yours marked), "Stay in touch" cards (Instagram @jetbrains, JetBrains careers; pixel-art icon + Kodee) | Unit + prod build OK. Browser at 390×844, full game: map, an opened question and the cards checked. European offices overlap at this zoom (see F9.5). |

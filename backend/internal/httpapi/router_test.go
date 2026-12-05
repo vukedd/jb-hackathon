@@ -28,7 +28,6 @@ func TestHealthz(t *testing.T) {
 }
 
 func TestHealthzNeedsNoAuth(t *testing.T) {
-	// No X-Device-Key header: /healthz must still answer 200 (plan §1.1).
 	rec := httptest.NewRecorder()
 	NewRouter(Deps{}).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/healthz", nil))
 	if rec.Code != http.StatusOK {

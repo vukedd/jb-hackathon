@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { ApiClient, ApiError } from '../api/api.client';
-import { DeviceSettings } from '../config/device-settings';
 import { AppStorage, MemoryStorage } from '../storage/db';
 import { CLOCK, FakeClock } from '../../game/engine/clock';
 import type { SessionResult } from '../../game/engine/game.models';
@@ -105,16 +104,6 @@ describe('OutboxService (plan §3.8)', () => {
     expect(await storage.keys('outbox')).toEqual([]);
     expect(await storage.keys('deadLetter')).toEqual(['a']);
     expect(outbox.deadLetterCount()).toBe(1);
-  });
-
-  it('401: stops flushing and flags the device key as invalid', async () => {
-    await enqueueQuietly('a');
-    await enqueueQuietly('b');
-    api.postSession.mockImplementation(() => err(401));
-    await outbox.flush();
-    expect(TestBed.inject(DeviceSettings).keyInvalid()).toBe(true);
-    expect(api.postSession).toHaveBeenCalledTimes(1); // stopped after the first 401
-    expect(await storage.keys('outbox')).toEqual(['a', 'b']);
   });
 
   it('contact: sent after the session; 404 retries later; removed once both are sent', async () => {
