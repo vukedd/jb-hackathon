@@ -19,7 +19,6 @@ GET {{host}}/healthz
 
 ### Question sets: today (empty "sets" until a set exists for today)
 GET {{host}}/api/v1/question-sets
-X-Device-Key: {{deviceKey}}
 
 > {%
     client.test("200 with 7 tiers", () => {
@@ -31,7 +30,6 @@ X-Device-Key: {{deviceKey}}
 
 ### Question sets: the sample day
 GET {{host}}/api/v1/question-sets?from=2026-12-10&days=1
-X-Device-Key: {{deviceKey}}
 
 > {%
     client.test("sample set with 6 questions", () => {
@@ -43,19 +41,8 @@ X-Device-Key: {{deviceKey}}
     });
 %}
 
-### Question sets: no key → 401
-GET {{host}}/api/v1/question-sets
-
-> {%
-    client.test("401 unauthorized", () => {
-        client.assert(response.status === 401);
-        client.assert(response.body.error.code === "unauthorized");
-    });
-%}
-
 ### Question sets: bad parameter → 400
 GET {{host}}/api/v1/question-sets?days=9
-X-Device-Key: {{deviceKey}}
 
 > {%
     client.test("400 out_of_range", () => {
@@ -66,7 +53,6 @@ X-Device-Key: {{deviceKey}}
 
 ### Submit a game (fixed id: 201 the first time, 200 on every rerun)
 POST {{host}}/api/v1/sessions
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 {
@@ -95,7 +81,6 @@ Content-Type: application/json
 
 ### Submit the same game again → 200, stored once
 POST {{host}}/api/v1/sessions
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 {
@@ -117,7 +102,6 @@ Content-Type: application/json
 
 ### Submit a new player (random id each run)
 POST {{host}}/api/v1/sessions
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 {
@@ -146,7 +130,6 @@ Content-Type: application/json
 
 ### Submit with a blocked username → 400
 POST {{host}}/api/v1/sessions
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 {
@@ -169,7 +152,6 @@ Content-Type: application/json
 
 ### Submit with a distance (cheating) → 400, unknown field
 POST {{host}}/api/v1/sessions
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 { "id": "{{$random.uuid}}", "distance": 99999 }
@@ -183,7 +165,6 @@ Content-Type: application/json
 
 ### Leaderboard for the sample day
 GET {{host}}/api/v1/leaderboard?date=2026-12-10
-X-Device-Key: {{deviceKey}}
 
 > {%
     client.test("sorted by distance, never contains emails", () => {
@@ -196,7 +177,6 @@ X-Device-Key: {{deviceKey}}
 
 ### Attach an email → 204
 POST {{host}}/api/v1/sessions/{{sessionId}}/contact
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 { "email": "ana@example.com" }
@@ -207,7 +187,6 @@ Content-Type: application/json
 
 ### Attach an invalid email → 400
 POST {{host}}/api/v1/sessions/{{sessionId}}/contact
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 { "email": "not-an-email" }
@@ -221,7 +200,6 @@ Content-Type: application/json
 
 ### Email for a session that is not stored → 404
 POST {{host}}/api/v1/sessions/00000000-0000-4000-8000-000000000000/contact
-X-Device-Key: {{deviceKey}}
 Content-Type: application/json
 
 { "email": "ana@example.com" }
@@ -248,7 +226,6 @@ X-Admin-Key: {{adminKey}}
 
 ### Leaderboard after hiding: ana_dev's game is gone
 GET {{host}}/api/v1/leaderboard?date=2026-12-10&limit=20
-X-Device-Key: {{deviceKey}}
 
 > {%
     client.test("hidden game not listed", () => {

@@ -108,13 +108,11 @@ Base path: `/api/v1`. JSON only, `camelCase` fields, timestamps in RFC 3339 UTC,
 
 ### 1.1 Authentication
 
-Every `/api/v1/*` request except `/healthz` must carry:
+The public API (`/api/v1/*` and `/healthz`) needs **no authentication**. Players join from their own phones through a QR code, so there is no shared secret anyone could keep: a key in the QR link would be public anyway. (Until 2026-12-06 every request needed an `X-Device-Key` header entered on the tablet setup screen; that was removed.) An old client that still sends `X-Device-Key` is simply accepted.
 
-```
-X-Device-Key: <key>
-```
+Consequence: anyone with the URL can download the question sets, including the answer lists, and submit sessions. The server still re-scores every submission, so a client can't send its own distance, and `hide-session` (§1.9) removes bad entries from the leaderboard.
 
-The key is entered once per tablet on the hidden setup screen (Part 3 §3.10). It is **not** compiled into the client bundle. This also stops students from downloading the answer lists from their own phones. Admin endpoints use `X-Admin-Key` instead.
+Only the admin endpoints are protected, with `X-Admin-Key`.
 
 ### 1.2 Error format
 
@@ -272,7 +270,7 @@ The shared test vectors live in `contract/normalize_cases.json`. **Both the Go a
 
 ### 1.9 Admin (optional, server milestone S4)
 
-- `POST /api/v1/admin/sessions/{id}/hide` with `X-Admin-Key`. Hides a session from the leaderboard (for offensive usernames). Returns `204` (also when already hidden); `401` for a missing or wrong admin key (a device key never works here); `404` for an unknown session, and for every admin request when `ADMIN_KEY` is empty (admin disabled); `400 invalid_uuid` for a malformed id. A tablet retrying a hidden session still gets `200`.
+- `POST /api/v1/admin/sessions/{id}/hide` with `X-Admin-Key`. Hides a session from the leaderboard (for offensive usernames). Returns `204` (also when already hidden); `401` for a missing or wrong admin key; `404` for an unknown session, and for every admin request when `ADMIN_KEY` is empty (admin disabled); `400 invalid_uuid` for a malformed id. A tablet retrying a hidden session still gets `200`.
 
 ---
 
@@ -336,7 +334,6 @@ backend/
 │   │   └── sqlite/              # implementation + migrations/*.sql
 │   └── httpapi/
 │       ├── router.go
-│       ├── middleware.go        # device key, admin key, body limit, request logging, recover
 │       ├── dto.go               # request/response structs (match Part 1 exactly)
 │       ├── errors.go            # §1.2 error format
 │       ├── questionsets.go
@@ -355,7 +352,6 @@ Dependencies only point inward: `httpapi → session → (content, game, store)`
 | `PORT` | `8080` | |
 | `CONTENT_DIR` | `../content` | Folder that contains `sets/` |
 | `DB_DSN` | `file:jetbrillion.db?_pragma=journal_mode(WAL)` | |
-| `DEVICE_KEYS` | (required) | Comma-separated; one per tablet is easiest to revoke |
 | `ADMIN_KEY` | (empty = admin disabled) | |
 | `TIMEZONE` | `Europe/Belgrade` | |
 | `STATIC_DIR` | (empty) | If set, the server also serves the built Angular app, with SPA fallback to `index.html` |
@@ -363,9 +359,9 @@ Dependencies only point inward: `httpapi → session → (content, game, store)`
 | `USERNAME_BLOCKLIST` | `../contract/username_blocklist.json` | The server refuses to start if the file is missing or invalid |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. One log line per request (method, path, status, duration; never bodies, headers, emails or keys). `/healthz` is logged only at `debug` |
 
-Locally the server also reads `backend/.env` (copy `.env.example`; it is gitignored); real environment variables win. The example accepts the device keys `dev` and `dev-tablet` (the frontend's dev-build default) and allows `CORS_ORIGIN=http://localhost:4200`.
+Locally the server also reads `backend/.env` (copy `.env.example`; it is gitignored); real environment variables win. The example allows `CORS_ORIGIN=http://localhost:4200`.
 
-With `STATIC_DIR` set: existing files are served as-is; paths without a file extension (client routes such as `/leaderboard`) get `index.html`; missing paths with an extension are a real `404`, never HTML; `/api/*` never falls back to the app; `index.html`, `ngsw.json` and `ngsw-worker.js` are sent with `Cache-Control: no-cache`. The server refuses to start if `STATIC_DIR` has no `index.html`. With `CORS_ORIGIN` set, that one origin may call the API (methods `GET, POST`, headers `Content-Type, X-Device-Key`); preflights are answered before the device-key check.
+With `STATIC_DIR` set: existing files are served as-is; paths without a file extension (client routes such as `/leaderboard`) get `index.html`; missing paths with an extension are a real `404`, never HTML; `/api/*` never falls back to the app; `index.html`, `ngsw.json` and `ngsw-worker.js` are sent with `Cache-Control: no-cache`. The server refuses to start if `STATIC_DIR` has no `index.html`. With `CORS_ORIGIN` set, that one origin may call the API (methods `GET, POST`, header `Content-Type`); preflights are answered before routing.
 
 Serving the client from the Go server (`STATIC_DIR`) is the recommended setup: one origin, no CORS, and one HTTPS certificate. HTTPS is **required**, because service workers and `crypto.randomUUID()` only work in secure contexts.
 
@@ -385,7 +381,7 @@ CREATE TABLE sessions (
   started_at      TIMESTAMP NOT NULL,
   finished_at     TIMESTAMP NOT NULL,
   received_at     TIMESTAMP NOT NULL,
-  device          TEXT NOT NULL,             -- first 8 hex chars of SHA-256(device key); never the key itself
+  device          TEXT NOT NULL,             -- unused since device keys were removed (2026-12-06); always ''
   hidden          BOOLEAN NOT NULL DEFAULT FALSE
 );
 CREATE INDEX idx_sessions_leaderboard
@@ -522,7 +518,7 @@ Username blocklist: `contract/username_blocklist.json` (a JSON array of strings)
 
 | # | Scope | Done when |
 |---|-------|-----------|
-| S1 | Skeleton, config, `/healthz`, content loader + validator + normalization, `GET /question-sets`, device-key middleware | Client can fetch real sets; `validate-content` runs in CI |
+| S1 | Skeleton, config, `/healthz`, content loader + validator + normalization, `GET /question-sets` | Client can fetch real sets; `validate-content` runs in CI |
 | S2 | Store + migrations, `POST /sessions` with scoring and idempotency, `GET /leaderboard` | A full game can be submitted twice and appears once on the leaderboard |
 | S3 | `POST /sessions/{id}/contact`, `export-contacts`, static file serving with SPA fallback | The whole app runs from one binary over HTTPS |
 | S4 | Admin hide endpoint + CLI, username blocklist, request logging, graceful shutdown, Dockerfile | Ready for the booth |
@@ -548,11 +544,11 @@ frontend/src/app/
 ├── core/
 │   ├── config/
 │   │   ├── game.config.ts        # shared constants from Part 0
-│   │   └── device-settings.ts    # server URL + device key (from the setup screen)
+│   │   └── device-settings.ts    # server URL (from the setup screen)
 │   ├── api/
 │   │   ├── api.models.ts         # TS types that match Part 1 exactly
-│   │   ├── api.client.ts         # HttpClient calls, adds X-Device-Key
-│   │   └── device-key.interceptor.ts
+│   │   ├── api.client.ts         # HttpClient calls
+│   │   └── server-url.interceptor.ts
 │   ├── storage/
 │   │   └── db.ts                 # IndexedDB schema + typed accessors (§3.4)
 │   ├── content/
@@ -616,7 +612,7 @@ Database `jetbrillion`, version 1:
 | `leaderboards` | `date` | `{ date, entries, fetchedAt }` |
 | `outbox` | `session.id` | `OutboxEntry` (§3.8) |
 | `deadLetter` | `session.id` | `OutboxEntry` + `error` (rejected with `400`; kept for staff inspection) |
-| `settings` | `'device'` | `{ serverUrl, deviceKey }` |
+| `settings` | `'device'` | `{ serverUrl }` |
 
 Remove question sets and leaderboards older than today − 1 at startup.
 
@@ -760,7 +756,6 @@ interface OutboxEntry {
   3. Remove the entry once the session is sent **and** (there is no contact **or** the contact is sent).
 - Network errors and `5xx`: `attempts++`, exponential backoff (5 s, 10 s, 20 s … capped at 5 min).
 - `400`: move the entry to `deadLetter`. Never retry it.
-- `401`: stop flushing and show a "device key invalid" badge on the setup screen.
 - After a successful flush, refresh the leaderboard for the affected dates.
 
 ### 3.9 Leaderboard (`leaderboard.repository.ts` + `leaderboard-table`)
@@ -777,7 +772,7 @@ interface OutboxEntry {
 
 ### 3.10 Setup screen (`/setup`, staff only)
 
-- Fields: server URL (blank means same origin) and device key. A **Test connection** button calls `/healthz`, then an authenticated `GET /question-sets`.
+- Field: server URL (blank means same origin). A **Test connection** button calls `/healthz`, then `GET /question-sets`.
 - Status: cached set dates and versions, last sync time, pending outbox count, dead-letter count, online/offline.
 - Buttons: **Sync now**, **Clear dead letters** (with confirmation).
 

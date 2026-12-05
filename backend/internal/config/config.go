@@ -23,7 +23,6 @@ type Config struct {
 	Port       int
 	ContentDir string
 	DBDSN      string
-	DeviceKeys []string
 	AdminKey   string // empty = admin endpoints disabled
 	Location   *time.Location
 	StaticDir  string // empty = do not serve the client
@@ -48,16 +47,6 @@ func Load(getenv func(string) string) (Config, error) {
 		errs = append(errs, fmt.Errorf("PORT must be a number between 1 and 65535, got %q", getenv("PORT")))
 	}
 
-	var keys []string
-	for _, k := range strings.Split(getenv("DEVICE_KEYS"), ",") {
-		if k = strings.TrimSpace(k); k != "" {
-			keys = append(keys, k)
-		}
-	}
-	if len(keys) == 0 {
-		errs = append(errs, errors.New("DEVICE_KEYS is required (comma-separated, one per tablet)"))
-	}
-
 	tz := get("TIMEZONE", "Europe/Belgrade")
 	loc, err := time.LoadLocation(tz)
 	if err != nil {
@@ -77,7 +66,6 @@ func Load(getenv func(string) string) (Config, error) {
 		Port:       port,
 		ContentDir: get("CONTENT_DIR", DefaultContentDir),
 		DBDSN:      get("DB_DSN", DefaultDBDSN),
-		DeviceKeys: keys,
 		AdminKey:   get("ADMIN_KEY", ""),
 		Location:   loc,
 		StaticDir:  get("STATIC_DIR", ""),

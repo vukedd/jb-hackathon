@@ -25,10 +25,10 @@ func hide(t *testing.T, h http.Handler, id, key string) *httptest.ResponseRecord
 
 func TestAdminHide(t *testing.T) {
 	h, _ := newTestRouterWithStore(t, sampleDay, withAdmin(adminKey))
-	if rec := post(t, h, "/api/v1/sessions", testKey, submission(id1, "2026-12-10T09:16:41.877Z")); rec.Code != http.StatusCreated {
+	if rec := post(t, h, "/api/v1/sessions", submission(id1, "2026-12-10T09:16:41.877Z")); rec.Code != http.StatusCreated {
 		t.Fatal(rec.Body.String())
 	}
-	if !strings.Contains(get(t, h, "/api/v1/leaderboard", testKey).Body.String(), id1) {
+	if !strings.Contains(get(t, h, "/api/v1/leaderboard").Body.String(), id1) {
 		t.Fatal("session should be on the leaderboard before hiding")
 	}
 
@@ -37,12 +37,12 @@ func TestAdminHide(t *testing.T) {
 			t.Fatalf("hide = %d %s, want 204", rec.Code, rec.Body.String())
 		}
 	}
-	if body := get(t, h, "/api/v1/leaderboard", testKey).Body.String(); strings.Contains(body, id1) {
+	if body := get(t, h, "/api/v1/leaderboard").Body.String(); strings.Contains(body, id1) {
 		t.Errorf("hidden session still on the leaderboard: %s", body)
 	}
 
 	// A retry of the hidden session from a tablet still gets 200, not a new entry.
-	if rec := post(t, h, "/api/v1/sessions", testKey, submission(id1, "2026-12-10T09:16:41.877Z")); rec.Code != http.StatusOK {
+	if rec := post(t, h, "/api/v1/sessions", submission(id1, "2026-12-10T09:16:41.877Z")); rec.Code != http.StatusOK {
 		t.Errorf("retry of a hidden session = %d, want 200", rec.Code)
 	}
 }
@@ -56,7 +56,6 @@ func TestAdminErrors(t *testing.T) {
 	}{
 		{"no admin key", id1, "", 401, nil},
 		{"wrong admin key", id1, "guess", 401, nil},
-		{"device key is not an admin key", id1, testKey, 401, nil},
 		{"unknown session", id2, adminKey, 404, nil},
 		{"bad id", "123", adminKey, 400, &ErrorDetail{"id", "invalid_uuid"}},
 	}
@@ -70,15 +69,6 @@ func TestAdminErrors(t *testing.T) {
 				t.Errorf("details = %s", rec.Body.String())
 			}
 		})
-	}
-
-	// The device key on the X-Device-Key header does not open admin either.
-	req := httptest.NewRequest(http.MethodPost, "/api/v1/admin/sessions/"+id1+"/hide", nil)
-	req.Header.Set("X-Device-Key", testKey)
-	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, req)
-	if rec.Code != http.StatusUnauthorized {
-		t.Errorf("device key on admin endpoint = %d, want 401", rec.Code)
 	}
 }
 

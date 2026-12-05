@@ -1,20 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { answerFor, enterUsername, waitForAnswering } from './helpers';
 
-const KEY = { 'X-Device-Key': 'e2e-tablet' };
-
 /**
  * The whole stack: the production build served by the Go server, real SQLite, real scoring.
  * Run with `npm run e2e:api` (playwright.api.config.ts starts the server).
  */
-test('setup, full game, email: the real server scores and stores it', async ({ page, request }) => {
-  // First launch: no device key yet → setup screen, as staff would do it on a tablet.
+test('full game, email: the real server scores and stores it', async ({ page, request }) => {
+  // First launch, as on a phone that opened the QR link: no setup, the sets download on their own.
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Setting up…' })).toBeVisible();
-  await page.goto('/setup');
-  await page.getByLabel('Device key').fill('e2e-tablet');
-  await page.getByRole('button', { name: /Save & sync/ }).click();
-  await expect(page.locator('.set')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Start the trip/ })).toBeVisible();
 
   // A full game: a "junior" answer (350 km) to every question = 2100 km.
   await enterUsername(page, 'e2e_real');
@@ -38,7 +32,7 @@ test('setup, full game, email: the real server scores and stores it', async ({ p
   await expect
     .poll(
       async () => {
-        const res = await request.get('/api/v1/leaderboard?limit=100', { headers: KEY });
+        const res = await request.get('/api/v1/leaderboard?limit=100');
         const body = await res.json();
         return body.entries.find((e: { username: string }) => e.username === 'e2e_real')?.distance;
       },

@@ -19,7 +19,7 @@ var builtApp = fstest.MapFS{
 
 func newStaticRouter(t *testing.T) http.Handler {
 	t.Helper()
-	return NewRouter(Deps{DeviceKeys: []string{testKey}, Static: builtApp})
+	return NewRouter(Deps{Static: builtApp})
 }
 
 func TestStaticFiles(t *testing.T) {
@@ -48,7 +48,7 @@ func TestStaticFiles(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.path, func(t *testing.T) {
-			rec := get(t, h, tc.path, "")
+			rec := get(t, h, tc.path)
 			if rec.Code != tc.wantStatus {
 				t.Fatalf("status = %d, want %d", rec.Code, tc.wantStatus)
 			}
@@ -71,14 +71,11 @@ func TestStaticFiles(t *testing.T) {
 func TestStaticDoesNotShadowAPI(t *testing.T) {
 	h := newStaticRouter(t)
 
-	if rec := get(t, h, "/healthz", ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"ok"`) {
+	if rec := get(t, h, "/healthz"); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"ok"`) {
 		t.Errorf("/healthz = %d %s", rec.Code, rec.Body.String())
 	}
-	if rec := get(t, h, "/api/v1/question-sets", ""); rec.Code != 401 {
-		t.Errorf("/api/v1 without key = %d, want 401 (not the SPA)", rec.Code)
-	}
-	for _, p := range []string{"/api/v2/anything", "/api/"} {
-		rec := get(t, h, p, "")
+	for _, p := range []string{"/api/v1/nope", "/api/v2/anything", "/api/"} {
+		rec := get(t, h, p)
 		if rec.Code != 404 || decodeError(t, rec).Error.Code != CodeNotFound {
 			t.Errorf("%s = %d %s, want JSON 404", p, rec.Code, rec.Body.String())
 		}
@@ -95,14 +92,14 @@ func TestStaticRejectsWrites(t *testing.T) {
 }
 
 func TestNoStaticDirMeansAPIOnly(t *testing.T) {
-	if rec := get(t, NewRouter(Deps{}), "/", ""); rec.Code != 404 {
+	if rec := get(t, NewRouter(Deps{}), "/"); rec.Code != 404 {
 		t.Fatalf("/ without STATIC_DIR = %d, want 404", rec.Code)
 	}
 }
 
 func TestStaticPathTraversal(t *testing.T) {
 	// Layer 1: the router cleans ".." itself and redirects before any handler runs.
-	rec := get(t, newStaticRouter(t), "/../../etc/passwd", "")
+	rec := get(t, newStaticRouter(t), "/../../etc/passwd")
 	if rec.Code != http.StatusTemporaryRedirect || rec.Header().Get("Location") != "/etc/passwd" {
 		t.Errorf("router: %d Location=%q, want 307 to /etc/passwd", rec.Code, rec.Header().Get("Location"))
 	}

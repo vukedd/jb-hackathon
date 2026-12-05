@@ -4,20 +4,16 @@ import { answerFor, enterUsername, waitForAnswering } from './helpers';
 const SERVER = 'http://localhost:4300';
 
 /**
- * §3.13 #2: load online, run setup, go offline, reload, play a full game, check the summary shows
+ * §3.13 #2: load online, go offline, reload, play a full game, check the summary shows
  * the merged leaderboard, go back online, check the submission reaches the server exactly once.
  * Runs against the production build (service worker enabled) served by e2e/serve.mjs.
  */
 test('plays a full game offline and submits exactly once when back online', async ({ page, context, request }) => {
   await request.post(`${SERVER}/__e2e/reset`);
 
-  // 1. Online: first launch has no device key → "Setting up…". Run setup.
+  // 1. Online: first launch downloads the question sets on its own (no device key to enter).
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Setting up…' })).toBeVisible();
-  await page.goto('/setup');
-  await page.getByLabel('Device key').fill('e2e-tablet');
-  await page.getByRole('button', { name: /Save & sync/ }).click();
-  await expect(page.locator('.set')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Start the trip/ })).toBeVisible();
 
   // Wait for the service worker to control the page, so the app shell works offline.
   await page.goto('/');

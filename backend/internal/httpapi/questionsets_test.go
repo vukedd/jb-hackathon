@@ -25,8 +25,6 @@ var update = flag.Bool("update", false, "rewrite contract/fixtures/question-sets
 
 var repoRoot = filepath.Join("..", "..", "..")
 
-const testKey = "test-key"
-
 // newTestRouter serves the fixed sample in backend/testdata/content (not the
 // real content/, which changes) with a fixed clock and a fresh SQLite database.
 func newTestRouter(t *testing.T, now time.Time) http.Handler {
@@ -48,11 +46,10 @@ func newTestRouterWithStore(t *testing.T, now time.Time, opts ...func(*Deps)) (h
 	t.Cleanup(func() { st.Close() })
 
 	d := Deps{
-		Content:    lib,
-		Sessions:   session.NewService(lib, st),
-		DeviceKeys: []string{"other-tablet", testKey},
-		Location:   belgrade,
-		Now:        func() time.Time { return now },
+		Content:  lib,
+		Sessions: session.NewService(lib, st),
+		Location: belgrade,
+		Now:      func() time.Time { return now },
 	}
 	for _, o := range opts {
 		o(&d)
@@ -75,12 +72,9 @@ func loadContent(t *testing.T, dir string) *content.Library {
 // noon on the day of the sample set
 var sampleDay = time.Date(2026, 12, 10, 11, 0, 0, 0, time.UTC)
 
-func get(t *testing.T, h http.Handler, url, key string) *httptest.ResponseRecorder {
+func get(t *testing.T, h http.Handler, url string) *httptest.ResponseRecorder {
 	t.Helper()
 	req := httptest.NewRequest(http.MethodGet, url, nil)
-	if key != "" {
-		req.Header.Set("X-Device-Key", key)
-	}
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	return rec
@@ -115,38 +109,26 @@ func setDates(resp questionSetsResponse) []string {
 	return out
 }
 
-func TestDeviceKey(t *testing.T) {
+func TestAPINeedsNoKey(t *testing.T) {
 	h := newTestRouter(t, sampleDay)
 	cases := []struct {
-		name     string
-		url, key string
-		want     int
-		wantMsg  string
+		name, url string
+		want      int
 	}{
-		{"missing key", "/api/v1/question-sets", "", 401, "missing X-Device-Key"},
-		{"wrong key", "/api/v1/question-sets", "nope", 401, "invalid device key"},
-		{"prefix of a key", "/api/v1/question-sets", "test", 401, "invalid device key"},
-		{"valid key", "/api/v1/question-sets", testKey, 200, ""},
-		{"other valid key", "/api/v1/question-sets", "other-tablet", 200, ""},
-		{"unknown endpoint, no key", "/api/v1/secrets", "", 401, "missing X-Device-Key"},
-		{"unknown endpoint, valid key", "/api/v1/secrets", testKey, 404, "no endpoint"},
-		{"healthz needs no key", "/healthz", "", 200, ""},
+		{"question sets", "/api/v1/question-sets", 200},
+		{"leaderboard", "/api/v1/leaderboard", 200},
+		{"healthz", "/healthz", 200},
+		{"unknown endpoint", "/api/v1/secrets", 404},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			rec := get(t, h, tc.url, tc.key)
-			if rec.Code != tc.want {
+			if rec := get(t, h, tc.url); rec.Code != tc.want {
 				t.Fatalf("status = %d, want %d (body %s)", rec.Code, tc.want, rec.Body.String())
 			}
-			if tc.wantMsg == "" {
-				return
-			}
-			body := decodeError(t, rec)
-			wantCode := map[int]string{401: CodeUnauthorized, 404: CodeNotFound}[tc.want]
-			if body.Error.Code != wantCode || !strings.Contains(body.Error.Message, tc.wantMsg) {
-				t.Errorf("error = %+v, want code %s and message containing %q", body.Error, wantCode, tc.wantMsg)
-			}
 		})
+	}
+	if body := decodeError(t, get(t, h, "/api/v1/secrets")); body.Error.Code != CodeNotFound {
+		t.Errorf("unknown endpoint error = %+v, want %s", body.Error, CodeNotFound)
 	}
 }
 
@@ -164,7 +146,7 @@ func TestQuestionSetsParams(t *testing.T) {
 		{"?from=2026-12-08", []string{"2026-12-10"}},
 	}
 	for _, tc := range cases {
-		resp := decodeSets(t, get(t, h, "/api/v1/question-sets"+tc.query, testKey))
+		resp := decodeSets(t, get(t, h, "/api/v1/question-sets"+tc.query))
 		if got := setDates(resp); !reflect.DeepEqual(got, tc.want) {
 			t.Errorf("%q: sets = %v, want %v", tc.query, got, tc.want)
 		}
@@ -183,7 +165,7 @@ func TestQuestionSetsBadParams(t *testing.T) {
 		{"?days=three", "days", "out_of_range"},
 	}
 	for _, tc := range cases {
-		rec := get(t, h, "/api/v1/question-sets"+tc.query, testKey)
+		rec := get(t, h, "/api/v1/question-sets"+tc.query)
 		if rec.Code != http.StatusBadRequest {
 			t.Errorf("%q: status = %d, want 400", tc.query, rec.Code)
 			continue
@@ -209,7 +191,7 @@ func TestQuestionSetsTodayIsBelgrade(t *testing.T) {
 	}
 	for _, tc := range cases {
 		h := newTestRouter(t, tc.now)
-		resp := decodeSets(t, get(t, h, "/api/v1/question-sets?days=1", testKey))
+		resp := decodeSets(t, get(t, h, "/api/v1/question-sets?days=1"))
 		if got := setDates(resp); !reflect.DeepEqual(got, tc.want) {
 			t.Errorf("now=%s: sets = %v, want %v", tc.now.Format(time.RFC3339), got, tc.want)
 		}
@@ -220,7 +202,7 @@ func TestQuestionSetsShape(t *testing.T) {
 	h := newTestRouter(t, sampleDay)
 
 	// No sets: "sets" must be [] (not null) and tiers are still sent.
-	rec := get(t, h, "/api/v1/question-sets?from=2030-01-01", testKey)
+	rec := get(t, h, "/api/v1/question-sets?from=2030-01-01")
 	if body := rec.Body.String(); !strings.Contains(body, `"sets":[]`) {
 		t.Errorf("empty result should contain \"sets\":[], got %s", body)
 	}
@@ -245,7 +227,7 @@ func TestQuestionSetsGolden(t *testing.T) {
 	// The real content/ folder: the fixture is what the client develops against.
 	real := loadContent(t, filepath.Join(repoRoot, "content"))
 	h, _ := newTestRouterWithStore(t, sampleDay, func(d *Deps) { d.Content = real })
-	rec := get(t, h, "/api/v1/question-sets?from=2026-12-10&days=1", testKey)
+	rec := get(t, h, "/api/v1/question-sets?from=2026-12-10&days=1")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d", rec.Code)
 	}

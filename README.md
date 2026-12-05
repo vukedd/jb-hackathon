@@ -56,19 +56,18 @@ cd backend; copy .env.example .env            # once; .env is gitignored
 go run ./cmd/jetbrillion serve                # http://localhost:8080 (API only)
 cd frontend; npm run start:api                # http://localhost:4200, proxies /api and /healthz to :8080, mock off
 ```
-Dev builds use the device key `dev-tablet`, which `.env.example` accepts.
 
 **3. Like the booth: one server, one origin** (production build, service worker on):
 ```powershell
 cd frontend; npx ng build
 cd ../backend; $env:STATIC_DIR="../frontend/dist/frontend/browser"; go run ./cmd/jetbrillion serve
 ```
-Open http://localhost:8080. A fresh browser has no device key, so Home shows "Setting up…". **Hold the JETBRILLION title for 3 s** to open the setup screen, enter `dev-tablet`, then press **Save & sync**.
+Open http://localhost:8080. There is no device key: the app downloads the question sets on first launch. (Holding the JETBRILLION title for 3 s still opens the staff setup screen, for a different server URL and sync status.)
 
 **4. Docker** (from the repo root; builds the server and the client into one image):
 ```powershell
 docker build -f backend/Dockerfile -t jetbrillion .
-docker run -p 8080:8080 -e DEVICE_KEYS=dev-tablet -v jetbrillion-data:/data jetbrillion
+docker run -p 8080:8080 -v jetbrillion-data:/data jetbrillion
 ```
 For the booth with HTTPS, see `backend/deploy/docker-compose.yml` and `Caddyfile`.
 

@@ -27,7 +27,6 @@ export class SetupPage {
   private readonly clock = inject(CLOCK);
 
   protected readonly serverUrl = signal(this.settings.serverUrl());
-  protected readonly deviceKey = signal(this.settings.deviceKey());
   protected readonly testResult = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly saved = signal(false);
@@ -38,12 +37,12 @@ export class SetupPage {
 
   protected async save(event: Event): Promise<void> {
     event.preventDefault();
-    await this.settings.save(this.serverUrl(), this.deviceKey());
+    await this.settings.save(this.serverUrl());
     this.saved.set(true);
     await this.syncNow();
   }
 
-  /** /healthz, then an authenticated GET /question-sets. */
+  /** /healthz, then GET /question-sets. */
   protected async testConnection(): Promise<void> {
     this.busy.set(true);
     this.testResult.set('Testing…');
