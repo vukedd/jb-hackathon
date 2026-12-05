@@ -1,0 +1,12 @@
+# local build output and database
+/jetbrillion
+*.db
+*.db-shm
+*.db-wal
+contacts.csv
+
+# local secrets (commit .env.example instead)
+.env
+
+# real keys for requests.http
+http-client.private.env.json

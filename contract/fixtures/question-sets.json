@@ -1,0 +1,126 @@
+{
+  "tiers": [
+    { "key": "student", "label": "Student", "meters": 10 },
+    { "key": "intern", "label": "Intern", "meters": 25 },
+    { "key": "junior", "label": "Junior", "meters": 50 },
+    { "key": "medior", "label": "Medior", "meters": 150 },
+    { "key": "senior", "label": "Senior", "meters": 250 },
+    { "key": "staff", "label": "Staff", "meters": 500 },
+    { "key": "jetbrillion", "label": "One in a JetBrillion", "meters": 1000 }
+  ],
+  "sets": [
+    {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "version": "1739b1ed",
+      "questions": [
+        {
+          "id": "git-commands",
+          "position": 1,
+          "category": "CS",
+          "prompt": "Name a Git command",
+          "ignorePrefixes": ["git"],
+          "answers": [
+            { "id": "clone", "text": "clone", "aliases": [], "tier": "student" },
+            { "id": "commit", "text": "commit", "aliases": [], "tier": "student" },
+            { "id": "push", "text": "push", "aliases": [], "tier": "student" },
+            { "id": "cherrypick", "text": "cherry-pick", "aliases": [], "tier": "medior" },
+            { "id": "bisect", "text": "bisect", "aliases": [], "tier": "senior" },
+            { "id": "reflog", "text": "reflog", "aliases": [], "tier": "staff" },
+            { "id": "rerere", "text": "rerere", "aliases": ["reuse recorded resolution"], "tier": "jetbrillion" }
+          ]
+        },
+        {
+          "id": "big-o",
+          "position": 2,
+          "category": "CS",
+          "prompt": "Name a time complexity class",
+          "ignorePrefixes": [],
+          "answers": [
+            { "id": "o1", "text": "O(1)", "aliases": ["constant"], "tier": "student" },
+            { "id": "on", "text": "O(n)", "aliases": ["linear"], "tier": "student" },
+            { "id": "ologn", "text": "O(log n)", "aliases": ["logarithmic"], "tier": "intern" },
+            { "id": "onlogn", "text": "O(n log n)", "aliases": ["linearithmic"], "tier": "junior" },
+            { "id": "on2", "text": "O(n^2)", "aliases": ["quadratic"], "tier": "junior" },
+            { "id": "o2n", "text": "O(2^n)", "aliases": ["exponential"], "tier": "medior" },
+            { "id": "inverseackermann", "text": "inverse Ackermann", "aliases": ["O(alpha(n))"], "tier": "jetbrillion" }
+          ]
+        },
+        {
+          "id": "math-constants",
+          "position": 3,
+          "category": "Maths",
+          "prompt": "Name a mathematical constant",
+          "ignorePrefixes": [],
+          "answers": [
+            { "id": "pi", "text": "pi", "aliases": [], "tier": "student" },
+            { "id": "e", "text": "e", "aliases": ["Euler's number"], "tier": "intern" },
+            { "id": "goldenratio", "text": "golden ratio", "aliases": ["phi"], "tier": "junior" },
+            { "id": "squarerootof2", "text": "square root of 2", "aliases": ["sqrt 2", "Pythagoras' constant"], "tier": "medior" },
+            { "id": "eulermascheroniconstant", "text": "Euler–Mascheroni constant", "aliases": ["gamma"], "tier": "senior" },
+            { "id": "feigenbaumconstant", "text": "Feigenbaum constant", "aliases": [], "tier": "staff" },
+            { "id": "aperysconstant", "text": "Apéry's constant", "aliases": ["zeta 3"], "tier": "jetbrillion" }
+          ]
+        },
+        {
+          "id": "ml-algorithms",
+          "position": 4,
+          "category": "AI",
+          "prompt": "Name a machine learning algorithm",
+          "ignorePrefixes": [],
+          "answers": [
+            { "id": "linearregression", "text": "linear regression", "aliases": [], "tier": "student" },
+            { "id": "logisticregression", "text": "logistic regression", "aliases": [], "tier": "student" },
+            { "id": "decisiontree", "text": "decision tree", "aliases": [], "tier": "intern" },
+            { "id": "kmeans", "text": "k-means", "aliases": [], "tier": "intern" },
+            { "id": "randomforest", "text": "random forest", "aliases": [], "tier": "junior" },
+            { "id": "supportvectormachine", "text": "support vector machine", "aliases": ["SVM"], "tier": "junior" },
+            { "id": "naivebayes", "text": "naive Bayes", "aliases": [], "tier": "medior" },
+            { "id": "gradientboosting", "text": "gradient boosting", "aliases": [], "tier": "medior" },
+            { "id": "expectationmaximization", "text": "expectation maximization", "aliases": ["EM"], "tier": "senior" },
+            { "id": "hopfieldnetwork", "text": "Hopfield network", "aliases": [], "tier": "staff" },
+            { "id": "restrictedboltzmannmachine", "text": "restricted Boltzmann machine", "aliases": ["RBM"], "tier": "jetbrillion" }
+          ]
+        },
+        {
+          "id": "nn-architectures",
+          "position": 5,
+          "category": "AI",
+          "prompt": "Name a neural network architecture",
+          "ignorePrefixes": [],
+          "answers": [
+            { "id": "transformer", "text": "transformer", "aliases": [], "tier": "student" },
+            { "id": "cnn", "text": "CNN", "aliases": ["convolutional neural network"], "tier": "student" },
+            { "id": "rnn", "text": "RNN", "aliases": ["recurrent neural network"], "tier": "intern" },
+            { "id": "autoencoder", "text": "autoencoder", "aliases": [], "tier": "intern" },
+            { "id": "lstm", "text": "LSTM", "aliases": ["long short-term memory"], "tier": "junior" },
+            { "id": "gan", "text": "GAN", "aliases": ["generative adversarial network"], "tier": "junior" },
+            { "id": "resnet", "text": "ResNet", "aliases": [], "tier": "medior" },
+            { "id": "unet", "text": "U-Net", "aliases": [], "tier": "senior" },
+            { "id": "mamba", "text": "Mamba", "aliases": [], "tier": "staff" },
+            { "id": "kan", "text": "KAN", "aliases": ["Kolmogorov–Arnold network"], "tier": "jetbrillion" }
+          ]
+        },
+        {
+          "id": "famous-theorems",
+          "position": 6,
+          "category": "Maths",
+          "prompt": "Name a famous theorem",
+          "ignorePrefixes": [],
+          "answers": [
+            { "id": "pythagoreantheorem", "text": "Pythagorean theorem", "aliases": ["Pythagoras' theorem"], "tier": "student" },
+            { "id": "fundamentaltheoremofcalculus", "text": "fundamental theorem of calculus", "aliases": [], "tier": "intern" },
+            { "id": "bayestheorem", "text": "Bayes' theorem", "aliases": [], "tier": "intern" },
+            { "id": "fermatslasttheorem", "text": "Fermat's last theorem", "aliases": [], "tier": "junior" },
+            { "id": "centrallimittheorem", "text": "central limit theorem", "aliases": [], "tier": "junior" },
+            { "id": "fourcolortheorem", "text": "four color theorem", "aliases": ["four colour theorem"], "tier": "medior" },
+            { "id": "godelsincompletenesstheorems", "text": "Gödel's incompleteness theorems", "aliases": ["incompleteness theorem"], "tier": "senior" },
+            { "id": "brouwerfixedpointtheorem", "text": "Brouwer fixed-point theorem", "aliases": [], "tier": "senior" },
+            { "id": "banachtarskiparadox", "text": "Banach–Tarski paradox", "aliases": [], "tier": "staff" },
+            { "id": "hairyballtheorem", "text": "hairy ball theorem", "aliases": [], "tier": "jetbrillion" }
+          ]
+        }
+      ]
+    }
+  ]
+}

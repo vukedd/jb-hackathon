@@ -1,0 +1,12 @@
+# Build context is the repository root (docker build -f backend/Dockerfile .)
+.git
+**/.idea
+**/.env
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/contacts.csv
+**/node_modules
+client/dist
+client/.angular
+backend/jetbrillion
