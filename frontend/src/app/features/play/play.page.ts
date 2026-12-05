@@ -66,6 +66,7 @@ export const requireUsername: CanActivateFn = () =>
         [players]="rivals()"
         [kodeeState]="engine.kodeeState()"
         [travelMs]="engine.climbMs()"
+        [kodeeAtY]="0.45"
       />
     </div>
   `,

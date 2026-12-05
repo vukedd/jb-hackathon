@@ -1,6 +1,7 @@
 <div class="page">
   <section class="pane">
-    <div class="stack">
+    <div class="stack home">
+      <div class="hero-top">
       @if (update.available()) {
         <div class="update" role="status">
           <span>A new version is available.</span>
@@ -15,7 +16,9 @@
         {{ questionCount }} rapid CS, Maths &amp; AI questions. The rarer your answer, the further Kodee
         travels: from Belgrade through every JetBrains office, around the world.
       </p>
+      </div>
 
+      <div class="hero-bottom">
       <div class="cta">
         @if (content.hasContent()) {
           <a class="btn btn-primary" routerLink="/username" (click)="sound.click()">Start the trip ✈</a>
@@ -39,10 +42,11 @@
           <li class="chip">{{ feature }}</li>
         }
       </ul>
+      </div>
 
       @if (devMode) {
-        <div class="controls" role="group" aria-label="Design controls (dev only)">
-          <span class="controls-label">Design controls · dev build only</span>
+        <details class="controls" aria-label="Design controls (dev only)">
+          <summary class="controls-label">Design controls · dev build only</summary>
           <div class="controls-buttons">
             <button type="button" class="ctl" (click)="demoClimb(50)">Travel +50 km</button>
             <button type="button" class="ctl" (click)="demoClimb(500)">Travel +500 km</button>
@@ -54,7 +58,7 @@
               <button type="button" class="ctl" [class.ctl-on]="demoState() === s" (click)="demoState.set(s)">{{ s }}</button>
             }
           </div>
-        </div>
+        </details>
       }
     </div>
   </section>

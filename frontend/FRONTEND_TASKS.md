@@ -5,7 +5,7 @@
 >
 > Status: ✅ done · 🟡 works, needs polish · ⬜ to do · 🔒 blocked
 
-Last updated: 2026-12-05 (F9: pixel-art office buildings, in progress).
+Last updated: 2026-12-05 (F10: full-screen map with Krillion-style overlays).
 
 ---
 
@@ -131,7 +131,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 |---|------|--------|-------|
 | F7.1 | Every player on the ladder | ✅ | `LeaderboardRepository.refresh` asks for `PLAYERS_LIMIT` (100) entries; tables still show the top 5. `rivalsFor()` returns everyone. The ladder draws a flag where each player landed, with players within 25 m grouped ("ana_dev +2"), and the HUD shows "↑ refactor_rita in 75 m · you're #4". Home, Leaderboard and Play ladders. |
 | F7.2 | Office trip map (Dokle-style) | 🟡 | `shared/office-map` + `game/journey/offices.ts`: meters = game km along Belgrade → Munich → Prague → Berlin → Warsaw → Amsterdam (HQ) → London → Madrid → Paphos → Limassol → Yerevan → Shanghai → Foster City → Marlton → Boston (6000 km = a perfect game). The camera frames you and your next office (or the European part on the leaderboard); players further ahead show as "→ name · km · city" chips. Shown on the summary and the leaderboard page. Map: `public/map/world.svg` (Natural Earth 110m, public domain, Mercator; Americas drawn on a copy to the east so the route crosses the Pacific). **Phones (< 640 px), follow mode:** fixed closer zoom (`PHONE_VIEW_WIDTH` = 120 map units) centred on Kodee, so the map glides under him while he travels; on the play page the map also takes the free height under the question (`play.page.css`). Polish: labels can still touch in very crowded spots; maybe an "✈ reached Munich!" moment on the result card; a map tab. |
-| F7.3 | "JetBrains Air suggests" on the result card | ✅ | Contract: optional `answers[].fact` and `questions[].tip` (plan §1.4). Facts live in `contract/tools/facts.mjs` (155/156 answers; the generator fails on a fact for an unknown answer). The card shows the fact (or tip) plus a rarer pick ("`fsck` would have been One in a JetBrillion"). `RESOLVED_MS` 4000 → 7000 so there is time to read; tap still skips. |
+| F7.3 | "JetBrains Air suggests" on the result card | ✅ | Contract: optional `answers[].fact` and `questions[].tip` (plan §1.4). Facts live in `contract/tools/facts.mjs` (155/156 answers; the generator fails on a fact for an unknown answer). The card shows the fact (or tip). The "rarer pick" line was removed on 2026-12-05 (user: the tip should only be a fun fact about the answer, never give away rarer answers). `RESOLVED_MS` 4000 → 7000 so there is time to read; tap still skips. |
 
 ### F7.4: The trip replaces the ladder (user decision, 2026-12-05)
 
@@ -207,10 +207,24 @@ To redraw one: get an exterior photo, edit its rows in `buildings.ts`, set `sour
 
 Research notes: Yerevan Plaza has street imagery but none verified as the building at no. 9; Paphos search results identify the JetBrains office location but yielded no reliable exterior image. Other photo references above informed the sprite redraws.
 
+## F10: Full-screen map with overlays, Krillion-style (2026-12-05, Screens lane)
+
+On tablet/desktop (≥640 px) the trip map fills the whole page and the content floats over it, like krillion.io (full-screen scene, floating title, big start button; during play the question card at the top and the answer bar at the bottom). Phones (<640 px) keep the map strip on top.
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| F10.1 | Shared layout | ✅ | `src/styles.css`: `.page > app-office-map.side` is absolutely positioned over the whole page; `.pane` is a transparent overlay with a soft radial dark wash (pointer events only on its children). The map HUD becomes a compact box top-left. `.overlay-card` = dark floating card (name, leaderboard). |
+| F10.2 | Home | ✅ | Title + description at the top, Start (large) + Leaderboard + tiers + chips at the bottom (`.hero-top` / `.hero-bottom`, `display: contents` on phones). Dev controls are a folded `<details>` panel bottom-left. |
+| F10.3 | Play | ✅ | Question pills + card at the top; timer, answer box and hints pushed to the bottom (`app-timer-bar { margin-top: auto }`). Intro centred; summary, email and thanks are dark cards. The summary keeps its own whole-trip map (`class="tall"`, from main) inside the card, since the background map only follows Kodee. |
+| F10.4 | Camera keeps Kodee in the open middle | ✅ | `office-map.ts` camera: follow mode with aspect ≥ 1.2 centres vertically on Kodee. |
+| F10.5 | Polish | ⬜ | Office labels and the title can overlap on some positions; check on a real tablet (portrait 768×1024 has aspect < 1.2, so the old framing applies there). |
+| F10.6 | Finish screen: whole-world map | 🟡 | `<app-office-map world>`: one full world width (x 1500 → 5100), every office a dot with its name, no buildings. Crowded European names are left out (dot + hover only). Next: a zoomed Europe inset (agreed idea, later). HUD no longer shows "you're #N". |
+
 ## Test log
 
 | Date | Suite | Result |
 |------|-------|--------|
+| 2026-12-05 | After F10 (full-screen map overlay) | 107/107 unit, build OK, `npm run e2e` 3/3 (happy path now checks Kodee on the full-screen map; the summary's small map is hidden on desktop) |
 | 2026-12-05 | Office map zoomed far out (finish screen's whole trip, view > 600 map units): no buildings, offices are small dots with the name beside it (first free spot right/left/above/below; Belgrade and the last office reached always named, a name with no free spot is left out, hover shows it); other players are small dots without names; thinner route, smaller Kodee | Unit + prod build OK. Finish map at 390×844: no overlaps (Amsterdam and Prague shown as dots only). Normal-zoom maps keep the buildings. |
 | 2026-12-05 | Finish screen: whole-trip map (`class="tall"`, 4:3, frames every office reached, not the next one), tap a question to see every answer + km (furthest first, yours marked), "Stay in touch" cards (Instagram @jetbrains, JetBrains careers; pixel-art icon + Kodee) | Unit + prod build OK. Browser at 390×844, full game: map, an opened question and the cards checked. European offices overlap at this zoom (see F9.5). |
 | 2026-12-05 | Finish screen on phones: collapsing map header (`play.page.ts/.css`: starts at 50% of the screen, shrinks 1:1 with scrolling, stays fixed at 150 px) | Unit + prod build OK. Browser at 390×844, full game: scroll 0 / 150 / 700 px checked. Wider screens unchanged. |

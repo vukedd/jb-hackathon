@@ -16,7 +16,7 @@ import { QuestionSetRepository } from '../../core/content/question-set.repositor
   template: `
     <div class="page">
       <section class="pane">
-        <form class="stack" (submit)="submit($event)">
+        <form class="stack overlay-card" (submit)="submit($event)">
           <p class="eyebrow">// who's travelling?</p>
           <h1 class="heading">Pick a player name</h1>
           <p class="hint">It appears on today's leaderboard. No email needed to play.</p>
