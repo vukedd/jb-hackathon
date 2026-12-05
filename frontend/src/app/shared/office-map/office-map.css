@@ -1,0 +1,277 @@
+:host {
+  display: block;
+}
+
+.caption {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #BCBEC4;
+}
+
+.caption .km {
+  color: #00E5FF;
+}
+
+.caption strong {
+  color: #FDB60D;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #393B40;
+  border-radius: 6px;
+  background: #1A1C2B;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.route {
+  fill: none;
+  stroke: #5A5F75;
+  stroke-linecap: round;
+}
+
+.travelled {
+  fill: none;
+  stroke: #7F52FF;
+  stroke-linecap: round;
+}
+
+text {
+  font-family: 'JetBrains Mono', monospace;
+  paint-order: stroke;
+  stroke: #1A1C2B;
+  stroke-linejoin: round;
+}
+
+.office rect {
+  fill: #2B2D30;
+  stroke: #8C8F97;
+}
+
+.office text {
+  fill: #8C8F97;
+}
+
+.office.reached rect {
+  fill: #FDB60D;
+  stroke: #FFFFFF;
+}
+
+.office.reached text {
+  fill: #FFFFFF;
+  font-weight: 700;
+}
+
+.office.start rect {
+  fill: #FC801D;
+}
+
+.player circle {
+  fill: #00E5FF;
+  stroke: #1A1C2B;
+}
+
+.player text {
+  fill: #00E5FF;
+}
+
+.me-dot {
+  fill: #7F52FF;
+  stroke: #FFFFFF;
+}
+
+/* Kodee stands on the current player's spot. */
+.kodee {
+  position: absolute;
+  --kodee-size: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, calc(-100% - 2px));
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.5));
+}
+
+.kodee app-kodee {
+  order: 1;
+}
+
+.far {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.far li {
+  padding: 2px 6px;
+  color: #00E5FF;
+  background: rgba(26, 28, 43, 0.85);
+  border: 1px solid #2E4B5A;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* A player Kodee has passed on this trip turns green (in sync with the overtake "ding"). */
+.player.passed circle {
+  fill: #28C840;
+}
+
+.player.passed text {
+  fill: #5FD068;
+}
+
+/* An office lights up with a pop when Kodee reaches it. */
+.office rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.office.reached:not(.start) rect {
+  animation: office-pop 0.5s ease-out;
+}
+
+@keyframes office-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.8); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office.reached:not(.start) rect {
+    animation: none;
+  }
+}
+
+/* ---------- Side panel (play, home, name, leaderboard pages) ---------- */
+:host(.side) {
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  background: #1A1C2B;
+}
+
+:host(.side) .frame {
+  aspect-ratio: auto;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+:host(.side) .kodee {
+  --kodee-size: 72px;
+}
+
+@media (min-width: 640px) {
+  :host(.side) {
+    width: 260px;
+    height: 100%;
+    border-left: 1px solid #393B40;
+  }
+}
+
+@media (min-width: 1024px) {
+  :host(.side) {
+    width: 340px;
+  }
+
+  :host(.side) .kodee {
+    --kodee-size: 88px;
+  }
+}
+
+@media (max-width: 639px) {
+  :host(.side) {
+    width: 100%;
+    height: 150px;
+    border-bottom: 1px solid #393B40;
+  }
+
+  :host(.side) .kodee {
+    --kodee-size: 44px;
+  }
+
+  /* The strip is short: one compact line at the bottom instead of a box over the map. */
+  :host(.side) .hud {
+    top: auto;
+    bottom: 4px;
+    right: auto;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  :host(.side) .hud-line {
+    display: none;
+  }
+
+  :host(.side) .hud-line.rival,
+  :host(.side) .hud-line.lead {
+    display: inline;
+    flex-basis: auto;
+  }
+}
+
+/* Follow-mode HUD: km, last office, next office, next player. */
+.hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 5px 8px;
+  font-size: 11px;
+  background: rgba(30, 31, 34, 0.88);
+  border: 1px solid #393B40;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.hud strong {
+  color: #00E5FF;
+  font-family: 'Silkscreen', monospace;
+}
+
+.hud-office {
+  color: #FFFFFF;
+}
+
+.hud-line {
+  flex-basis: 100%;
+  color: #BCBEC4;
+}
+
+.hud-line.rival {
+  color: #FDB60D;
+}
+
+.hud-line.lead {
+  color: #28C840;
+}
+
+.me-label {
+  order: 0;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #7F52FF;
+  border-radius: 3px;
+  white-space: nowrap;
+}

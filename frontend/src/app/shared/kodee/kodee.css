@@ -1,0 +1,304 @@
+/* Kodee: one pose + face per KodeeState. Transform / opacity only. Geometry: see kodee.html. */
+:host {
+  display: block;
+  width: var(--kodee-size, 56px);
+  height: var(--kodee-size, 56px);
+}
+
+.sprite {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+  will-change: transform;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Limbs rotate around the shoulder / hip, in the 150×150 drawing's own units. */
+.arm,
+.leg,
+.face,
+.eyes,
+.tear,
+.sweat {
+  transform-box: view-box;
+}
+
+.arm-l { transform-origin: 37px 66px; }
+.arm-r { transform-origin: 107px 65px; }
+.leg-l { transform-origin: 65px 86px; }
+.leg-r { transform-origin: 76px 86px; }
+.eyes-ring { transform-origin: 71px 59.5px; }
+
+.arm,
+.leg {
+  transition: transform 0.25s ease-out;
+}
+
+/* ---------- Faces ---------- */
+.eyes,
+.brows,
+.mouth,
+.tear,
+.sweat {
+  opacity: 0;
+}
+
+/* Default face (idle, climbing): ring eyes + the official small smile. */
+.eyes-ring,
+.m-smile {
+  opacity: 1;
+}
+
+.nervous .m-smile,
+.disappointed .m-smile {
+  opacity: 0;
+}
+
+.nervous .m-frown,
+.disappointed .m-frown,
+.disappointed .brows,
+.disappointed .tear {
+  opacity: 1;
+}
+
+.panicking .eyes-ring,
+.panicking .m-smile,
+.faceplant .eyes-ring,
+.faceplant .m-smile {
+  opacity: 0;
+}
+
+.panicking .eyes-wide,
+.panicking .m-shock,
+.faceplant .eyes-wide,
+.faceplant .m-shock {
+  opacity: 1;
+}
+
+.celebrating .eyes-ring,
+.celebrating .m-smile {
+  opacity: 0;
+}
+
+.celebrating .eyes-happy,
+.celebrating .m-o {
+  opacity: 1;
+}
+
+.nervous .sweat,
+.panicking .sweat {
+  opacity: 1;
+  animation: drip 0.9s ease-in infinite;
+}
+
+.disappointed .tear {
+  animation: drip 1.4s ease-in 0.3s infinite;
+}
+
+/* ---------- Poses + body animations ---------- */
+
+/* idle: breathing, waving hello (official "waving" pose), an occasional blink */
+.idle {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.idle .arm-r {
+  animation: wave 1.6s ease-in-out infinite;
+}
+
+.idle .eyes-ring {
+  animation: blink 4s ease-in-out infinite;
+}
+
+/* climbing: hand over hand, arms reach up alternately, legs step */
+.climbing {
+  animation: hop 0.26s ease-in-out infinite;
+}
+
+.climbing .arm-l {
+  animation: reach-l 0.26s ease-in-out infinite alternate;
+}
+
+.climbing .arm-r {
+  animation: reach-r 0.26s ease-in-out infinite alternate-reverse;
+}
+
+.climbing .leg-l {
+  animation: step 0.26s ease-in-out infinite alternate;
+}
+
+.climbing .leg-r {
+  animation: step 0.26s ease-in-out infinite alternate-reverse;
+}
+
+/* nervous: shuffles, glances left and right (eyes + mouth together) */
+.nervous {
+  animation: shuffle 0.6s ease-in-out infinite;
+}
+
+.nervous .face {
+  animation: glance 1.2s steps(2) infinite;
+}
+
+.nervous .arm-l { transform: rotate(-18deg); }
+.nervous .arm-r { transform: rotate(18deg); }
+
+/* panicking: fast jitter, arms flailing above the head (official "frightened") */
+.panicking {
+  animation: jitter 0.12s linear infinite;
+}
+
+.panicking .arm-l {
+  animation: flail-l 0.15s linear infinite alternate;
+}
+
+.panicking .arm-r {
+  animation: flail-r 0.15s linear infinite alternate-reverse;
+}
+
+/* faceplant: tips forward, lies flat for a moment, gets back up */
+.faceplant {
+  animation: faceplant 0.9s ease-out forwards;
+}
+
+.faceplant .arm-l { transform: rotate(70deg); }
+.faceplant .arm-r { transform: rotate(-70deg); }
+
+/* disappointed: slumps, arms hang (official "sad") */
+.disappointed {
+  animation: slump 0.6s ease-out forwards;
+}
+
+.disappointed .arm-l { transform: rotate(-28deg); }
+.disappointed .arm-r { transform: rotate(28deg); }
+
+/* celebrating: bounce with both arms up (official "excited") */
+.celebrating {
+  animation: cheer 0.6s ease-in-out infinite;
+}
+
+.celebrating .arm-l {
+  animation: cheer-l 0.3s ease-in-out infinite alternate;
+}
+
+.celebrating .arm-r {
+  animation: cheer-r 0.3s ease-in-out infinite alternate-reverse;
+}
+
+.celebrating .leg-l { transform: rotate(10deg); }
+.celebrating .leg-r { transform: rotate(-10deg); }
+
+/* ---------- Keyframes ---------- */
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3%, 0); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(-100deg); }
+  50% { transform: rotate(-125deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes hop {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5%, 0); }
+}
+
+@keyframes reach-l {
+  from { transform: rotate(55deg); }
+  to { transform: rotate(100deg); }
+}
+
+@keyframes reach-r {
+  from { transform: rotate(-55deg); }
+  to { transform: rotate(-100deg); }
+}
+
+@keyframes step {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes shuffle {
+  0%, 100% { transform: translate3d(-2%, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(2%, 0, 0) rotate(2deg); }
+}
+
+@keyframes glance {
+  from { transform: translate3d(-3px, 0, 0); }
+  to { transform: translate3d(3px, 0, 0); }
+}
+
+@keyframes jitter {
+  0% { transform: translate3d(-2%, 0, 0); }
+  50% { transform: translate3d(2%, 0, 0); }
+  100% { transform: translate3d(-1%, 0, 0); }
+}
+
+@keyframes flail-l {
+  from { transform: rotate(80deg); }
+  to { transform: rotate(118deg); }
+}
+
+@keyframes flail-r {
+  from { transform: rotate(-80deg); }
+  to { transform: rotate(-118deg); }
+}
+
+@keyframes faceplant {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(80deg) translate3d(0, 4%, 0); }
+  70% { transform: rotate(85deg) translate3d(0, 4%, 0); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes slump {
+  to { transform: translate3d(0, 4%, 0) rotate(-5deg); }
+}
+
+@keyframes cheer {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -12%, 0) scale(1.06); }
+}
+
+@keyframes cheer-l {
+  from { transform: rotate(100deg); }
+  to { transform: rotate(130deg); }
+}
+
+@keyframes cheer-r {
+  from { transform: rotate(-100deg); }
+  to { transform: rotate(-130deg); }
+}
+
+@keyframes drip {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to { transform: translate3d(0, 10px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite,
+  .arm,
+  .leg,
+  .face,
+  .eyes,
+  .tear,
+  .sweat {
+    animation: none !important;
+  }
+
+  .idle .arm-r { transform: rotate(-110deg); }
+  .celebrating .arm-l { transform: rotate(115deg); }
+  .celebrating .arm-r { transform: rotate(-115deg); }
+}

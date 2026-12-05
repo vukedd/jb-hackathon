@@ -1,0 +1,46 @@
+<div class="ide">
+  <header class="ide-header">
+    <div class="window-dots" aria-hidden="true">
+      <span class="dot dot-close"></span>
+      <span class="dot dot-min"></span>
+      <span class="dot dot-max"></span>
+    </div>
+
+    <nav class="tabs" aria-label="Open files">
+      <a class="tab" routerLink="/" routerLinkActive="tab-active" [routerLinkActiveOptions]="{ exact: true }">Welcome.kt</a>
+      <a class="tab" routerLink="/username" [class.tab-active]="gameActive()">Game.kt</a>
+      <a class="tab" routerLink="/leaderboard" routerLinkActive="tab-active">Leaderboard.kt</a>
+    </nav>
+
+    <span class="badge">OFFLINE-READY</span>
+    <button
+      type="button"
+      class="sound-toggle"
+      (click)="sound.toggle()"
+      [attr.aria-pressed]="sound.enabled()"
+      [attr.aria-label]="sound.enabled() ? 'Mute sound effects' : 'Enable sound effects'"
+      [attr.title]="sound.enabled() ? 'Sound effects on' : 'Sound effects off'"
+    >
+      {{ sound.enabled() ? 'SOUND ON' : 'SOUND OFF' }}
+    </button>
+  </header>
+
+  <main class="ide-body">
+    <router-outlet />
+  </main>
+
+  <footer class="status-bar">
+    <!-- Staff-only connectivity dot: no wording that worries players. -->
+    <span
+      [class]="'net-dot net-' + connectivity.status()"
+      [attr.title]="connectivity.status()"
+      aria-hidden="true"
+    ></span>
+    <span class="status-rank">JetBrillion</span>
+    @if (content.chooseSet(); as set) {
+      <span class="status-extra">Set {{ set.date }}</span>
+    }
+    <span class="status-spacer"></span>
+    <span class="status-extra">Kotlin · UTF-8</span>
+  </footer>
+</div>

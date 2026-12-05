@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-10",
+  "entries": [
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000001",
+      "username": "kotlin_kat",
+      "distance": 2150,
+      "finishedAt": "2026-12-10T08:02:11.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000002",
+      "username": "ana_dev",
+      "distance": 1310,
+      "finishedAt": "2026-12-10T08:16:41.877Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000003",
+      "username": "bytewizard",
+      "distance": 860,
+      "finishedAt": "2026-12-10T08:31:05.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000004",
+      "username": "nullptr",
+      "distance": 410,
+      "finishedAt": "2026-12-10T08:44:50.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000005",
+      "username": "lambda_lena",
+      "distance": 3210,
+      "finishedAt": "2026-12-10T09:02:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000006",
+      "username": "refactor_rita",
+      "distance": 1560,
+      "finishedAt": "2026-12-10T09:10:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000007",
+      "username": "monad_milan",
+      "distance": 1010,
+      "finishedAt": "2026-12-10T09:18:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000008",
+      "username": "gc_pause",
+      "distance": 690,
+      "finishedAt": "2026-12-10T09:25:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000009",
+      "username": "tabs_not_spaces",
+      "distance": 525,
+      "finishedAt": "2026-12-10T09:31:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000010",
+      "username": "segfault_sava",
+      "distance": 230,
+      "finishedAt": "2026-12-10T09:40:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000011",
+      "username": "null_safe_nina",
+      "distance": 135,
+      "finishedAt": "2026-12-10T09:47:00.000Z"
+    },
+    {
+      "id": "a1f6c2de-0000-4000-8000-000000000012",
+      "username": "compose_kaya",
+      "distance": 60,
+      "finishedAt": "2026-12-10T09:55:00.000Z"
+    }
+  ]
+}

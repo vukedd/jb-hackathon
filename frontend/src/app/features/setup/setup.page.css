@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.setup {
+  padding: 24px 16px 40px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #FC801D;
+  font-size: 13px;
+}
+
+.heading {
+  margin: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: 28px;
+}
+
+.sub {
+  margin: 0;
+  font-size: 15px;
+  color: #FDB60D;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #BCBEC4;
+}
+
+small {
+  color: #8C8F97;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ok {
+  margin: 0;
+  color: #5FD068;
+  font-size: 13px;
+}
+
+.result {
+  margin: 0;
+  font-size: 13px;
+  color: #DFE1E5;
+  word-break: break-word;
+}
+
+.badge-error {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #FF8A84;
+  border: 1px solid #FF5F57;
+  border-radius: 6px;
+  background: rgba(255, 95, 87, 0.08);
+}
+
+.status {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.status dt {
+  color: #8C8F97;
+}
+
+.status dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.net-online {
+  color: #5FD068;
+}
+
+.net-unreachable {
+  color: #FDB60D;
+}
+
+.net-offline {
+  color: #FF8A84;
+}
+
+.btn-danger {
+  color: #FF8A84;
+  background: transparent;
+  border: 1px solid #FF5F57;
+}

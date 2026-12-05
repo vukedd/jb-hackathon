@@ -1,0 +1,50 @@
+:host {
+  position: relative;
+  display: block;
+  height: 30px;
+  overflow: hidden;
+  background: #2B2D30;
+  border: 1px solid #393B40;
+  border-radius: 6px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #7F52FF, #00E5FF);
+  will-change: transform;
+}
+
+:host(.warn) .fill {
+  background: #FDB60D;
+}
+
+:host(.urgent) .fill {
+  background: #FF5F57;
+}
+
+:host(.urgent) {
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+.text {
+  position: relative;
+  display: block;
+  padding-right: 10px;
+  text-align: right;
+  font-size: 13px;
+  line-height: 28px;
+  text-shadow: 0 1px 0 #000;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.urgent) {
+    animation: none;
+  }
+}

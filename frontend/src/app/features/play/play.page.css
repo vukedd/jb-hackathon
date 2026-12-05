@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.intro {
+  animation: rise 0.5s ease-out;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #FDB60D;
+  font-size: 13px;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(26px, 6vw, 44px);
+  background: linear-gradient(90deg, #FC801D, #FDB60D, #00E5FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #BCBEC4;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}

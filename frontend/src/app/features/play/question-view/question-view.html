@@ -1,0 +1,109 @@
+@let q = engine.currentQuestion();
+@let phase = engine.phase();
+@if (q) {
+  <div class="stack">
+    <header class="head">
+      <span class="pill">Q {{ engine.questionIndex() + 1 }} / {{ engine.totalQuestions() }}</span>
+      <span class="pill category">{{ q.category }}</span>
+      <span class="climbed">✈ {{ engine.totalDistance() }} km</span>
+    </header>
+
+    <div class="editor">
+      <div class="line"><span class="ln">1</span><span class="comment">// Question {{ q.position }} · {{ q.category }}</span></div>
+      <div class="line"><span class="ln">2</span><span class="prompt">{{ q.prompt }}</span></div>
+    </div>
+
+    @if (phase === 'reading') {
+      <app-timer-bar [remainingMs]="engine.remainingMs()" [totalMs]="readMs" [warnings]="false" />
+      <p class="hint" role="status">Read the question… answering opens in {{ secondsLeft() }}s.</p>
+    } @else {
+      <app-timer-bar [remainingMs]="phase === 'answering' ? engine.remainingMs() : 0" [totalMs]="answerMs" />
+    }
+
+    <form class="answer" (submit)="submit($event)">
+      <input
+        #answerInput
+        class="input"
+        [class.miss]="engine.lastWrong()"
+        type="text"
+        [placeholder]="phase === 'reading' ? 'get ready…' : 'type an answer…'"
+        aria-label="Your answer"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        [disabled]="phase !== 'answering'"
+        [value]="draft()"
+        (input)="onInput($event)"
+        (blur)="refocus()"
+      />
+      <button type="submit" class="btn btn-primary" [disabled]="phase !== 'answering'">Submit ↵</button>
+    </form>
+
+    @if (phase === 'answering') {
+      @if (engine.lastWrong(); as miss) {
+        <p class="miss-text" role="alert">
+          ✖ "{{ miss.text }}" {{ miss.repeat ? 'was already tried' : "isn't on the list" }}. Keep guessing!
+        </p>
+      } @else {
+        <p class="hint">The rarer your answer, the further Kodee travels. Wrong guesses only cost time.</p>
+      }
+    }
+
+    @if (engine.wrongGuesses().length) {
+      <ul class="tried" aria-label="Wrong guesses">
+        @for (m of engine.wrongGuesses(); track m) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    }
+
+    @if (phase === 'resolved' && !engine.showResultCard()) {
+      <p class="climbing-note" role="status">✔ "{{ engine.lastResult()?.answerText }}" is on the list. Kodee is on the move ✈…</p>
+    }
+  </div>
+
+  @if (engine.showResultCard()) {
+    <div class="card-backdrop" (click)="engine.continueNow()">
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        @if (card(); as c) {
+          <div class="card-head" [style.--accent]="c.tier.accent">
+            <span class="card-answer">"{{ c.result.answerText }}"</span>
+            <h2 id="result-title" class="card-tier">{{ c.tier.badge }} {{ c.tier.label.toUpperCase() }}</h2>
+            <p class="card-desc">{{ c.tier.description }}</p>
+            <div class="card-gains">
+              <span class="gain"><strong>+{{ c.result.meters }}</strong> km</span>
+              <span class="gain total">✈ {{ engine.totalDistance() }} km total</span>
+            </div>
+            @for (o of newOffices(); track o.key) {
+              <p class="card-office">📍 Kodee reached <strong>{{ o.city }}</strong> · {{ o.role }}</p>
+            }
+          </div>
+        } @else {
+          <div class="card-head" style="--accent: #8C8F97">
+            <h2 id="result-title" class="card-tier">TIME'S UP</h2>
+            <p class="card-desc">Kodee is disappointed. 0 m this round, but the next question is a fresh start.</p>
+          </div>
+        }
+        @if (air(); as a) {
+          <aside class="air" aria-label="JetBrains Air suggests">
+            <span class="air-badge">✦ JetBrains Air suggests</span>
+            @if (a.note) {
+              <p class="air-note">{{ a.note }}</p>
+            }
+            @if (a.rare) {
+              <p class="air-rare">
+                Rarer pick: <code>{{ a.rare.text }}</code> would have been {{ a.rare.label }} (+{{ a.rare.meters }} km).
+              </p>
+            }
+          </aside>
+        }
+        <p class="card-next">
+          {{ engine.questionIndex() + 1 < engine.totalQuestions() ? 'Next question' : 'Results' }} in
+          {{ secondsLeft() }}s · tap to continue
+        </p>
+      </div>
+    </div>
+  }
+}

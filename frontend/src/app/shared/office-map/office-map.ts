@@ -1,0 +1,287 @@
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
+import type { KodeeState } from '../../game/engine/game.models';
+import { MAP_HEIGHT, MAP_WIDTH, OFFICES, type Point, legAt, positionAt, routePath } from '../../game/journey/offices';
+import { type Rival, climbProgress } from '../../game/scoring/overtakes';
+import { Kodee } from '../kodee/kodee';
+
+interface Pin extends Point {
+  readonly key: string;
+  readonly label: string;
+  readonly meters: number;
+  readonly passed: boolean;
+  /** Where the label goes (chosen so labels don't overlap). */
+  readonly lx: number;
+  readonly ly: number;
+  readonly anchor: 'start' | 'end';
+}
+
+interface Box {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+function overlapArea(a: Box, b: Box): number {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+/** Overview: without a current player, frame the runs up to Yerevan (the European part of the trip). */
+const FOCUS_KM = 2500;
+/** Follow mode: how much of the route around Kodee stays in view (km behind / ahead). */
+const FOLLOW_BEHIND_KM = 180;
+const FOLLOW_AHEAD_KM = 320;
+const MIN_VIEW_WIDTH = 300;
+/** On-screen size of one label "unit", in CSS px. Fonts are 2–2.3 units. */
+const UNIT_PX = 6.4;
+
+/**
+ * The office trip map (Dokle-style). Kodee travels from Belgrade through the JetBrains offices;
+ * every meter a player earns is one km of travel.
+ *
+ * - `follow`: the camera rides along with Kodee (the play screen's side panel).
+ * - default (overview): frame Belgrade, Kodee and his next office, or everyone on the leaderboard.
+ * - `travelMs` > 0: when `me.meters` grows, Kodee travels there over that time with the climb easing,
+ *   so passing a player lines up with the overtake "ding" from the sound service.
+ */
+@Component({
+  selector: 'app-office-map',
+  imports: [Kodee],
+  templateUrl: './office-map.html',
+  styleUrl: './office-map.css',
+  host: {
+    '[class.follow]': 'follow()',
+  },
+})
+export class OfficeMap {
+  /** Other players today (meters = km travelled). */
+  readonly players = input<readonly Rival[]>([]);
+  /** The current player, drawn as Kodee. Empty username = no name tag. */
+  readonly me = input<{ readonly username: string; readonly meters: number } | null>(null);
+  readonly kodeeState = input<KodeeState>('idle');
+  readonly follow = input(false, { transform: booleanAttribute });
+  readonly travelMs = input(0);
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Rendered size of the map box, for the camera's aspect ratio and label sizes. */
+  private readonly size = signal({ w: 640, h: 360 });
+
+  protected readonly mapWidth = MAP_WIDTH;
+  protected readonly mapHeight = MAP_HEIGHT;
+  protected readonly route = routePath();
+
+  /** Where Kodee is drawn right now (animates towards me().meters). */
+  protected readonly shownKm = signal(0);
+  private readonly targetKm = computed(() => this.me()?.meters ?? 0);
+  private frame = 0;
+
+  constructor() {
+    afterNextRender(() => {
+      const frame = this.host.nativeElement.querySelector('.frame') as HTMLElement;
+      const measure = () => {
+        const r = frame.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) this.size.set({ w: r.width, h: r.height });
+      };
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(frame);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+
+    effect(() => {
+      const to = this.targetKm();
+      const ms = untracked(this.travelMs);
+      const from = untracked(this.shownKm);
+      cancelAnimationFrame(this.frame);
+      const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (ms <= 0 || to <= from || reduced || typeof requestAnimationFrame === 'undefined') {
+        this.shownKm.set(to);
+        return;
+      }
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / ms);
+        this.shownKm.set(from + (to - from) * climbProgress(t));
+        if (t < 1) this.frame = requestAnimationFrame(step);
+      };
+      this.frame = requestAnimationFrame(step);
+    });
+
+    this.destroyRef.onDestroy(() => cancelAnimationFrame(this.frame));
+  }
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly travelled = computed(() => (this.me() ? routePath(this.shownKm()) : null));
+  protected readonly mePoint = computed(() => (this.me() ? positionAt(this.shownKm()) : null));
+  protected readonly leg = computed(() => (this.me() ? legAt(this.shownKm()) : null));
+
+  /** Which route points the camera must show. */
+  private readonly framePoints = computed<Point[]>(() => {
+    if (this.follow() && this.me()) {
+      const km = this.shownKm();
+      const points: Point[] = [];
+      for (let k = Math.max(0, km - FOLLOW_BEHIND_KM); k <= km + FOLLOW_AHEAD_KM; k += 20) points.push(positionAt(k));
+      return points;
+    }
+    const me = this.me();
+    const focus = me ? me.meters : this.overviewKm();
+    const next = legAt(focus).next;
+    const points: Point[] = [OFFICES[0], positionAt(focus), ...(next ? [next] : [])];
+    // Everyone behind the focus (or in the European part) stays in frame; runs further ahead become chips.
+    const frameUpTo = Math.max(focus, FOCUS_KM);
+    for (const p of this.players()) if (p.meters <= frameUpTo) points.push(positionAt(p.meters));
+    return points;
+  });
+
+  private readonly overviewKm = computed(() => {
+    const near = this.players().filter((p) => p.meters <= FOCUS_KM);
+    return Math.max(0, ...(near.length ? near : this.players()).map((p) => p.meters));
+  });
+
+  protected readonly camera = computed(() => {
+    const points = this.framePoints();
+    let minX = Math.min(...points.map((p) => p.x));
+    let maxX = Math.max(...points.map((p) => p.x));
+    let minY = Math.min(...points.map((p) => p.y));
+    let maxY = Math.max(...points.map((p) => p.y));
+    const padX = Math.max((maxX - minX) * 0.18, 40);
+    const padY = Math.max((maxY - minY) * 0.25, 40);
+    minX -= padX;
+    maxX += padX;
+    minY -= padY * 1.4; // room for Kodee above his pin
+    maxY += padY;
+
+    const { w: pxW, h: pxH } = this.size();
+    const aspect = pxW / pxH;
+    let w = Math.max(maxX - minX, MIN_VIEW_WIDTH * Math.min(1, aspect));
+    let h = maxY - minY;
+    if (w / h < aspect) w = h * aspect;
+    else h = w / aspect;
+    const cx = (minX + maxX) / 2;
+    // Follow mode on a tall panel: the HUD covers the top, so frame the route a bit lower.
+    const hudShift = this.follow() && aspect < 1.2 ? h * 0.08 : 0;
+    const cy = (minY + maxY) / 2 - hudShift;
+    const y = Math.min(Math.max(cy - h / 2, 0), Math.max(MAP_HEIGHT - h, 0));
+    return { x: cx - w / 2, y, w, h };
+  });
+
+  protected readonly viewBox = computed(() => {
+    const c = this.camera();
+    return `${c.x.toFixed(1)} ${c.y.toFixed(1)} ${c.w.toFixed(1)} ${c.h.toFixed(1)}`;
+  });
+
+  /** One label unit in map coordinates: labels stay the same size on screen whatever the zoom. */
+  protected readonly unit = computed(() => (this.camera().w / this.size().w) * UNIT_PX);
+
+  protected readonly offices = computed(() => {
+    const travelled = this.me() ? this.shownKm() : -1;
+    const c = this.camera();
+    return OFFICES.filter((o) => o.x >= c.x - 50 && o.x <= c.x + c.w + 50).map((o) => ({
+      ...o,
+      reached: travelled >= o.km,
+    }));
+  });
+
+  private inView(p: Point): boolean {
+    const c = this.camera();
+    return p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h;
+  }
+
+  /** Overview: players beyond the frame, furthest first ("→ lambda_lena · 3210 km · Shanghai"). */
+  protected readonly farAhead = computed(() =>
+    this.follow()
+      ? []
+      : [...this.players()]
+          .filter((p) => !this.inView(positionAt(p.meters)))
+          .sort((a, b) => b.meters - a.meters)
+          .map((p) => ({ ...p, near: legAt(p.meters).reached.city })),
+  );
+
+  /** Follow mode: the next player ahead of Kodee ("↑ ana_dev in 120 km · you're #4"). */
+  protected readonly nextRival = computed(() => {
+    if (!this.me()) return null;
+    const km = this.targetKm();
+    const ahead = this.players().filter((r) => r.meters >= km);
+    if (!ahead.length) return this.players().length ? { username: null, gap: 0, rank: 1 } : null;
+    const next = ahead.reduce((a, b) => (b.meters < a.meters ? b : a));
+    return { username: next.username, gap: next.meters - km, rank: ahead.length + 1 };
+  });
+
+  /** Players whose pins would overlap are merged: "ana_dev +2". */
+  protected readonly pins = computed<Pin[]>(() => {
+    const u = this.unit();
+    const minGap = u * 7;
+    const shown = this.me() ? this.shownKm() : -1;
+    const sorted = [...this.players()].sort((a, b) => b.meters - a.meters);
+    const groups: { point: Point; names: string[]; meters: number; top: number; key: string }[] = [];
+    for (const p of sorted) {
+      const point = positionAt(p.meters);
+      if (!this.inView(point)) continue;
+      const near = groups.find((g) => Math.hypot(g.point.x - point.x, g.point.y - point.y) < minGap);
+      if (near) near.names.push(p.username);
+      else groups.push({ point, names: [p.username], meters: p.meters, top: p.meters, key: p.id });
+    }
+
+    // Label placement: try four spots around each pin and keep the one that overlaps the least with
+    // office labels and earlier player labels. Sizes are estimates (monospace, ~0.62 em per character).
+    const taken: Box[] = this.offices().map((o) => {
+      const w = o.city.length * 2.3 * u * 0.62;
+      const side = o.labelSide;
+      const x = side === 'left' ? o.x - 1.6 * u - w : side === 'right' ? o.x + 1.6 * u : o.x - w / 2;
+      const base = o.y + u * (side ? 0.8 : 3.6);
+      return { x, y: base - 2.3 * u, w, h: 2.8 * u };
+    });
+    const spots = [
+      { dx: 1.5, dy: -1.2, anchor: 'start' },
+      { dx: 1.5, dy: 2.6, anchor: 'start' },
+      { dx: -1.5, dy: -1.2, anchor: 'end' },
+      { dx: -1.5, dy: 2.6, anchor: 'end' },
+    ] as const;
+
+    return groups.map((g) => {
+      const label = g.names.length > 1 ? `${g.names[0]} +${g.names.length - 1}` : g.names[0];
+      const w = (label.length + 2) * 2 * u * 0.62;
+      const boxFor = (s: (typeof spots)[number]): Box => {
+        const lx = g.point.x + s.dx * u;
+        return { x: s.anchor === 'start' ? lx : lx - w, y: g.point.y + s.dy * u - 2 * u, w, h: 2.5 * u };
+      };
+      const cost = (s: (typeof spots)[number]) => taken.reduce((sum, t) => sum + overlapArea(t, boxFor(s)), 0);
+      const spot = spots.reduce((best, s) => (cost(s) < cost(best) ? s : best));
+      taken.push(boxFor(spot));
+      return {
+        key: g.key,
+        x: g.point.x,
+        y: g.point.y,
+        meters: g.meters,
+        label,
+        passed: shown > g.top,
+        lx: g.point.x + spot.dx * u,
+        ly: g.point.y + spot.dy * u,
+        anchor: spot.anchor,
+      };
+    });
+  });
+
+  /** Kodee's position in % of the map box. */
+  protected readonly kodeeAt = computed(() => {
+    const p = this.mePoint();
+    if (!p) return null;
+    const c = this.camera();
+    return { left: ((p.x - c.x) / c.w) * 100, top: ((p.y - c.y) / c.h) * 100 };
+  });
+}

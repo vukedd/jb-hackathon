@@ -1,0 +1,1314 @@
+{
+  "tiers": [
+    {
+      "key": "student",
+      "label": "Student",
+      "meters": 10
+    },
+    {
+      "key": "intern",
+      "label": "Intern",
+      "meters": 25
+    },
+    {
+      "key": "junior",
+      "label": "Junior",
+      "meters": 50
+    },
+    {
+      "key": "medior",
+      "label": "Medior",
+      "meters": 150
+    },
+    {
+      "key": "senior",
+      "label": "Senior",
+      "meters": 250
+    },
+    {
+      "key": "staff",
+      "label": "Staff",
+      "meters": 500
+    },
+    {
+      "key": "jetbrillion",
+      "label": "One in a JetBrillion",
+      "meters": 1000
+    }
+  ],
+  "sets": [
+    {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "version": "7414b38d",
+      "questions": [
+        {
+          "id": "jetbrains-products",
+          "position": 1,
+          "category": "CS",
+          "prompt": "Name a JetBrains product (IDE, tool or language)",
+          "tip": "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings.",
+          "answers": [
+            {
+              "id": "intellijidea",
+              "text": "IntelliJ IDEA",
+              "aliases": [
+                "IntelliJ",
+                "IDEA"
+              ],
+              "tier": "student",
+              "fact": "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform."
+            },
+            {
+              "id": "kotlin",
+              "text": "Kotlin",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island."
+            },
+            {
+              "id": "pycharm",
+              "text": "PyCharm",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "PyCharm is one of the most popular Python IDEs and has a free edition."
+            },
+            {
+              "id": "webstorm",
+              "text": "WebStorm",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Since 2024, WebStorm has been free for non-commercial use."
+            },
+            {
+              "id": "androidstudio",
+              "text": "Android Studio",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Android Studio is Google's IDE, built on the IntelliJ Platform."
+            },
+            {
+              "id": "rider",
+              "text": "Rider",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "Rider puts ReSharper's .NET engine inside the IntelliJ Platform."
+            },
+            {
+              "id": "goland",
+              "text": "GoLand",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "GoLand's early-access codename was Gogland."
+            },
+            {
+              "id": "phpstorm",
+              "text": "PhpStorm",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "PhpStorm includes everything WebStorm does, plus PHP."
+            },
+            {
+              "id": "clion",
+              "text": "CLion",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "CLion is the JetBrains IDE for C and C++, with CMake support built in."
+            },
+            {
+              "id": "toolboxapp",
+              "text": "Toolbox App",
+              "aliases": [
+                "Toolbox"
+              ],
+              "tier": "junior",
+              "fact": "The Toolbox App installs and updates all your JetBrains IDEs from one place."
+            },
+            {
+              "id": "datagrip",
+              "text": "DataGrip",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "DataGrip is the JetBrains IDE for databases and SQL."
+            },
+            {
+              "id": "rubymine",
+              "text": "RubyMine",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "RubyMine is the JetBrains IDE for Ruby and Rails."
+            },
+            {
+              "id": "rustrover",
+              "text": "RustRover",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "RustRover, the JetBrains IDE for Rust, was announced in 2023."
+            },
+            {
+              "id": "youtrack",
+              "text": "YouTrack",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "YouTrack is JetBrains' issue tracker and project management tool."
+            },
+            {
+              "id": "teamcity",
+              "text": "TeamCity",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "TeamCity is JetBrains' CI/CD server."
+            },
+            {
+              "id": "qodana",
+              "text": "Qodana",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Qodana runs the JetBrains IDE inspections in your CI pipeline."
+            },
+            {
+              "id": "space",
+              "text": "Space",
+              "aliases": [],
+              "tier": "senior"
+            },
+            {
+              "id": "codewithme",
+              "text": "Code With Me",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Code With Me lets you pair-program inside the IDE in real time."
+            },
+            {
+              "id": "gateway",
+              "text": "Gateway",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "JetBrains Gateway connects your IDE to a remote machine for remote development."
+            },
+            {
+              "id": "composemultiplatform",
+              "text": "Compose Multiplatform",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web."
+            },
+            {
+              "id": "fleet",
+              "text": "Fleet",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Fleet was discontinued, and JetBrains Air was built on its foundations."
+            },
+            {
+              "id": "junie",
+              "text": "Junie",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Junie is JetBrains' AI coding agent."
+            },
+            {
+              "id": "writerside",
+              "text": "Writerside",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Writerside is JetBrains' tool for writing documentation."
+            },
+            {
+              "id": "dataspell",
+              "text": "DataSpell",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "DataSpell is the JetBrains IDE for data science and notebooks."
+            },
+            {
+              "id": "ktor",
+              "text": "Ktor",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains."
+            },
+            {
+              "id": "aqua",
+              "text": "Aqua",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Aqua was the JetBrains IDE for test automation."
+            },
+            {
+              "id": "kotlinmultiplatform",
+              "text": "Kotlin Multiplatform",
+              "aliases": [
+                "KMP"
+              ],
+              "tier": "staff",
+              "fact": "Kotlin Multiplatform shares business logic between Android, iOS and more."
+            },
+            {
+              "id": "mps",
+              "text": "MPS",
+              "aliases": [
+                "Meta Programming System"
+              ],
+              "tier": "jetbrillion",
+              "fact": "MPS lets you design your own languages with a projectional editor."
+            },
+            {
+              "id": "datalore",
+              "text": "Datalore",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Datalore is JetBrains' collaborative data science notebook platform."
+            },
+            {
+              "id": "grazie",
+              "text": "Grazie",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Grazie checks grammar and spelling in your IDE, even in code comments."
+            },
+            {
+              "id": "jetbrainsair",
+              "text": "JetBrains Air",
+              "aliases": [
+                "Air"
+              ],
+              "tier": "jetbrillion",
+              "fact": "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋"
+            },
+            {
+              "id": "appcode",
+              "text": "AppCode",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023."
+            },
+            {
+              "id": "exposed",
+              "text": "Exposed",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Exposed is the Kotlin SQL library from JetBrains."
+            }
+          ]
+        },
+        {
+          "id": "git-commands",
+          "position": 2,
+          "category": "CS",
+          "prompt": "Name a Git command",
+          "ignorePrefixes": [
+            "git"
+          ],
+          "tip": "The Git tool window in JetBrains IDEs can do an interactive rebase without the terminal.",
+          "answers": [
+            {
+              "id": "clone",
+              "text": "clone",
+              "aliases": [],
+              "tier": "student",
+              "fact": "git clone copies the whole repository, including its full history."
+            },
+            {
+              "id": "commit",
+              "text": "commit",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Every commit is named by a hash of its content, its parents and its metadata."
+            },
+            {
+              "id": "push",
+              "text": "push",
+              "aliases": [],
+              "tier": "student",
+              "fact": "git push --force-with-lease is the safer way to force-push."
+            },
+            {
+              "id": "pull",
+              "text": "pull",
+              "aliases": [],
+              "tier": "student",
+              "fact": "git pull is just git fetch followed by git merge (or git rebase)."
+            },
+            {
+              "id": "add",
+              "text": "add",
+              "aliases": [],
+              "tier": "student",
+              "fact": "git add -p lets you stage your changes hunk by hunk."
+            },
+            {
+              "id": "status",
+              "text": "status",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "git status -sb gives a short status with the branch name."
+            },
+            {
+              "id": "init",
+              "text": "init",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "git init creates the hidden .git folder, which is where the whole repository lives."
+            },
+            {
+              "id": "log",
+              "text": "log",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "git log --oneline --graph draws your branch history in the terminal."
+            },
+            {
+              "id": "diff",
+              "text": "diff",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "git diff --staged shows what will go into the next commit."
+            },
+            {
+              "id": "branch",
+              "text": "branch",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "A Git branch is just a tiny file that holds one commit hash."
+            },
+            {
+              "id": "merge",
+              "text": "merge",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "git merge --no-ff always creates a merge commit, even when a fast-forward is possible."
+            },
+            {
+              "id": "checkout",
+              "text": "checkout",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "git checkout did so much that Git 2.23 split it into git switch and git restore."
+            },
+            {
+              "id": "switch",
+              "text": "switch",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "git switch -c creates a new branch and switches to it in one step."
+            },
+            {
+              "id": "fetch",
+              "text": "fetch",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "git fetch downloads new commits without touching your working files."
+            },
+            {
+              "id": "remote",
+              "text": "remote",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "\"origin\" is just the default name for the remote you cloned from."
+            },
+            {
+              "id": "rebase",
+              "text": "rebase",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "git rebase -i lets you reorder, squash and edit commits before you share them."
+            },
+            {
+              "id": "stash",
+              "text": "stash",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "git stash -u stashes untracked files too."
+            },
+            {
+              "id": "cherrypick",
+              "text": "cherry-pick",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "git cherry-pick copies a single commit onto your current branch."
+            },
+            {
+              "id": "reset",
+              "text": "reset",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "git reset --soft HEAD~1 undoes the last commit but keeps its changes staged."
+            },
+            {
+              "id": "tag",
+              "text": "tag",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "Annotated tags (git tag -a) also store an author, a date and a message."
+            },
+            {
+              "id": "restore",
+              "text": "restore",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "git restore arrived in Git 2.23 for throwing away changes to files."
+            },
+            {
+              "id": "bisect",
+              "text": "bisect",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "git bisect binary-searches your history to find the commit that broke something."
+            },
+            {
+              "id": "reflog",
+              "text": "reflog",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "The reflog remembers where HEAD has been, so \"lost\" commits can usually be found again."
+            },
+            {
+              "id": "revert",
+              "text": "revert",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "git revert undoes a commit by adding a new one, so history is not rewritten."
+            },
+            {
+              "id": "blame",
+              "text": "blame",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "git blame -w ignores whitespace changes when finding who last changed a line."
+            },
+            {
+              "id": "show",
+              "text": "show",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "git show <commit>:<path> prints a file exactly as it was in any commit."
+            },
+            {
+              "id": "worktree",
+              "text": "worktree",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "git worktree lets you check out several branches at once, each in its own folder."
+            },
+            {
+              "id": "submodule",
+              "text": "submodule",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "A submodule pins another repository at one exact commit inside yours."
+            },
+            {
+              "id": "sparsecheckout",
+              "text": "sparse-checkout",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "git sparse-checkout checks out only part of a huge monorepo."
+            },
+            {
+              "id": "gc",
+              "text": "gc",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "git gc packs loose objects and tidies up; Git also runs it on its own now and then."
+            },
+            {
+              "id": "filterbranch",
+              "text": "filter-branch",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Git's own docs now recommend git filter-repo instead of filter-branch."
+            },
+            {
+              "id": "shortlog",
+              "text": "shortlog",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "git shortlog -sn ranks contributors by their number of commits."
+            },
+            {
+              "id": "rerere",
+              "text": "rerere",
+              "aliases": [
+                "reuse recorded resolution"
+              ],
+              "tier": "jetbrillion",
+              "fact": "rerere = \"reuse recorded resolution\": Git remembers how you solved a conflict and repeats it."
+            },
+            {
+              "id": "fsck",
+              "text": "fsck",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "git fsck checks the integrity of every object in the repository."
+            },
+            {
+              "id": "rangediff",
+              "text": "range-diff",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "git range-diff compares two versions of a patch series, e.g. before and after a rebase."
+            },
+            {
+              "id": "notes",
+              "text": "notes",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "git notes attach extra information to commits without changing their hashes."
+            },
+            {
+              "id": "replace",
+              "text": "replace",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "git replace makes Git treat one object as another, without rewriting history."
+            },
+            {
+              "id": "bundle",
+              "text": "bundle",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "git bundle packs a repository into a single file you can carry offline."
+            }
+          ]
+        },
+        {
+          "id": "big-o",
+          "position": 3,
+          "category": "Maths",
+          "prompt": "Name a time complexity class",
+          "tip": "Profile before you optimise: the JetBrains profilers show where the time really goes.",
+          "answers": [
+            {
+              "id": "on",
+              "text": "O(n)",
+              "aliases": [
+                "linear"
+              ],
+              "tier": "student",
+              "fact": "Linear time: look at every element once, e.g. finding the maximum of a list."
+            },
+            {
+              "id": "o1",
+              "text": "O(1)",
+              "aliases": [
+                "constant"
+              ],
+              "tier": "student",
+              "fact": "Constant time: an array index, or a hash map lookup on average."
+            },
+            {
+              "id": "on2",
+              "text": "O(n^2)",
+              "aliases": [
+                "quadratic"
+              ],
+              "tier": "intern",
+              "fact": "Quadratic time: comparing every pair, like bubble sort does."
+            },
+            {
+              "id": "ologn",
+              "text": "O(log n)",
+              "aliases": [
+                "logarithmic"
+              ],
+              "tier": "intern",
+              "fact": "Logarithmic time: binary search halves what is left at every step."
+            },
+            {
+              "id": "onlogn",
+              "text": "O(n log n)",
+              "aliases": [
+                "linearithmic",
+                "n log n"
+              ],
+              "tier": "junior",
+              "fact": "n log n is the best a comparison-based sort can do."
+            },
+            {
+              "id": "o2n",
+              "text": "O(2^n)",
+              "aliases": [
+                "exponential"
+              ],
+              "tier": "medior",
+              "fact": "Exponential time: trying every subset, like brute-force subset sum."
+            },
+            {
+              "id": "factorial",
+              "text": "factorial",
+              "aliases": [
+                "O(n factorial)"
+              ],
+              "tier": "medior",
+              "fact": "Factorial time: trying every ordering, like brute-force travelling salesman."
+            },
+            {
+              "id": "on3",
+              "text": "O(n^3)",
+              "aliases": [
+                "cubic"
+              ],
+              "tier": "senior",
+              "fact": "Cubic time: the schoolbook way to multiply two n × n matrices."
+            },
+            {
+              "id": "osqrtn",
+              "text": "O(sqrt n)",
+              "aliases": [
+                "square root"
+              ],
+              "tier": "senior",
+              "fact": "Square-root time: testing whether n is prime by trial division up to √n."
+            },
+            {
+              "id": "ologlogn",
+              "text": "O(log log n)",
+              "aliases": [
+                "double logarithmic"
+              ],
+              "tier": "staff",
+              "fact": "Interpolation search on evenly spread data takes O(log log n) on average."
+            },
+            {
+              "id": "onloglogn",
+              "text": "O(n log log n)",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "The Sieve of Eratosthenes finds every prime up to n in O(n log log n)."
+            },
+            {
+              "id": "polynomial",
+              "text": "polynomial",
+              "aliases": [
+                "O(n^k)"
+              ],
+              "tier": "staff",
+              "fact": "P is the class of problems that can be solved in polynomial time."
+            },
+            {
+              "id": "inverseackermann",
+              "text": "inverse Ackermann",
+              "aliases": [
+                "O(alpha(n))",
+                "alpha(n)"
+              ],
+              "tier": "jetbrillion",
+              "fact": "Union-find with path compression runs in α(n), which is at most 4 for any realistic n."
+            },
+            {
+              "id": "iteratedlogarithm",
+              "text": "iterated logarithm",
+              "aliases": [
+                "log star",
+                "O(log star n)"
+              ],
+              "tier": "jetbrillion",
+              "fact": "log* n is at most 5 for any n you will ever meet in practice."
+            },
+            {
+              "id": "quasipolynomial",
+              "text": "quasi-polynomial",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Babai's 2015 graph isomorphism algorithm runs in quasi-polynomial time."
+            }
+          ]
+        },
+        {
+          "id": "data-structures",
+          "position": 4,
+          "category": "CS",
+          "prompt": "Name a data structure",
+          "tip": "The JetBrains debugger shows maps and lists as tables, so you can inspect them while stepping.",
+          "answers": [
+            {
+              "id": "array",
+              "text": "Array",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Arrays keep elements next to each other in memory, which makes them very cache-friendly."
+            },
+            {
+              "id": "list",
+              "text": "List",
+              "aliases": [
+                "linked list",
+                "ArrayList"
+              ],
+              "tier": "student",
+              "fact": "A linked list inserts in O(1) but needs O(n) to find an element."
+            },
+            {
+              "id": "stack",
+              "text": "Stack",
+              "aliases": [],
+              "tier": "student",
+              "fact": "The call stack is why endless recursion ends in a stack overflow."
+            },
+            {
+              "id": "queue",
+              "text": "Queue",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Breadth-first search uses a queue to visit a graph level by level."
+            },
+            {
+              "id": "hashmap",
+              "text": "Hash map",
+              "aliases": [
+                "hash table",
+                "dictionary",
+                "map"
+              ],
+              "tier": "intern",
+              "fact": "Kotlin's mutableMapOf() keeps insertion order: it's a LinkedHashMap."
+            },
+            {
+              "id": "set",
+              "text": "Set",
+              "aliases": [
+                "hash set"
+              ],
+              "tier": "intern",
+              "fact": "Kotlin's setOf() keeps insertion order too: it's a LinkedHashSet."
+            },
+            {
+              "id": "tree",
+              "text": "Tree",
+              "aliases": [
+                "binary tree"
+              ],
+              "tier": "junior",
+              "fact": "Your file system is a tree: folders are nodes, files are leaves."
+            },
+            {
+              "id": "graph",
+              "text": "Graph",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "Dijkstra's algorithm finds shortest paths in graphs with non-negative edge weights."
+            },
+            {
+              "id": "heap",
+              "text": "Heap",
+              "aliases": [
+                "priority queue"
+              ],
+              "tier": "junior",
+              "fact": "A binary heap gives you the minimum in O(1) and inserts in O(log n)."
+            },
+            {
+              "id": "trie",
+              "text": "Trie",
+              "aliases": [
+                "prefix tree"
+              ],
+              "tier": "medior",
+              "fact": "Tries power autocomplete: words with the same prefix share a path."
+            },
+            {
+              "id": "deque",
+              "text": "Deque",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "A deque adds and removes at both ends in O(1); Kotlin has ArrayDeque."
+            },
+            {
+              "id": "binarysearchtree",
+              "text": "Binary search tree",
+              "aliases": [
+                "BST"
+              ],
+              "tier": "medior",
+              "fact": "Without balancing, a binary search tree can turn into a linked list."
+            },
+            {
+              "id": "redblacktree",
+              "text": "Red-black tree",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Java's TreeMap is a red-black tree."
+            },
+            {
+              "id": "avltree",
+              "text": "AVL tree",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "AVL trees (1962) were the first self-balancing binary search trees."
+            },
+            {
+              "id": "btree",
+              "text": "B-tree",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Most database indexes are B-trees or B+ trees."
+            },
+            {
+              "id": "disjointset",
+              "text": "Disjoint set",
+              "aliases": [
+                "union find",
+                "DSU"
+              ],
+              "tier": "senior",
+              "fact": "Union-find is the heart of Kruskal's minimum spanning tree algorithm."
+            },
+            {
+              "id": "bloomfilter",
+              "text": "Bloom filter",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "A Bloom filter can answer \"maybe\" but never gives a false negative."
+            },
+            {
+              "id": "skiplist",
+              "text": "Skip list",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Redis uses skip lists for its sorted sets."
+            },
+            {
+              "id": "segmenttree",
+              "text": "Segment tree",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Segment trees answer range queries like \"sum of a[i..j]\" in O(log n)."
+            },
+            {
+              "id": "fenwicktree",
+              "text": "Fenwick tree",
+              "aliases": [
+                "binary indexed tree",
+                "BIT"
+              ],
+              "tier": "staff",
+              "fact": "A Fenwick tree does prefix sums in O(log n) using a single array."
+            },
+            {
+              "id": "rope",
+              "text": "Rope",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Text editors use ropes to edit huge strings without copying them."
+            },
+            {
+              "id": "vanemdeboastree",
+              "text": "Van Emde Boas tree",
+              "aliases": [
+                "vEB tree"
+              ],
+              "tier": "jetbrillion",
+              "fact": "A van Emde Boas tree finds the next key in O(log log U) time."
+            },
+            {
+              "id": "treap",
+              "text": "Treap",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "A treap is a search tree by key and a heap by random priority at the same time."
+            },
+            {
+              "id": "fingertree",
+              "text": "Finger tree",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Haskell's Data.Sequence is built on finger trees."
+            },
+            {
+              "id": "hyperloglog",
+              "text": "HyperLogLog",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "HyperLogLog counts billions of distinct items using only kilobytes of memory."
+            }
+          ]
+        },
+        {
+          "id": "ml-models",
+          "position": 5,
+          "category": "AI",
+          "prompt": "Name a machine learning model or algorithm",
+          "tip": "PyCharm and DataSpell run Jupyter notebooks right inside the IDE.",
+          "answers": [
+            {
+              "id": "linearregression",
+              "text": "Linear regression",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Linear regression goes back to least squares, published by Legendre and Gauss in the early 1800s."
+            },
+            {
+              "id": "neuralnetwork",
+              "text": "Neural network",
+              "aliases": [
+                "NN"
+              ],
+              "tier": "student",
+              "fact": "Frank Rosenblatt's perceptron (1958) was one of the first neural networks."
+            },
+            {
+              "id": "decisiontree",
+              "text": "Decision tree",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Decision trees are easy to explain: each prediction is a path of yes/no questions."
+            },
+            {
+              "id": "logisticregression",
+              "text": "Logistic regression",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Despite the name, logistic regression is used for classification."
+            },
+            {
+              "id": "kmeans",
+              "text": "K-means",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "K-means needs you to choose k, the number of clusters, up front."
+            },
+            {
+              "id": "randomforest",
+              "text": "Random forest",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "A random forest averages many decision trees, each trained on a random sample of the data."
+            },
+            {
+              "id": "supportvectormachine",
+              "text": "Support vector machine",
+              "aliases": [
+                "SVM"
+              ],
+              "tier": "junior",
+              "fact": "An SVM looks for the boundary with the widest margin between classes."
+            },
+            {
+              "id": "knearestneighbors",
+              "text": "K-nearest neighbors",
+              "aliases": [
+                "KNN",
+                "k nearest neighbours"
+              ],
+              "tier": "junior",
+              "fact": "k-NN has no training step at all: it just remembers the data."
+            },
+            {
+              "id": "naivebayes",
+              "text": "Naive Bayes",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "Naive Bayes was an early workhorse of email spam filters."
+            },
+            {
+              "id": "transformer",
+              "text": "Transformer",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "Transformers come from the 2017 paper \"Attention Is All You Need\"."
+            },
+            {
+              "id": "convolutionalneuralnetwork",
+              "text": "Convolutional neural network",
+              "aliases": [
+                "CNN"
+              ],
+              "tier": "medior",
+              "fact": "CNNs took off when AlexNet won the ImageNet challenge in 2012."
+            },
+            {
+              "id": "recurrentneuralnetwork",
+              "text": "Recurrent neural network",
+              "aliases": [
+                "RNN"
+              ],
+              "tier": "medior",
+              "fact": "An RNN reads a sequence one step at a time, carrying a hidden state along."
+            },
+            {
+              "id": "lstm",
+              "text": "LSTM",
+              "aliases": [
+                "long short-term memory"
+              ],
+              "tier": "medior",
+              "fact": "LSTMs (1997) were designed to fix vanishing gradients in RNNs."
+            },
+            {
+              "id": "gradientboosting",
+              "text": "Gradient boosting",
+              "aliases": [
+                "XGBoost"
+              ],
+              "tier": "senior",
+              "fact": "XGBoost has been behind many winning Kaggle solutions."
+            },
+            {
+              "id": "gan",
+              "text": "GAN",
+              "aliases": [
+                "generative adversarial network"
+              ],
+              "tier": "senior",
+              "fact": "A GAN (2014) trains two networks against each other: a generator and a discriminator."
+            },
+            {
+              "id": "autoencoder",
+              "text": "Autoencoder",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "An autoencoder learns to squeeze its input into a small code and rebuild it."
+            },
+            {
+              "id": "pca",
+              "text": "PCA",
+              "aliases": [
+                "principal component analysis"
+              ],
+              "tier": "senior",
+              "fact": "Karl Pearson introduced principal component analysis in 1901."
+            },
+            {
+              "id": "diffusionmodel",
+              "text": "Diffusion model",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Diffusion models create images by learning to remove noise, step by step."
+            },
+            {
+              "id": "variationalautoencoder",
+              "text": "Variational autoencoder",
+              "aliases": [
+                "VAE"
+              ],
+              "tier": "staff",
+              "fact": "VAEs (2013) learn a smooth latent space that you can sample new data from."
+            },
+            {
+              "id": "mixtureofexperts",
+              "text": "Mixture of experts",
+              "aliases": [
+                "MoE"
+              ],
+              "tier": "staff",
+              "fact": "A mixture of experts sends each input to only a few specialised sub-networks."
+            },
+            {
+              "id": "dbscan",
+              "text": "DBSCAN",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "DBSCAN finds clusters of any shape and labels outliers as noise."
+            },
+            {
+              "id": "kolmogorovarnoldnetwork",
+              "text": "Kolmogorov–Arnold network",
+              "aliases": [
+                "KAN"
+              ],
+              "tier": "jetbrillion",
+              "fact": "KANs (2024) learn functions on the edges instead of using fixed activations on the nodes."
+            },
+            {
+              "id": "restrictedboltzmannmachine",
+              "text": "Restricted Boltzmann machine",
+              "aliases": [
+                "RBM"
+              ],
+              "tier": "jetbrillion",
+              "fact": "Restricted Boltzmann machines helped start the deep learning boom in the mid-2000s."
+            },
+            {
+              "id": "hopfieldnetwork",
+              "text": "Hopfield network",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "John Hopfield shared the 2024 Nobel Prize in Physics, partly for Hopfield networks."
+            },
+            {
+              "id": "mamba",
+              "text": "Mamba",
+              "aliases": [
+                "state space model"
+              ],
+              "tier": "jetbrillion",
+              "fact": "Mamba (2023) is a state space model that scales linearly with sequence length."
+            }
+          ]
+        },
+        {
+          "id": "math-constants",
+          "position": 6,
+          "category": "Maths",
+          "prompt": "Name a famous mathematical constant or number",
+          "tip": "Kotlin has kotlin.math.PI and kotlin.math.E built in.",
+          "answers": [
+            {
+              "id": "pi",
+              "text": "Pi",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Pi Day is 14 March (3/14), which is also Einstein's birthday."
+            },
+            {
+              "id": "e",
+              "text": "e",
+              "aliases": [
+                "Euler's number"
+              ],
+              "tier": "student",
+              "fact": "e ≈ 2.71828 is the base of the natural logarithm."
+            },
+            {
+              "id": "goldenratio",
+              "text": "Golden ratio",
+              "aliases": [
+                "phi"
+              ],
+              "tier": "intern",
+              "fact": "Ratios of consecutive Fibonacci numbers approach the golden ratio, ≈ 1.618."
+            },
+            {
+              "id": "squarerootof2",
+              "text": "Square root of 2",
+              "aliases": [
+                "sqrt 2",
+                "root 2"
+              ],
+              "tier": "intern",
+              "fact": "√2 was probably the first number proven to be irrational."
+            },
+            {
+              "id": "i",
+              "text": "i",
+              "aliases": [
+                "imaginary unit"
+              ],
+              "tier": "intern",
+              "fact": "Euler's identity links e, i, π, 1 and 0: e^(iπ) + 1 = 0."
+            },
+            {
+              "id": "eulermascheroniconstant",
+              "text": "Euler–Mascheroni constant",
+              "aliases": [
+                "gamma",
+                "Euler Mascheroni"
+              ],
+              "tier": "junior",
+              "fact": "Nobody knows yet whether the Euler–Mascheroni constant γ ≈ 0.5772 is irrational."
+            },
+            {
+              "id": "aperysconstant",
+              "text": "Apéry's constant",
+              "aliases": [
+                "zeta 3"
+              ],
+              "tier": "medior",
+              "fact": "Apéry proved in 1978 that ζ(3) ≈ 1.202 is irrational."
+            },
+            {
+              "id": "feigenbaumconstant",
+              "text": "Feigenbaum constant",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "Feigenbaum's constant ≈ 4.669 shows up in period doubling on the way to chaos."
+            },
+            {
+              "id": "avogadrosnumber",
+              "text": "Avogadro's number",
+              "aliases": [
+                "Avogadro"
+              ],
+              "tier": "medior",
+              "fact": "Since 2019, Avogadro's number is exactly 6.02214076 × 10²³ by definition."
+            },
+            {
+              "id": "catalansconstant",
+              "text": "Catalan's constant",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Nobody knows yet whether Catalan's constant ≈ 0.916 is irrational."
+            },
+            {
+              "id": "khinchinsconstant",
+              "text": "Khinchin's constant",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "For almost every real number, the continued fraction terms have geometric mean ≈ 2.685: Khinchin's constant."
+            },
+            {
+              "id": "champernowneconstant",
+              "text": "Champernowne constant",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "0.123456789101112… was one of the first numbers proven normal in base 10."
+            },
+            {
+              "id": "glaisherkinkelinconstant",
+              "text": "Glaisher–Kinkelin constant",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "The Glaisher–Kinkelin constant ≈ 1.282 does for hyperfactorials what Stirling does for factorials."
+            },
+            {
+              "id": "conwaysconstant",
+              "text": "Conway's constant",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Conway's constant ≈ 1.3036 is how fast the look-and-say sequence grows."
+            },
+            {
+              "id": "plasticnumber",
+              "text": "Plastic number",
+              "aliases": [
+                "plastic ratio"
+              ],
+              "tier": "staff",
+              "fact": "The plastic number ≈ 1.3247 is the real solution of x³ = x + 1."
+            },
+            {
+              "id": "grahamsnumber",
+              "text": "Graham's number",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Graham's number has too many digits to write down in the observable universe."
+            },
+            {
+              "id": "chaitinsconstant",
+              "text": "Chaitin's constant",
+              "aliases": [
+                "omega"
+              ],
+              "tier": "jetbrillion",
+              "fact": "Chaitin's Ω is perfectly well defined, yet no program can compute it."
+            },
+            {
+              "id": "millsconstant",
+              "text": "Mills' constant",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "With Mills' constant A, ⌊A^(3^n)⌋ is prime for every n ≥ 1."
+            },
+            {
+              "id": "skewessnumber",
+              "text": "Skewes's number",
+              "aliases": [
+                "Skewes number"
+              ],
+              "tier": "jetbrillion",
+              "fact": "Skewes's number was a famous bound on where π(x) first exceeds li(x)."
+            },
+            {
+              "id": "tree3",
+              "text": "TREE(3)",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "TREE(3) makes Graham's number look tiny."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

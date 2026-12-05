@@ -1,0 +1,46 @@
+[
+  {
+    "input": "Cherry Pick",
+    "expected": "cherrypick"
+  },
+  {
+    "input": "cherry-pick",
+    "expected": "cherrypick"
+  },
+  {
+    "input": "C++",
+    "expected": "c++"
+  },
+  {
+    "input": "C#",
+    "expected": "c#"
+  },
+  {
+    "input": "IntelliJ IDEA",
+    "expected": "intellijidea"
+  },
+  {
+    "input": "  Dijkstra's ",
+    "expected": "dijkstras"
+  },
+  {
+    "input": "Éxample",
+    "expected": "example"
+  },
+  {
+    "input": "Apéry's constant",
+    "expected": "aperysconstant"
+  },
+  {
+    "input": "Kolmogorov–Arnold network",
+    "expected": "kolmogorovarnoldnetwork"
+  },
+  {
+    "input": "O(n log n)",
+    "expected": "onlogn"
+  },
+  {
+    "input": "   ",
+    "expected": ""
+  }
+]

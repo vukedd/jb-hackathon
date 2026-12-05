@@ -1,0 +1,338 @@
+/* Endless Terraria-style ladder. Kodee is pinned at --anchor; the world moves (transform only). */
+:host {
+  display: block;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: #14162B;
+  image-rendering: pixelated;
+}
+
+.viewport {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--climb-ms, 1200ms) var(--climb-ease, cubic-bezier(0.45, 0, 0.2, 1));
+  will-change: transform;
+}
+
+.ground,
+.band,
+.rail,
+.plank,
+.marker {
+  position: absolute;
+}
+
+.ground {
+  background: repeating-linear-gradient(90deg, #6B4A2F 0 10px, #55391F 10px 20px);
+  border: 0 solid #4C8A2E;
+}
+
+.band {
+  background-color: var(--band);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 4px, transparent 4px 12px);
+}
+
+.band.space {
+  background-image: radial-gradient(#FFFFFF 1px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+
+.rail {
+  border: 2px solid #3B2412;
+  background: repeating-linear-gradient(180deg, #A8733F 0 8px, #7A4E26 8px 10px);
+}
+
+.plank {
+  border: 2px solid #3B2412;
+  background: #B07A45;
+}
+
+.marker {
+  padding: 2px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+}
+
+/* Other players' runs: a flag that lights up when Kodee passes it. */
+.rival {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: #FFFFFF;
+  background: rgba(127, 82, 255, 0.85);
+  border: 1px solid #B99BFF;
+  border-radius: 3px;
+  transform-origin: 100% 50%;
+}
+
+.rival-flag {
+  color: #FDB60D;
+}
+
+.rival-m {
+  opacity: 0.75;
+}
+
+/* Swap the look at the moment Kodee passes (delay = when the climb reaches this height). */
+.rival::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 3px;
+  background: #28C840;
+  opacity: 0;
+  z-index: -1;
+}
+
+.rival.passed {
+  animation: overtake 0.45s ease-out var(--pass-delay, 0ms) both;
+}
+
+.rival.passed::after {
+  opacity: 1;
+  transition: opacity 0.2s ease-out var(--pass-delay, 0ms);
+}
+
+.rival.passed .rival-flag {
+  color: #FFFFFF;
+}
+
+@keyframes overtake {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rival.passed {
+    animation: none;
+  }
+}
+
+.kodee {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 8px;
+  font-size: 11px;
+  background: rgba(30, 31, 34, 0.85);
+  border: 1px solid #393B40;
+  border-radius: 4px;
+}
+
+.hud strong {
+  color: #00E5FF;
+  font-family: 'Silkscreen', monospace;
+}
+
+.hud {
+  flex-wrap: wrap;
+}
+
+/* "↑ ana_dev in 120 m · you're #4": how far to the next player above. */
+.hud .next {
+  flex-basis: 100%;
+  color: #FDB60D;
+}
+
+.hud .next.lead {
+  color: #28C840;
+}
+
+/* ---------- Tablet & desktop: vertical ladder ---------- */
+@media (min-width: 640px) {
+  :host {
+    --rung: 50px;
+    --kodee-size: 96px;
+    --anchor: 18%;
+    width: 260px;
+    height: 100%;
+    border-left: 1px solid #393B40;
+  }
+
+  .world {
+    transform: translate3d(0, calc(var(--r) * var(--rung)), 0);
+  }
+
+  .ground {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--anchor);
+    border-top-width: 6px;
+  }
+
+  .band {
+    left: 0;
+    right: 0;
+    bottom: calc(var(--anchor) + var(--from) * var(--rung));
+    height: calc(var(--h) * var(--rung));
+  }
+
+  .rail {
+    bottom: var(--anchor);
+    width: 12px;
+    height: calc(var(--top) * var(--rung));
+  }
+
+  .rail-a {
+    left: calc(50% - var(--kodee-size) / 2 - 16px);
+  }
+
+  .rail-b {
+    left: calc(50% + var(--kodee-size) / 2 + 4px);
+  }
+
+  .plank {
+    left: calc(50% - var(--kodee-size) / 2 - 6px);
+    width: calc(var(--kodee-size) + 12px);
+    height: 9px;
+    bottom: calc(var(--anchor) + var(--i) * var(--rung) - 4px);
+  }
+
+  .marker {
+    left: 6px;
+    bottom: calc(var(--anchor) + var(--from) * var(--rung) + 8px);
+  }
+
+  .rival {
+    right: 4px;
+    bottom: calc(var(--anchor) + var(--at) * var(--rung) - 9px);
+  }
+
+  .kodee {
+    left: 50%;
+    bottom: var(--anchor);
+    transform: translateX(-50%);
+  }
+
+  .hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  :host {
+    --rung: 56px;
+    --kodee-size: 112px;
+    width: 340px;
+  }
+}
+
+/* ---------- Phone: the same ladder lying sideways ---------- */
+@media (max-width: 639px) {
+  :host {
+    --rung: 40px;
+    --kodee-size: 64px;
+    --anchor: 26%;
+    width: 100%;
+    height: 132px;
+    border-bottom: 1px solid #393B40;
+  }
+
+  .world {
+    transform: translate3d(calc(var(--r) * var(--rung) * -1), 0, 0);
+  }
+
+  .ground {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--anchor);
+    border-right-width: 6px;
+  }
+
+  .band {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--anchor) + var(--from) * var(--rung));
+    width: calc(var(--h) * var(--rung));
+  }
+
+  .rail {
+    left: var(--anchor);
+    height: 12px;
+    width: calc(var(--top) * var(--rung));
+  }
+
+  .rail-a {
+    top: calc(50% - var(--kodee-size) / 2 - 14px);
+  }
+
+  .rail-b {
+    top: calc(50% + var(--kodee-size) / 2 + 2px);
+  }
+
+  .plank {
+    top: calc(50% - var(--kodee-size) / 2 - 4px);
+    height: calc(var(--kodee-size) + 8px);
+    width: 9px;
+    left: calc(var(--anchor) + var(--i) * var(--rung) - 4px);
+  }
+
+  .marker {
+    top: 3px;
+    left: calc(var(--anchor) + var(--from) * var(--rung) + 6px);
+    font-size: 9px;
+  }
+
+  .rival {
+    bottom: 3px;
+    left: calc(var(--anchor) + var(--at) * var(--rung) - 6px);
+    font-size: 9px;
+    transform-origin: 0 50%;
+  }
+
+  .rival-m {
+    display: none;
+  }
+
+  .kodee {
+    left: var(--anchor);
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hud {
+    right: 6px;
+    bottom: 4px;
+    font-size: 10px;
+  }
+
+  .hud span {
+    display: none;
+  }
+
+  .hud span.next {
+    display: inline;
+    flex-basis: auto;
+  }
+}
