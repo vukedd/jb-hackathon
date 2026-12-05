@@ -53,6 +53,9 @@ const PHONE_VIEW_WIDTH = 120;
 const PHONE_PIN_DROP = 0.12;
 /** Same breakpoint as the phone layout in styles.css. */
 const PHONE_QUERY = '(max-width: 639px)';
+/** Whole-world view: left edge (mid-Atlantic) and the vertical centre (the route's latitude band), in map units. */
+const WORLD_LEFT = 1500;
+const WORLD_CENTRE_Y = 640;
 /** On-screen size of one label "unit", in CSS px. Fonts are 2–2.3 units. */
 const UNIT_PX = 6.4;
 /** One pixel of an office building sprite, in label units (≈2.9 CSS px, so a 16-row building is ≈46 px tall). */
@@ -78,6 +81,7 @@ const ICON_MIN_SCALE = 0.35;
   styleUrl: './office-map.css',
   host: {
     '[class.follow]': 'follow()',
+    '[class.world]': 'world()',
   },
 })
 export class OfficeMap {
@@ -88,6 +92,8 @@ export class OfficeMap {
   readonly kodeeState = input<KodeeState>('idle');
   readonly follow = input(false, { transform: booleanAttribute });
   readonly travelMs = input(0);
+  /** Whole-world view (finish screen): one full width of the world, every office as a dot with its name, no buildings. */
+  readonly world = input(false, { transform: booleanAttribute });
   /** Full-screen follow mode: where Kodee's point sits on screen, as a fraction of the height from the top
    *  (Home: middle, between title and buttons; Play: upper part, above the question and answer box). */
   readonly kodeeAtY = input(0.58);
@@ -189,6 +195,15 @@ export class OfficeMap {
       return { x: me.x - w / 2, y, w, h };
     }
 
+    // Whole world: one full map width, starting in the Atlantic so Europe is on the left and the
+    // Americas (drawn on the second copy) on the right. Vertically centred on the route.
+    if (this.world()) {
+      const w = MAP_WIDTH;
+      const h = w / aspect;
+      const y = h >= MAP_HEIGHT ? (MAP_HEIGHT - h) / 2 : Math.min(Math.max(WORLD_CENTRE_Y - h / 2, 0), MAP_HEIGHT - h);
+      return { x: WORLD_LEFT, y, w, h };
+    }
+
     const points = this.framePoints();
     let minX = Math.min(...points.map((p) => p.x));
     let maxX = Math.max(...points.map((p) => p.x));
@@ -231,7 +246,7 @@ export class OfficeMap {
     Math.min(1, Math.max(ICON_MIN_SCALE, ICON_FULL_VIEW / this.camera().w)),
   );
   /** Zoomed far out: offices are dots instead of buildings, other players are dots without names. */
-  protected readonly zoomedOut = computed(() => this.iconScale() < 1);
+  protected readonly zoomedOut = computed(() => this.world() || this.iconScale() < 1);
   /** Label unit for office names: shrinks with the zoom too, but less than the buildings. */
   protected readonly officeUnit = computed(() => this.unit() * Math.sqrt(this.iconScale()));
   /** Kodee's size (px) when zoomed far out; null = the normal size from CSS. */
@@ -324,7 +339,7 @@ export class OfficeMap {
           .map((p) => ({ ...p, near: legAt(p.meters).reached.city })),
   );
 
-  /** Follow mode: the next player ahead of Kodee ("↑ ana_dev in 120 km · you're #4"). */
+  /** Follow mode: the next player ahead of Kodee ("↑ ana_dev in 120 km"). */
   protected readonly nextRival = computed(() => {
     if (!this.me()) return null;
     const km = this.targetKm();

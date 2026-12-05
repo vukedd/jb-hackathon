@@ -218,6 +218,7 @@ On tablet/desktop (≥640 px) the trip map fills the whole page and the content 
 | F10.3 | Play | ✅ | Question pills + card at the top; timer, answer box and hints pushed to the bottom (`app-timer-bar { margin-top: auto }`). Intro centred; summary, email and thanks are dark cards. The summary keeps its own whole-trip map (`class="tall"`, from main) inside the card, since the background map only follows Kodee. |
 | F10.4 | Camera keeps Kodee in the open middle | ✅ | `office-map.ts` camera: follow mode with aspect ≥ 1.2 centres vertically on Kodee. |
 | F10.5 | Polish | ⬜ | Office labels and the title can overlap on some positions; check on a real tablet (portrait 768×1024 has aspect < 1.2, so the old framing applies there). |
+| F10.6 | Finish screen: whole-world map | 🟡 | `<app-office-map world>`: one full world width (x 1500 → 5100), every office a dot with its name, no buildings. Crowded European names are left out (dot + hover only). Next: a zoomed Europe inset (agreed idea, later). HUD no longer shows "you're #N". |
 
 ## Test log
 

@@ -311,6 +311,11 @@ text {
   aspect-ratio: 4 / 3;
 }
 
+/* Whole-world view (finish screen): a wide frame, like a world map. */
+:host(.world) .frame {
+  aspect-ratio: 2 / 1;
+}
+
 /* Zoomed far out: offices are small dots next to their names (no buildings). */
 .office-dot {
   fill: #5A5F75;
