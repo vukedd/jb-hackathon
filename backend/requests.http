@@ -1,0 +1,259 @@
+# Jetbrillion API: every endpoint, with checks.
+#
+# In GoLand: start the server (go run ./cmd/jetbrillion), pick the "dev"
+# environment at the top of this file, then click ▶ next to a request, or
+# "Run All" to use the whole file as a smoke test. Safe to run repeatedly.
+#
+# Variables come from http-client.env.json. Put real booth keys in
+# http-client.private.env.json (gitignored), never in the shared file.
+
+### Health check (no key needed)
+GET {{host}}/healthz
+
+> {%
+    client.test("200 ok", () => {
+        client.assert(response.status === 200);
+        client.assert(response.body.status === "ok");
+    });
+%}
+
+### Question sets: today (empty "sets" until a set exists for today)
+GET {{host}}/api/v1/question-sets
+X-Device-Key: {{deviceKey}}
+
+> {%
+    client.test("200 with 7 tiers", () => {
+        client.assert(response.status === 200);
+        client.assert(response.body.tiers.length === 7);
+        client.assert(Array.isArray(response.body.sets));
+    });
+%}
+
+### Question sets: the sample day
+GET {{host}}/api/v1/question-sets?from=2026-12-10&days=1
+X-Device-Key: {{deviceKey}}
+
+> {%
+    client.test("sample set with 6 questions", () => {
+        client.assert(response.status === 200);
+        const set = response.body.sets[0];
+        client.assert(set.id === "2026-12-10");
+        client.assert(set.questions.length === 6);
+        client.global.set("setVersion", set.version);
+    });
+%}
+
+### Question sets: no key → 401
+GET {{host}}/api/v1/question-sets
+
+> {%
+    client.test("401 unauthorized", () => {
+        client.assert(response.status === 401);
+        client.assert(response.body.error.code === "unauthorized");
+    });
+%}
+
+### Question sets: bad parameter → 400
+GET {{host}}/api/v1/question-sets?days=9
+X-Device-Key: {{deviceKey}}
+
+> {%
+    client.test("400 out_of_range", () => {
+        client.assert(response.status === 400);
+        client.assert(response.body.error.details[0].reason === "out_of_range");
+    });
+%}
+
+### Submit a game (fixed id: 201 the first time, 200 on every rerun)
+POST {{host}}/api/v1/sessions
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{
+  "id": "{{sessionId}}",
+  "username": "ana_dev",
+  "questionSetId": "2026-12-10",
+  "questionSetVersion": "{{setVersion}}",
+  "startedAt": "2026-12-10T09:14:03.120Z",
+  "finishedAt": "2026-12-10T09:16:41.877Z",
+  "answers": [
+    { "questionId": "git-commands",     "answerId": "cherrypick",       "wrongGuesses": 2, "timeMs": 11840 },
+    { "questionId": "big-o",            "answerId": null,               "wrongGuesses": 5, "timeMs": 25000 },
+    { "questionId": "math-constants",   "answerId": "aperysconstant",   "wrongGuesses": 0, "timeMs": 8000 },
+    { "questionId": "ml-algorithms",    "answerId": "kmeans",           "wrongGuesses": 0, "timeMs": 3000 },
+    { "questionId": "nn-architectures", "answerId": "transformer",      "wrongGuesses": 1, "timeMs": 5000 },
+    { "questionId": "famous-theorems",  "answerId": "hairyballtheorem", "wrongGuesses": 0, "timeMs": 7000 }
+  ]
+}
+
+> {%
+    client.test("stored, distance computed by the server", () => {
+        client.assert(response.status === 201 || response.status === 200);
+        client.assert(response.body.distance === 2185, "150+0+1000+25+10+1000");
+    });
+%}
+
+### Submit the same game again → 200, stored once
+POST {{host}}/api/v1/sessions
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{
+  "id": "{{sessionId}}",
+  "username": "ignored on retry",
+  "questionSetId": "2026-12-10",
+  "questionSetVersion": "{{setVersion}}",
+  "startedAt": "2026-12-10T09:14:03.120Z",
+  "finishedAt": "2026-12-10T09:16:41.877Z",
+  "answers": []
+}
+
+> {%
+    client.test("idempotent: 200 with the stored distance", () => {
+        client.assert(response.status === 200);
+        client.assert(response.body.distance === 2185);
+    });
+%}
+
+### Submit a new player (random id each run)
+POST {{host}}/api/v1/sessions
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{
+  "id": "{{$random.uuid}}",
+  "username": "marko",
+  "questionSetId": "2026-12-10",
+  "questionSetVersion": "{{setVersion}}",
+  "startedAt": "2026-12-10T10:00:00.000Z",
+  "finishedAt": "2026-12-10T10:02:30.000Z",
+  "answers": [
+    { "questionId": "git-commands",     "answerId": "rerere",      "wrongGuesses": 0, "timeMs": 4000 },
+    { "questionId": "big-o",            "answerId": "onlogn",      "wrongGuesses": 0, "timeMs": 3000 },
+    { "questionId": "math-constants",   "answerId": "pi",          "wrongGuesses": 0, "timeMs": 2000 },
+    { "questionId": "ml-algorithms",    "answerId": null,          "wrongGuesses": 3, "timeMs": 25000 },
+    { "questionId": "nn-architectures", "answerId": "kan",         "wrongGuesses": 0, "timeMs": 6000 },
+    { "questionId": "famous-theorems",  "answerId": "bayestheorem","wrongGuesses": 1, "timeMs": 9000 }
+  ]
+}
+
+> {%
+    client.test("201 created", () => {
+        client.assert(response.status === 201);
+        client.assert(response.body.distance === 2085, "1000+50+10+0+1000+25");
+    });
+%}
+
+### Submit with a blocked username → 400
+POST {{host}}/api/v1/sessions
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{
+  "id": "{{$random.uuid}}",
+  "username": "FUCK_99",
+  "questionSetId": "2026-12-10",
+  "questionSetVersion": "x",
+  "startedAt": "2026-12-10T10:00:00.000Z",
+  "finishedAt": "2026-12-10T10:02:30.000Z",
+  "answers": []
+}
+
+> {%
+    client.test("400 username_not_allowed", () => {
+        client.assert(response.status === 400);
+        const reasons = response.body.error.details.map(d => d.reason);
+        client.assert(reasons.includes("username_not_allowed"));
+    });
+%}
+
+### Submit with a distance (cheating) → 400, unknown field
+POST {{host}}/api/v1/sessions
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{ "id": "{{$random.uuid}}", "distance": 99999 }
+
+> {%
+    client.test("400 validation_failed", () => {
+        client.assert(response.status === 400);
+        client.assert(response.body.error.code === "validation_failed");
+    });
+%}
+
+### Leaderboard for the sample day
+GET {{host}}/api/v1/leaderboard?date=2026-12-10
+X-Device-Key: {{deviceKey}}
+
+> {%
+    client.test("sorted by distance, never contains emails", () => {
+        client.assert(response.status === 200);
+        const e = response.body.entries;
+        for (let i = 1; i < e.length; i++) client.assert(e[i - 1].distance >= e[i].distance);
+        client.assert(!JSON.stringify(response.body).includes("@"));
+    });
+%}
+
+### Attach an email → 204
+POST {{host}}/api/v1/sessions/{{sessionId}}/contact
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{ "email": "ana@example.com" }
+
+> {%
+    client.test("204", () => client.assert(response.status === 204));
+%}
+
+### Attach an invalid email → 400
+POST {{host}}/api/v1/sessions/{{sessionId}}/contact
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{ "email": "not-an-email" }
+
+> {%
+    client.test("400 invalid_email", () => {
+        client.assert(response.status === 400);
+        client.assert(response.body.error.details[0].reason === "invalid_email");
+    });
+%}
+
+### Email for a session that is not stored → 404
+POST {{host}}/api/v1/sessions/00000000-0000-4000-8000-000000000000/contact
+X-Device-Key: {{deviceKey}}
+Content-Type: application/json
+
+{ "email": "ana@example.com" }
+
+> {%
+    client.test("404", () => client.assert(response.status === 404));
+%}
+
+### Admin: wrong key → 401
+POST {{host}}/api/v1/admin/sessions/{{sessionId}}/hide
+X-Admin-Key: wrong
+
+> {%
+    client.test("401", () => client.assert(response.status === 401));
+%}
+
+### Admin: hide the first game → 204
+POST {{host}}/api/v1/admin/sessions/{{sessionId}}/hide
+X-Admin-Key: {{adminKey}}
+
+> {%
+    client.test("204", () => client.assert(response.status === 204));
+%}
+
+### Leaderboard after hiding: ana_dev's game is gone
+GET {{host}}/api/v1/leaderboard?date=2026-12-10&limit=20
+X-Device-Key: {{deviceKey}}
+
+> {%
+    client.test("hidden game not listed", () => {
+        client.assert(response.status === 200);
+        const sid = request.environment.get("sessionId");
+        client.assert(!response.body.entries.some(e => e.id === sid));
+    });
+%}

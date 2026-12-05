@@ -1,0 +1,44 @@
+# Booth setup: the Go server behind Caddy, which provides HTTPS.
+# HTTPS is required: service workers and crypto.randomUUID() only work in
+# secure contexts (plan §2.3).
+#
+#   cd backend/deploy
+#   cp .env.example .env      # then set real keys
+#   docker compose up -d --build
+#
+# Operator commands run inside the app container, e.g.:
+#   docker compose exec app /app/jetbrillion hide-session <id>
+#   docker compose exec app /app/jetbrillion export-contacts --out - > contacts.csv
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    environment:
+      DEVICE_KEYS: ${DEVICE_KEYS:?set DEVICE_KEYS in deploy/.env}
+      ADMIN_KEY: ${ADMIN_KEY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

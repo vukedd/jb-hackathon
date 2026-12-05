@@ -1,0 +1,13 @@
+# SITE_ADDRESS decides how Caddy gets its certificate:
+#
+#   jetbrillion.example.com  A public domain pointing at this machine, ports 80
+#                            and 443 reachable: a free Let's Encrypt certificate,
+#                            trusted by the tablets with no setup.
+#   localhost / 192.168.1.50 No public domain (typical booth LAN): Caddy signs
+#                            the certificate with its own local CA. Install that
+#                            root CA on each tablet once (copy it out with
+#                            docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .)
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}
