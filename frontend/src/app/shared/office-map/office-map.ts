@@ -78,6 +78,9 @@ export class OfficeMap {
   readonly kodeeState = input<KodeeState>('idle');
   readonly follow = input(false, { transform: booleanAttribute });
   readonly travelMs = input(0);
+  /** Full-screen follow mode: where Kodee's point sits on screen, as a fraction of the height from the top
+   *  (Home: middle, between title and buttons; Play: upper part, above the question and answer box). */
+  readonly kodeeAtY = input(0.58);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** Rendered size of the map box, for the camera's aspect ratio and label sizes. */
@@ -178,7 +181,11 @@ export class OfficeMap {
     const cx = (minX + maxX) / 2;
     // Follow mode on a tall panel: the HUD covers the top, so frame the route a bit lower.
     const hudShift = this.follow() && aspect < 1.2 ? h * 0.08 : 0;
-    const cy = (minY + maxY) / 2 - hudShift;
+    // Follow mode on a wide screen (the full-screen map behind the overlay): keep Kodee in the open
+    // middle of the screen, between the title/question at the top and the buttons/answer box at the bottom.
+    // His point sits at `kodeeAtY` of the height (he is drawn above it).
+    const centreOnKodee = this.follow() && this.me() && aspect >= 1.2;
+    const cy = centreOnKodee ? positionAt(this.shownKm()).y + h * (0.5 - this.kodeeAtY()) : (minY + maxY) / 2 - hudShift;
     const y = Math.min(Math.max(cy - h / 2, 0), Math.max(MAP_HEIGHT - h, 0));
     return { x: cx - w / 2, y, w, h };
   });

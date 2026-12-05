@@ -52,7 +52,9 @@ test('happy path', async ({ page }) => {
   // The results map (overview) replays the trip: 1485 km from Belgrade, past London (1200), next Madrid (1500).
   await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('1485 km from Belgrade');
   await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('London');
-  await expect(page.locator('app-summary-view app-office-map .kodee')).toBeVisible();
+  // On desktop the results card floats over the full-screen trip map (the small copy in the card is hidden).
+  await expect(page.locator('app-summary-view app-office-map.trip-map')).toBeHidden();
+  await expect(side.locator('.kodee')).toBeVisible();
   await expect(page.locator('.stats dd').first()).toHaveText(`${expected} km`);
   await expect(page.locator('app-leaderboard-table .row.me')).toContainText('e2e_happy');
 

@@ -69,12 +69,12 @@
       <div class="card" role="dialog" aria-modal="true" aria-labelledby="result-title">
         @if (card(); as c) {
           <div class="card-head" [style.--accent]="c.tier.accent">
-            <span class="card-answer">"{{ c.result.answerText }}"</span>
             <h2 id="result-title" class="card-tier">{{ c.tier.badge }} {{ c.tier.label.toUpperCase() }}</h2>
             <p class="card-desc">{{ c.tier.description }}</p>
+            <p class="card-answer"><span class="card-label">Your answer</span> "{{ c.result.answerText }}"</p>
             <div class="card-gains">
               <span class="gain"><strong>+{{ c.result.meters }}</strong> km</span>
-              <span class="gain total">✈ {{ engine.totalDistance() }} km total</span>
+              <span class="gain total"><strong>{{ engine.totalDistance() }}</strong> km total</span>
             </div>
             @for (o of newOffices(); track o.key) {
               <p class="card-office">📍 Kodee reached <strong>{{ o.city }}</strong> · {{ o.role }}</p>
@@ -86,17 +86,10 @@
             <p class="card-desc">Kodee is disappointed. 0 m this round, but the next question is a fresh start.</p>
           </div>
         }
-        @if (air(); as a) {
+        @if (air(); as note) {
           <aside class="air" aria-label="JetBrains Air suggests">
             <span class="air-badge">✦ JetBrains Air suggests</span>
-            @if (a.note) {
-              <p class="air-note">{{ a.note }}</p>
-            }
-            @if (a.rare) {
-              <p class="air-rare">
-                Rarer pick: <code>{{ a.rare.text }}</code> would have been {{ a.rare.label }} (+{{ a.rare.meters }} km).
-              </p>
-            }
+            <p class="air-note">{{ note }}</p>
           </aside>
         }
         <p class="card-next">

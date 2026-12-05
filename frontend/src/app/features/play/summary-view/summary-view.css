@@ -88,3 +88,10 @@
   font-size: 16px;
   color: #FDB60D;
 }
+
+/* Tablet/desktop: the whole page is already the trip map behind this card, so skip the small copy. */
+@media (min-width: 640px) {
+  .trip-map {
+    display: none;
+  }
+}

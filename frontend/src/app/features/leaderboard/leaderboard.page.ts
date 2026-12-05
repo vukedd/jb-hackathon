@@ -15,7 +15,7 @@ import { OfficeMap } from '../../shared/office-map/office-map';
   template: `
     <div class="page">
       <section class="pane">
-        <div class="stack">
+        <div class="stack overlay-card">
           <p class="eyebrow">// leaderboard · {{ date() }}</p>
           <h1 class="heading">Today's top travellers</h1>
           <p class="sub">{{ players().length }} players on the road · the map shows where everyone got to.</p>

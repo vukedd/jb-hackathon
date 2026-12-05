@@ -17,7 +17,8 @@
   margin: 0;
   font-family: 'Silkscreen', monospace;
   font-size: clamp(26px, 6vw, 44px);
-  background: linear-gradient(90deg, #FC801D, #FDB60D, #00E5FF);
+  background: linear-gradient(90deg, #087CFA 0%, #6B57FF 35%, #FE2857 68%, #FC801D 100%);
+  text-shadow: none; /* a shadow would show through the transparent gradient letters and dull them */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -48,5 +49,37 @@
     flex: 1 1 auto;
     height: auto;
     min-height: 150px;
+  }
+}
+
+/* Tablet/desktop: Krillion-style. The map fills the page; the question and the answer box sit
+   together at the bottom, and Kodee travels in the open upper part of the screen. */
+@media (min-width: 640px) {
+  .page > .pane > app-question-view {
+    height: 100%;
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .intro-title {
+    font-size: clamp(36px, 6vw, 64px);
+  }
+}
+
+/* Results, email and thanks: a dark card floating over the map. */
+@media (min-width: 640px) {
+  .page > .pane > app-summary-view,
+  .page > .pane > app-email-view,
+  .page > .pane > app-thanks-view {
+    max-width: 700px;
+    margin: auto;
+    padding: 28px 32px;
+    background: rgba(30, 31, 34, 0.92);
+    border: 1px solid #393B40;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    text-shadow: none;
   }
 }

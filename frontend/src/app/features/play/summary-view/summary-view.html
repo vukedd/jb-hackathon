@@ -30,8 +30,8 @@
       }
     </ol>
 
-    <h2 class="board-title">Kodee's trip through the JetBrains offices</h2>
-    <app-office-map [me]="{ username: r.username, meters: r.distance }" [players]="players()" kodeeState="celebrating" [travelMs]="2500" />
+    <h2 class="board-title trip-map">Kodee's trip through the JetBrains offices</h2>
+    <app-office-map class="trip-map" [me]="{ username: r.username, meters: r.distance }" [players]="players()" kodeeState="celebrating" [travelMs]="2500" />
 
     <h2 class="board-title">Today's top 5</h2>
     <app-leaderboard-table [view]="board()" />

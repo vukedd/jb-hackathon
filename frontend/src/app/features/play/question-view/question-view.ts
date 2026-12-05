@@ -60,24 +60,15 @@ export class QuestionView {
   });
 
   /**
-   * "JetBrains Air suggests": a fun fact about the given answer (or the question's tip), and a rarer
-   * answer the player could have given (plan Part 5). Picked per player, so it is stable on re-render.
+   * "JetBrains Air suggests": a fun fact about the given answer (or the question's tip when the answer
+   * has none, e.g. on a timeout). Rarer answers are not revealed here.
    */
   protected readonly air = computed(() => {
     const q = this.engine.currentQuestion();
     const r = this.engine.lastResult();
     if (!q || !r) return null;
     const answer = r.answerId ? q.answers.find((a) => a.id === r.answerId) : undefined;
-    const note = answer?.fact ?? q.tip ?? null;
-    const rarest = q.answers.filter((a) => a.tier === 'jetbrillion' && a.id !== r.answerId);
-    let rare: { text: string; label: string; meters: number } | null = null;
-    if (r.tier !== 'jetbrillion' && rarest.length) {
-      const seed = [...`${q.id}${this.engine.sessionId() ?? ''}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-      const pick = rarest[seed % rarest.length];
-      const info = tierInfo('jetbrillion', this.content.tiers());
-      rare = { text: pick.text, label: info.label, meters: info.meters };
-    }
-    return note || rare ? { note, rare } : null;
+    return answer?.fact ?? q.tip ?? null;
   });
 
   constructor() {
