@@ -101,8 +101,25 @@ describe('SoundEffectsService', () => {
     expect(notesFor(() => sound.wrong()).length).toBeGreaterThan(0);
   });
 
-  it('has launch, click, wrong, timeout and finished cues', () => {
-    for (const cue of [() => sound.launch(), () => sound.click(), () => sound.wrong(), () => sound.timeout(), () => sound.finished()]) {
+  it('the panic beep gets higher as time runs out, and doubles up at the end', () => {
+    const beeps = (s: number) => notesFor(() => sound.panic(s)).filter((n) => n.type === 'square');
+    expect(beeps(1)[0].freq).toBeGreaterThan(beeps(5)[0].freq);
+    expect(beeps(1).length).toBeGreaterThan(beeps(5).length);
+  });
+
+  it('has launch, click, bell, next, wrong, timeout and finished cues', () => {
+    const cues = [
+      () => sound.launch(),
+      () => sound.click(),
+      () => sound.bell(),
+      () => sound.next(),
+      () => sound.panic(5),
+      () => sound.panic(1),
+      () => sound.wrong(),
+      () => sound.timeout(),
+      () => sound.finished(),
+    ];
+    for (const cue of cues) {
       expect(notesFor(cue).length).toBeGreaterThan(0);
     }
   });

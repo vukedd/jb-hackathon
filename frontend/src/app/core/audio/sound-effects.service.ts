@@ -21,15 +21,20 @@ interface NoteOptions {
   readonly to?: number;
   /** Vibrato depth in Hz (6 Hz rate). */
   readonly vibrato?: number;
+  /** Struck sound (bell): decays from the attack instead of holding. */
+  readonly struck?: boolean;
 }
 
 /**
  * Synthesized game sounds (Web Audio, no files, no packages).
  *
  *  click / launch  → Home "Start" / "Let's climb"
+ *  bell            → the 25 s answering time starts (a boxing-ring "ding-ding")
  *  wrong           → guess not on the list
  *  climb(tier,…)   → rung ticks while Kodee climbs, a "ding" for every player he overtakes,
  *                    then a fanfare that is different for every tier (student … jetbrillion)
+ *  next            → the result screen closes (tap or auto-continue)
+ *  panic(s)        → every second of the last 5 (heartbeat + alarm beep, higher and faster as time runs out)
  *  timeout         → time's up
  *  finished        → summary screen
  */
@@ -74,6 +79,22 @@ export class SoundEffectsService {
     this.note(N.G6, 0.52, 0.3, { type: 'sine', volume: 0.2 });
   }
 
+  /** Answering opens: a boxing-ring bell, struck twice. Inharmonic partials make it sound like metal. */
+  bell(): void {
+    for (const at of [0, 0.2]) {
+      this.note(N.E6, at, 1.1, { type: 'sine', volume: 0.32, struck: true });
+      this.note(N.E6 * 2.76, at, 0.55, { type: 'sine', volume: 0.1, struck: true });
+      this.note(N.E6 * 5.4, at, 0.25, { type: 'sine', volume: 0.05, struck: true });
+      this.note(N.E6 / 2, at, 0.8, { type: 'sine', volume: 0.12, struck: true });
+    }
+  }
+
+  /** Leaving the result screen: a quick rising "whoop" + tick. */
+  next(): void {
+    this.note(N.C5, 0, 0.1, { type: 'sine', to: N.G5, volume: 0.22 });
+    this.note(N.G5, 0.08, 0.12, { type: 'triangle', volume: 0.16, struck: true });
+  }
+
   /** Wrong guess: a low double "bonk". */
   wrong(): void {
     this.note(196, 0, 0.13, { type: 'square', to: 147, volume: 0.2 });
@@ -106,6 +127,22 @@ export class SoundEffectsService {
   }
 
   /** Time's up: a long falling tone. */
+  /**
+   * Last seconds of a question (`secondsLeft` 5 … 1): a heartbeat thump and an alarm beep each second.
+   * The beep climbs in pitch and, in the last 2 seconds, doubles up.
+   */
+  panic(secondsLeft: number): void {
+    const urgency = Math.min(4, Math.max(0, 5 - secondsLeft)); // 0 at 5 s … 4 at 1 s
+    // Heartbeat: "lub-dub".
+    this.note(70, 0, 0.12, { type: 'sine', to: 45, volume: 0.45 });
+    this.note(62, 0.16, 0.12, { type: 'sine', to: 40, volume: 0.35 });
+    // Alarm beep.
+    const pitch = 700 + urgency * 110;
+    const volume = 0.1 + urgency * 0.03;
+    this.note(pitch, 0, 0.09, { type: 'square', volume });
+    if (urgency >= 3) this.note(pitch * 1.06, 0.22, 0.09, { type: 'square', volume });
+  }
+
   timeout(): void {
     this.note(N.A4, 0, 0.55, { type: 'sine', to: 220, volume: 0.32 });
     this.note(330, 0.02, 0.5, { type: 'triangle', to: 165, volume: 0.18 });
@@ -181,7 +218,7 @@ export class SoundEffectsService {
     if (!context || !this.output) return;
     if (context.state === 'suspended') void context.resume().catch(() => undefined);
 
-    const { type = 'triangle', volume = 0.25, to, vibrato } = options;
+    const { type = 'triangle', volume = 0.25, to, vibrato, struck } = options;
     const start = context.currentTime + Math.max(0, delay);
     const end = start + duration;
 
@@ -193,7 +230,7 @@ export class SoundEffectsService {
 
     gain.gain.setValueAtTime(0.0001, start);
     gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), start + 0.01);
-    gain.gain.setValueAtTime(Math.max(0.0002, volume), Math.max(start + 0.01, end - duration * 0.4));
+    if (!struck) gain.gain.setValueAtTime(Math.max(0.0002, volume), Math.max(start + 0.01, end - duration * 0.4));
     gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
     if (vibrato) {

@@ -29,6 +29,8 @@ export const requireUsername: CanActivateFn = () =>
     <div
       class="page"
       [class.finish]="finish()"
+      [class.reading]="engine.phase() === 'reading'"
+      [class.map-clear]="mapClear()"
       [style.--finish-map-full.px]="finishMapFull()"
       [style.--finish-map-h.px]="finishMapHeight()"
     >
@@ -63,7 +65,6 @@ export const requireUsername: CanActivateFn = () =>
         class="side"
         follow
         [me]="me()"
-        [players]="rivals()"
         [kodeeState]="engine.kodeeState()"
         [travelMs]="engine.climbMs()"
         [kodeeAtY]="0.45"
@@ -83,6 +84,11 @@ export class PlayPage implements OnInit {
    * fixed at the top (CSS in play.page.css, phones only; wider screens ignore these values).
    */
   protected readonly finish = computed(() => this.engine.phase() === 'summary');
+  /** Answering, or Kodee travelling after an accepted answer (before the result screen): keep the map clear. */
+  protected readonly mapClear = computed(() => {
+    const phase = this.engine.phase();
+    return phase === 'answering' || (phase === 'resolved' && !this.engine.showResultCard());
+  });
   private readonly pane = viewChild.required<ElementRef<HTMLElement>>('pane');
   protected readonly scrollTop = signal(0);
   /** Expanded height: half the screen. */
@@ -103,14 +109,11 @@ export class PlayPage implements OnInit {
     });
   }
 
-  /** Kodee on the map: every meter earned is one km of travel. */
+  /**
+   * Kodee on the map: every meter earned is one km of travel. During the game he travels alone:
+   * no other players on the map (they show up on the finish screen and the leaderboard).
+   */
   protected readonly me = computed(() => ({ username: this.engine.username(), meters: this.engine.totalDistance() }));
-
-  /** Today's other players, shown as pins Kodee travels past. */
-  protected readonly rivals = computed(() => {
-    const date = this.engine.questionSet()?.date;
-    return date ? this.leaderboard.rivalsFor(date, this.engine.sessionId()) : [];
-  });
 
   ngOnInit(): void {
     const name = this.player.username();

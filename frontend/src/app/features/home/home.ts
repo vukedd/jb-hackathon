@@ -1,13 +1,11 @@
 import { Component, computed, inject, isDevMode, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { TIER_KEYS } from '../../core/api/api.models';
 import { SoundEffectsService } from '../../core/audio/sound-effects.service';
 import { QUESTIONS_PER_SESSION, climbMsFor } from '../../core/config/game.config';
 import { LeaderboardRepository } from '../../core/leaderboard/leaderboard.repository';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
 import { AppUpdateService } from '../../core/sync/app-update.service';
 import { KODEE_STATES, type KodeeState } from '../../game/engine/game.models';
-import { tierInfo } from '../../game/scoring/scoring';
 import { OfficeMap } from '../../shared/office-map/office-map';
 import { LongPressDirective } from '../../shared/long-press.directive';
 
@@ -24,8 +22,6 @@ export class Home {
   protected readonly sound = inject(SoundEffectsService);
 
   protected readonly questionCount = QUESTIONS_PER_SESSION;
-  protected readonly features = ['Zero Friction', 'Rare Answers', 'Offline-First'] as const;
-  protected readonly tiers = computed(() => TIER_KEYS.map((key) => tierInfo(key, this.content.tiers())));
 
   /** Dev-only design controls (ai_agent_instructions §4). Not rendered in production builds. */
   protected readonly devMode = isDevMode();

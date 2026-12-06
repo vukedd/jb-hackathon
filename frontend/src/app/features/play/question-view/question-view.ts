@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SoundEffectsService } from '../../../core/audio/sound-effects.service';
-import { ANSWER_MS, READ_MS } from '../../../core/config/game.config';
+import { ANSWER_MS, PANIC_AT_MS, READ_MS } from '../../../core/config/game.config';
 import { QuestionSetRepository } from '../../../core/content/question-set.repository';
 import { LeaderboardRepository } from '../../../core/leaderboard/leaderboard.repository';
 import { GameEngine } from '../../../game/engine/game-engine.service';
@@ -82,6 +82,32 @@ export class QuestionView {
       if (this.engine.phase() === 'resolved' && this.engine.resolvedOutcome() === 'timeout') {
         untracked(() => this.sound.timeout());
       }
+    });
+
+    // Panic: a heartbeat + alarm beep on each of the last 5 seconds (5, 4, 3, 2, 1).
+    let lastPanicSecond = 0;
+    effect(() => {
+      if (this.engine.phase() !== 'answering') {
+        lastPanicSecond = 0;
+        return;
+      }
+      const secondsLeft = Math.ceil(this.engine.remainingMs() / 1000);
+      if (secondsLeft >= 1 && secondsLeft <= PANIC_AT_MS / 1000 && secondsLeft !== lastPanicSecond) {
+        lastPanicSecond = secondsLeft;
+        untracked(() => this.sound.panic(secondsLeft));
+      }
+    });
+
+    // Bell when the 25 s answering time starts; a "next" cue when the result screen closes
+    // (tap or auto-continue) and the next question comes up.
+    let previous = this.engine.phase();
+    effect(() => {
+      const phase = this.engine.phase();
+      untracked(() => {
+        if (phase === 'answering' && previous !== 'answering') this.sound.bell();
+        if (phase === 'reading' && previous === 'resolved') this.sound.next();
+      });
+      previous = phase;
     });
   }
 

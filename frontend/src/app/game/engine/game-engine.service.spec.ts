@@ -7,7 +7,7 @@ import type { QuestionSetsResponse } from '../../core/api/api.models';
 import {
   ANSWER_MS,
   CARD_MS,
-  FACEPLANT_MS,
+  FACEPALM_MS,
   INTRO_MS,
   READ_MS,
   RESOLVED_MS,
@@ -91,21 +91,21 @@ describe('GameEngine (FakeClock)', () => {
     expect(engine.kodeeState()).toBe('panicking');
   });
 
-  it('wrong guesses faceplant for FACEPLANT_MS, keep the timer running and do not end the question', () => {
+  it('wrong guesses facepalm for FACEPALM_MS, keep the timer running and do not end the question', () => {
     toAnswering();
     expect(engine.submitGuess('Visual Studio')).toBe('wrong');
-    expect(engine.kodeeState()).toBe('faceplant');
+    expect(engine.kodeeState()).toBe('facepalm');
     expect(engine.submitGuess('visual studio')).toBe('wrong');
     expect(engine.lastWrong()).toEqual({ text: 'visual studio', repeat: true });
     expect(engine.wrongGuesses()).toEqual(['Visual Studio']);
     expect(engine.wrongCount()).toBe(2);
-    clock.advance(FACEPLANT_MS);
+    clock.advance(FACEPALM_MS);
     expect(engine.kodeeState()).toBe('idle');
     expect(engine.phase()).toBe('answering');
-    expect(engine.remainingMs()).toBe(ANSWER_MS - FACEPLANT_MS);
+    expect(engine.remainingMs()).toBe(ANSWER_MS - FACEPALM_MS);
   });
 
-  it('empty input does nothing (no faceplant)', () => {
+  it('empty input does nothing (no facepalm)', () => {
     toAnswering();
     expect(engine.submitGuess('   ')).toBe('empty');
     expect(engine.wrongCount()).toBe(0);
@@ -122,14 +122,14 @@ describe('GameEngine (FakeClock)', () => {
       questionId: 'jetbrains-products',
       answerId: 'fleet',
       tier: 'staff',
-      meters: 500,
+      meters: 800,
       wrongGuesses: 1,
       timeMs: 3000,
     });
     expect(engine.kodeeState()).toBe('climbing');
     expect(engine.showResultCard()).toBe(false);
-    expect(engine.climbMs()).toBe(climbMsFor(500));
-    clock.advance(climbMsFor(500));
+    expect(engine.climbMs()).toBe(climbMsFor(800));
+    clock.advance(climbMsFor(800));
     expect(engine.showResultCard()).toBe(true);
     expect(engine.kodeeState()).toBe('celebrating');
     clock.advance(CARD_MS);
@@ -185,7 +185,7 @@ describe('GameEngine (FakeClock)', () => {
     const result = engine.finalResult()!;
     expect(result.answers.length).toBe(6);
     expect(result.answers[2].answerId).toBeNull();
-    expect(result.distance).toBe(10 + 25 + 0 + 150 + 250 + 1000);
+    expect(result.distance).toBe(100 + 200 + 0 + 500 + 650 + 1000);
     expect(result.username).toBe('ana_dev');
     expect(result.setDate).toBe('2026-12-10');
 

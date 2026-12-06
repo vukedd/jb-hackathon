@@ -12,13 +12,15 @@ Jetbrillion is a Krillion-style booth game for the JetBrains job-fair stand, pla
 
 | Tier key       | Label                 | Meters |
 |----------------|-----------------------|-------:|
-| `student`      | Student               | 10     |
-| `intern`       | Intern                | 25     |
-| `junior`       | Junior                | 50     |
-| `medior`       | Medior                | 150    |
-| `senior`       | Senior                | 250    |
-| `staff`        | Staff                 | 500    |
+| `student`      | Student               | 100    |
+| `intern`       | Intern                | 200    |
+| `junior`       | Junior                | 350    |
+| `medior`       | Medior                | 500    |
+| `senior`       | Senior                | 650    |
+| `staff`        | Staff                 | 800    |
 | `jetbrillion`  | One in a JetBrillion  | 1000   |
+
+Changed 2026-12-05 from 10 / 25 / 50 / 150 / 250 / 500 / 1000: a 100× spread made common answers barely move Kodee. Now 1:10 like Krillion; six answers at one level land near an office (Student ≈ Warsaw, Intern = London, Junior = Limassol, Medior = Shanghai, Senior ≈ Foster City, Staff ≈ Marlton, JetBrillion = Boston).
 
 ### Session flow
 
@@ -38,9 +40,9 @@ Home ──► Username ──► Intro (Kodee in Belgrade, at the start of the 
 ### Answer rules
 
 - A guess that matches an answer on the list (exactly or through fuzzy matching) is **accepted**. The question ends immediately and the player gets that answer's tier.
-- A guess that is not on the list is **wrong**. Kodee faceplants, the input clears, and the player **keeps guessing** until the timer runs out. Wrong guesses cost only time: no penalty, no limit.
+- A guess that is not on the list is **wrong**. Kodee face-palms, the input clears, and the player **keeps guessing** until the timer runs out. Wrong guesses cost only time: no penalty, no limit.
 - If the timer runs out without an accepted answer, Kodee is **disappointed** and the question scores **0 m**.
-- Submitting an empty input does nothing (no faceplant).
+- Submitting an empty input does nothing (no facepalm).
 
 ### Kodee states while answering (based on time remaining)
 
@@ -49,7 +51,7 @@ Home ──► Username ──► Intro (Kodee in Belgrade, at the start of the 
 | > 15 s         | `idle`      |
 | 15 s – 5 s     | `nervous`   |
 | ≤ 5 s          | `panicking` |
-| wrong guess    | `faceplant` (about 900 ms, then back to the time-based state) |
+| wrong guess    | `facepalm` (about 900 ms, then back to the time-based state) |
 | accepted       | `climbing`  |
 | timed out      | `disappointed` |
 
@@ -68,7 +70,7 @@ Both sides must use these values. The client keeps them in `src/app/core/config/
 | `ANSWER_MS`            | 25000     | both (server validates `timeMs ≤ ANSWER_MS`) |
 | `NERVOUS_AT_MS`        | 15000 (remaining) | client |
 | `PANIC_AT_MS`          | 5000 (remaining)  | client |
-| `FACEPLANT_MS`         | 900       | client  |
+| `FACEPALM_MS`         | 900       | client  |
 | `RESOLVED_MS`          | 7000 (pause after a timeout; was 2000 → 4000 → 7000 so the result card and the JetBrains Air fact fit; the player can tap to skip ahead). After an accepted answer the pause is `climbMsFor(km) + CARD_MS` (5800), so the card's reading time starts when Kodee arrives | client |
 | `THANK_YOU_MS`         | 4000      | client  |
 | `IDLE_RESET_MS`        | 45000 (non-game screens) | client |
@@ -143,12 +145,12 @@ Returns the sets for `from` through `from + days - 1`. `from` defaults to today,
 ```json
 {
   "tiers": [
-    { "key": "student", "label": "Student", "meters": 10 },
-    { "key": "intern", "label": "Intern", "meters": 25 },
-    { "key": "junior", "label": "Junior", "meters": 50 },
-    { "key": "medior", "label": "Medior", "meters": 150 },
-    { "key": "senior", "label": "Senior", "meters": 250 },
-    { "key": "staff", "label": "Staff", "meters": 500 },
+    { "key": "student", "label": "Student", "meters": 100 },
+    { "key": "intern", "label": "Intern", "meters": 200 },
+    { "key": "junior", "label": "Junior", "meters": 350 },
+    { "key": "medior", "label": "Medior", "meters": 500 },
+    { "key": "senior", "label": "Senior", "meters": 650 },
+    { "key": "staff", "label": "Staff", "meters": 800 },
     { "key": "jetbrillion", "label": "One in a JetBrillion", "meters": 1000 }
   ],
   "sets": [
@@ -634,7 +636,7 @@ A single injectable service, scoped to the Play page, that owns all game state a
 type Phase = 'idle' | 'intro' | 'reading' | 'answering' | 'resolved' | 'summary' | 'email' | 'thanks';
 type ResolvedOutcome = 'accepted' | 'timeout';
 type KodeeState = 'climbing' | 'idle' | 'nervous' | 'panicking'
-                | 'faceplant' | 'disappointed' | 'celebrating';
+                | 'facepalm' | 'disappointed' | 'celebrating';
 
 interface AnswerResult {
   questionId: string;
@@ -694,7 +696,7 @@ Timing rules:
 ```
 intro            → 'climbing'
 reading          → 'idle'
-answering        → faceplant active (< FACEPLANT_MS since last wrong guess) ? 'faceplant'
+answering        → facepalm active (< FACEPALM_MS since last wrong guess) ? 'facepalm'
                    : remaining > NERVOUS_AT_MS ? 'idle'
                    : remaining > PANIC_AT_MS   ? 'nervous'
                    : 'panicking'
@@ -712,7 +714,7 @@ match(raw, question):
   n = normalize(raw)
   for p in question.ignorePrefixes (normalized):
       if n starts with p and n.length > p.length: n = n without p; break
-  if n == ""                          → 'empty'   (no faceplant)
+  if n == ""                          → 'empty'   (no facepalm)
   if index has n                      → accepted(answer)
   if n.length < FUZZY_MIN_LENGTH      → 'wrong'   (stops "cp" matching "cd")
   best = key with the highest jaroWinkler(n, key)

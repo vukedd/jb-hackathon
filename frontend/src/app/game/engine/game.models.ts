@@ -10,7 +10,7 @@ export type KodeeState =
   | 'idle'
   | 'nervous'
   | 'panicking'
-  | 'faceplant'
+  | 'facepalm'
   | 'disappointed'
   | 'celebrating';
 
@@ -19,7 +19,7 @@ export const KODEE_STATES: readonly KodeeState[] = [
   'climbing',
   'nervous',
   'panicking',
-  'faceplant',
+  'facepalm',
   'disappointed',
   'celebrating',
 ];

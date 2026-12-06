@@ -41,7 +41,8 @@ export class SyncService {
 
     this.outbox.onFlushed((dates) => dates.forEach((d) => void this.leaderboard.refresh(d)));
 
-    const onOnline = () => void this.syncNow();
+    // Back online: send games played offline right away, without waiting out the retry backoff.
+    const onOnline = () => void this.syncNow(true);
     window.addEventListener('online', onOnline);
     const timer = setInterval(() => void this.syncNow(), SYNC_INTERVAL_MS);
     this.destroyRef.onDestroy(() => {
@@ -52,10 +53,10 @@ export class SyncService {
     void this.syncNow();
   }
 
-  async syncNow(): Promise<void> {
+  async syncNow(ignoreBackoff = false): Promise<void> {
     await this.connectivity.check();
     await this.content.sync();
-    await this.outbox.flush();
+    await this.outbox.flush(ignoreBackoff);
     const date = this.content.chooseSet()?.date ?? this.clock.today();
     await this.leaderboard.refresh(date);
   }

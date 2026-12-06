@@ -28,20 +28,7 @@
         <a class="btn btn-secondary" routerLink="/leaderboard">Leaderboard</a>
       </div>
 
-      <ul class="tiers" aria-label="Answer rarity tiers">
-        @for (tier of tiers(); track tier.key) {
-          <li [style.--accent]="tier.accent">
-            <strong>{{ tier.badge }} {{ tier.label }}</strong>
-            <span>+{{ tier.meters }} km</span>
-          </li>
-        }
-      </ul>
 
-      <ul class="chips">
-        @for (feature of features; track feature) {
-          <li class="chip">{{ feature }}</li>
-        }
-      </ul>
       </div>
 
       @if (devMode) {

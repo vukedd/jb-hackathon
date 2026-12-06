@@ -84,6 +84,13 @@
   }
 }
 
+/* Large screens: a wider results card, so the world map is big enough to read. */
+@media (min-width: 1024px) {
+  .page > .pane > app-summary-view {
+    max-width: 1000px;
+  }
+}
+
 /* Phones, finish screen: a collapsing map header. The map overlays the top of the pane, which
    reserves its full height as padding, so content scrolls 1:1 with the finger while the map shrinks
    (height set from the pane's scroll position in play.page.ts). At FINISH_MAP_MIN it stops shrinking
@@ -107,5 +114,65 @@
     height: var(--finish-map-h);
     min-height: 0;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Phones: the game keeps the original layout (map strip on top, question below), so undo the
+   full-screen overlay from styles.css here. Tablet/desktop keep the overlay. */
+@media (max-width: 639px) {
+  .page {
+    position: static;
+  }
+
+  .page > .side {
+    order: -1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    border-bottom: 1px solid #393B40;
+  }
+
+  .page > .pane {
+    position: static;
+    z-index: auto;
+    display: block;
+    height: auto;
+    padding: 20px 16px 28px;
+    background: none;
+    text-shadow: none;
+    pointer-events: auto;
+  }
+
+  .stack {
+    gap: 18px;
+    margin: 0 auto;
+  }
+}
+
+/* Tablet/desktop. Reading (first seconds of a question): the map dims and blurs, so the question has
+   your full attention. Answering, and while Kodee travels after an accepted answer: the map stays clear and the dark wash
+   fades, so you can watch him move. */
+@media (min-width: 640px) {
+  .page > app-office-map.side {
+    transition: filter 0.6s ease;
+  }
+
+  .page > .pane {
+    transition: background-color 0.6s ease;
+  }
+
+  .page.reading > app-office-map.side {
+    filter: blur(1px) brightness(0.82);
+  }
+
+  .page.map-clear > .pane {
+    background: radial-gradient(ellipse 60% 50% at 50% 80%, rgba(18, 19, 30, 0.45), rgba(18, 19, 30, 0) 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page > app-office-map.side,
+  .page > .pane {
+    transition: none;
   }
 }

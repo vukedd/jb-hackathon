@@ -22,12 +22,12 @@ func TestScore(t *testing.T) {
 		want     Result
 	}{
 		{"timed out", nil, Result{}},
-		{"student", id("clone"), Result{Tier: TierStudent, Meters: 10}},
-		{"intern", id("pull"), Result{Tier: TierIntern, Meters: 25}},
-		{"junior", id("rebase"), Result{Tier: TierJunior, Meters: 50}},
-		{"medior", id("cherrypick"), Result{Tier: TierMedior, Meters: 150}},
-		{"senior", id("bisect"), Result{Tier: TierSenior, Meters: 250}},
-		{"staff", id("reflog"), Result{Tier: TierStaff, Meters: 500}},
+		{"student", id("clone"), Result{Tier: TierStudent, Meters: 100}},
+		{"intern", id("pull"), Result{Tier: TierIntern, Meters: 200}},
+		{"junior", id("rebase"), Result{Tier: TierJunior, Meters: 350}},
+		{"medior", id("cherrypick"), Result{Tier: TierMedior, Meters: 500}},
+		{"senior", id("bisect"), Result{Tier: TierSenior, Meters: 650}},
+		{"staff", id("reflog"), Result{Tier: TierStaff, Meters: 800}},
 		{"jetbrillion", id("rerere"), Result{Tier: TierJetbrillion, Meters: 1000}},
 		{"unknown answer", id("push --force"), Result{Unknown: true}},
 		{"empty answer id", id(""), Result{Unknown: true}},

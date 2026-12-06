@@ -97,6 +97,18 @@ describe('OutboxService (plan §3.8)', () => {
     expect(entry.nextAttemptAt).toBe(clock.wallNow() + 10000);
   });
 
+  it('back online: flush(true) retries right away, even while backing off', async () => {
+    await enqueueQuietly('a');
+    api.postSession.mockImplementation(() => err(0));
+    await outbox.flush();
+    expect((await storage.get('outbox', 'a'))!.nextAttemptAt).toBe(clock.wallNow() + 5000);
+
+    api.postSession.mockImplementation(() => ok(201));
+    await outbox.flush(true);
+    expect(api.postSession).toHaveBeenCalledTimes(2);
+    expect(await storage.keys('outbox')).toEqual([]);
+  });
+
   it('400: moves the entry to deadLetter and never retries it', async () => {
     await enqueueQuietly('a');
     api.postSession.mockImplementation(() => err(400));

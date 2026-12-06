@@ -10,7 +10,7 @@ test('wrong guesses then timeout', async ({ page }) => {
     await page.getByLabel('Your answer').fill(guess);
     await page.keyboard.press('Enter');
     await expect(page.getByRole('alert')).toContainText(`"${guess}" isn't on the list`);
-    await expect(page.locator('app-office-map.side app-kodee')).toHaveAttribute('data-state', 'faceplant');
+    await expect(page.locator('app-office-map.side app-kodee')).toHaveAttribute('data-state', 'facepalm');
   }
   await expect(page.locator('.tried li')).toHaveText(['Visual Studio', 'Eclipse']);
 

@@ -3,32 +3,32 @@
     {
       "key": "student",
       "label": "Student",
-      "meters": 10
+      "meters": 100
     },
     {
       "key": "intern",
       "label": "Intern",
-      "meters": 25
+      "meters": 200
     },
     {
       "key": "junior",
       "label": "Junior",
-      "meters": 50
+      "meters": 350
     },
     {
       "key": "medior",
       "label": "Medior",
-      "meters": 150
+      "meters": 500
     },
     {
       "key": "senior",
       "label": "Senior",
-      "meters": 250
+      "meters": 650
     },
     {
       "key": "staff",
       "label": "Staff",
-      "meters": 500
+      "meters": 800
     },
     {
       "key": "jetbrillion",

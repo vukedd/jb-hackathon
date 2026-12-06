@@ -4,12 +4,12 @@ import "testing"
 
 func TestTiersMatchPlan(t *testing.T) {
 	want := []Tier{
-		{"student", "Student", 10},
-		{"intern", "Intern", 25},
-		{"junior", "Junior", 50},
-		{"medior", "Medior", 150},
-		{"senior", "Senior", 250},
-		{"staff", "Staff", 500},
+		{"student", "Student", 100},
+		{"intern", "Intern", 200},
+		{"junior", "Junior", 350},
+		{"medior", "Medior", 500},
+		{"senior", "Senior", 650},
+		{"staff", "Staff", 800},
 		{"jetbrillion", "One in a JetBrillion", 1000},
 	}
 	got := Tiers()
@@ -25,13 +25,13 @@ func TestTiersMatchPlan(t *testing.T) {
 
 func TestTiersReturnsCopy(t *testing.T) {
 	Tiers()[0].Meters = 9999
-	if Tiers()[0].Meters != 10 {
+	if Tiers()[0].Meters != 100 {
 		t.Fatal("Tiers() exposed the internal table")
 	}
 }
 
 func TestLookupTier(t *testing.T) {
-	if tier, ok := LookupTier(TierMedior); !ok || tier.Meters != 150 {
+	if tier, ok := LookupTier(TierMedior); !ok || tier.Meters != 500 {
 		t.Errorf("LookupTier(medior) = %+v, %v", tier, ok)
 	}
 	if _, ok := LookupTier("principal"); ok {

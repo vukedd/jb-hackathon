@@ -10,7 +10,7 @@ test('full game, email: the real server scores and stores it', async ({ page, re
   await page.goto('/');
   await expect(page.getByRole('link', { name: /Start the trip/ })).toBeVisible();
 
-  // A full game: a "junior" answer (50 km) to every question = 300 km.
+  // A full game: a "junior" answer (350 km) to every question = 2100 km.
   await enterUsername(page, 'e2e_real');
   for (let i = 0; i < 6; i++) {
     const prompt = await waitForAnswering(page);
@@ -21,7 +21,7 @@ test('full game, email: the real server scores and stores it', async ({ page, re
     await page.getByRole('dialog').click();
   }
 
-  await expect(page.locator('.stats dd').first()).toHaveText('300 km');
+  await expect(page.locator('.stats dd').first()).toHaveText('2100 km');
   await page.getByRole('button', { name: /Continue/ }).click();
   await expect(page.getByLabel('Email address')).toBeFocused();
   await page.keyboard.type('e2e-real@example.com');
@@ -38,7 +38,7 @@ test('full game, email: the real server scores and stores it', async ({ page, re
       },
       { timeout: 30_000 },
     )
-    .toBe(300);
+    .toBe(2100);
 
   await page.getByRole('link', { name: 'Leaderboard', exact: true }).click();
   await expect(page.locator('app-leaderboard-table')).toContainText('e2e_real');

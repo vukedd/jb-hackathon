@@ -40,7 +40,7 @@ func newTestService(t *testing.T) (*Service, store.Store) {
 
 func id(s string) *string { return &s }
 
-// validSubmission scores 1000 + 50 + 0 + 0 + 150 + 10 = 1210 m against backend/testdata/content/sets/2026-12-10.yaml.
+// validSubmission scores 1000 + 350 + 0 + 0 + 500 + 100 = 1950 m against backend/testdata/content/sets/2026-12-10.yaml.
 func validSubmission() Submission {
 	return Submission{
 		ID:                 "7b1e4c1e-1f0b-4f7a-9a59-0f4a1a7f1c2d",
@@ -68,18 +68,18 @@ func TestSubmitScoresAndStores(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !created || sess.Distance != 1210 {
-		t.Fatalf("created=%v distance=%d, want true 1210", created, sess.Distance)
+	if !created || sess.Distance != 1950 {
+		t.Fatalf("created=%v distance=%d, want true 1950", created, sess.Distance)
 	}
 
 	stored, err := st.GetSession(ctx, sess.ID)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stored.Distance != 1210 || stored.Device != "dev1hash" || !stored.ReceivedAt.Equal(received) {
+	if stored.Distance != 1950 || stored.Device != "dev1hash" || !stored.ReceivedAt.Equal(received) {
 		t.Errorf("stored = %+v", stored)
 	}
-	wantMeters := []int{1000, 50, 0, 0, 150, 10}
+	wantMeters := []int{1000, 350, 0, 0, 500, 100}
 	wantTier := []string{"jetbrillion", "junior", "", "", "medior", "student"}
 	for i, a := range stored.Answers {
 		tier := ""

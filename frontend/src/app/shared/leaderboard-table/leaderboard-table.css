@@ -8,13 +8,114 @@
   font-size: 13px;
 }
 
+.prize {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #FDB60D;
+}
+
+/* ---------- Podium: 2nd · 1st · 3rd ---------- */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  --tone: #FDB60D;
+  --step: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+
+.place.p1 {
+  --tone: #FDB60D; /* gold */
+  --step: 104px;
+}
+
+.place.p2 {
+  --tone: #C9CCD6; /* silver */
+  --step: 76px;
+}
+
+.place.p3 {
+  --tone: #FC801D; /* bronze */
+  --step: 56px;
+}
+
+.medal {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.place.p1 .medal {
+  font-size: 36px;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.place .name {
+  max-width: 100%;
+  font-weight: 700;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.place.p1 .name {
+  font-size: 16px;
+}
+
+.place .dist {
+  font-size: 12px;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--step);
+  margin-top: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 32%, #2B2D30), #2B2D30 85%);
+  border: 1px solid color-mix(in srgb, var(--tone) 60%, #393B40);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.step .rank {
+  font-size: 30px;
+  color: var(--tone);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.place.p1 .step .rank {
+  font-size: 40px;
+}
+
+/* The current player on the podium: an orange name tag. */
+.place.me .name {
+  padding: 1px 8px;
+  background: #FC801D;
+  border-radius: 3px;
+  color: #1E1F22;
+}
+
+/* ---------- Places 4–5, "… N more", and you ---------- */
 .table {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin: 0;
-  padding: 0;
+  padding: 10px 0 0;
   list-style: none;
+  border-top: 2px solid #393B40;
 }
 
 .row {
@@ -40,6 +141,13 @@
   border-style: dashed;
 }
 
+.more {
+  padding: 2px 12px;
+  font-size: 13px;
+  color: #8C8F97;
+  letter-spacing: 0.04em;
+}
+
 .rank {
   font-family: 'Silkscreen', monospace;
   color: #FDB60D;
@@ -53,4 +161,15 @@
 
 .dist {
   color: #00E5FF;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place.p1 .medal {
+    animation: none;
+  }
 }

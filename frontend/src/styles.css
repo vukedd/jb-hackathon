@@ -33,9 +33,8 @@ button {
 }
 
 /* ---------- Shared page layout: content pane + the office trip map ----------
-   Phone  (<640):  map is a strip on top, content below.
-   Tablet/desktop (>=640): Krillion-style. The map fills the whole page and the
-   content floats over it (title and buttons on Home, the question on Play). */
+   Krillion-style on every screen size: the map fills the whole page and the content
+   floats over it (title and buttons on Home, the question on Play). */
 .page {
   display: flex;
   flex-direction: column;
@@ -43,15 +42,10 @@ button {
   min-height: 0;
 }
 
-.page > .side {
-  order: -1;
-}
-
 .page > .pane {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 16px 28px;
 }
 
 .stack {
@@ -63,66 +57,85 @@ button {
   margin: 0 auto;
 }
 
-@media (min-width: 640px) {
-  .page {
-    position: relative;
-  }
+.page {
+  position: relative;
+}
 
-  /* The map is the background of the whole page (element + class: beats the map's own :host(.side) sizes). */
-  .page > app-office-map.side {
-    position: absolute;
-    inset: 0;
-    width: auto;
-    height: auto;
-    border: 0;
-  }
+/* The map is the background of the whole page (element + class: beats the map's own :host(.side) sizes). */
+.page > app-office-map.side {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+}
 
-  /* The content is an overlay: the map stays visible (and Kodee moves) behind it.
-     A soft dark wash keeps text readable without hiding the map. */
-  .page > .pane {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 84px 28px 32px;
-    background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(18, 19, 30, 0.72), rgba(18, 19, 30, 0.25) 70%, rgba(18, 19, 30, 0) 100%);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    pointer-events: none;
-  }
+/* The content is an overlay: the map stays visible (and Kodee moves) behind it.
+   A soft dark wash keeps text readable without hiding the map. */
+.page > .pane {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 84px 28px 32px;
+  background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(18, 19, 30, 0.72), rgba(18, 19, 30, 0.25) 70%, rgba(18, 19, 30, 0) 100%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
 
-  .page > .pane > * {
-    pointer-events: auto;
-  }
+.page > .pane > * {
+  pointer-events: auto;
+}
 
-  .stack {
-    gap: 22px;
-    margin: auto;
-  }
+.stack {
+  gap: 22px;
+  margin: auto;
+}
 
-  /* A dark card for forms and tables that float over the map (name, leaderboard). */
-  .overlay-card {
-    max-width: 600px;
-    padding: 28px 32px;
-    background: rgba(30, 31, 34, 0.92);
-    border: 1px solid #393B40;
-    border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-    text-shadow: none;
-  }
+/* A dark card for forms and tables that float over the map (name, leaderboard). */
+.overlay-card {
+  max-width: 600px;
+  padding: 28px 32px;
+  background: rgba(30, 31, 34, 0.92);
+  border: 1px solid #393B40;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  text-shadow: none;
+}
 
-  /* Follow-mode HUD of the map: a compact box in the top-left corner, like Krillion's depth gauge. */
-  .page > .side .hud {
-    top: 14px;
-    left: 14px;
-    right: auto;
-    max-width: 380px;
-  }
+/* Follow-mode HUD of the map: a compact box in the top-left corner, like Krillion's depth gauge. */
+.page > .side .hud {
+  top: 14px;
+  left: 14px;
+  right: auto;
+  max-width: 380px;
 }
 
 @media (min-width: 1024px) {
   .page > .pane {
     padding: 84px 56px 40px;
+  }
+}
+
+/* Phones: less padding; the HUD is one short line at the top. */
+@media (max-width: 639px) {
+  .page > .pane {
+    padding: 48px 12px 14px;
+  }
+
+  .stack {
+    gap: 14px;
+  }
+
+  .overlay-card {
+    padding: 20px 16px;
+  }
+
+  .page > .side .hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
   }
 }
 
