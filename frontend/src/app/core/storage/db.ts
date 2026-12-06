@@ -33,6 +33,8 @@ export interface DeadLetterEntry extends OutboxEntry {
 
 export interface DeviceSettingsValue {
   readonly serverUrl: string;
+  /** Where the "scan to play" QR code points. Missing/blank = default (see DeviceSettings.joinLink). */
+  readonly joinUrl?: string;
 }
 
 export interface StoreValues {

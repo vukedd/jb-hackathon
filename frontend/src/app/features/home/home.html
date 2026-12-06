@@ -26,6 +26,7 @@
           <button type="button" class="btn btn-primary" disabled>Setting up…</button>
         }
         <a class="btn btn-secondary" routerLink="/leaderboard">Leaderboard</a>
+        <button type="button" class="btn btn-secondary" (click)="showQr.set(true)">📱 Play on your phone</button>
       </div>
 
 
@@ -49,6 +50,22 @@
       }
     </div>
   </section>
+
+  @if (showQr()) {
+    <!-- "Scan to play": players join from their own phones (the tablet stays free). -->
+    <div class="qr-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-title" (click)="showQr.set(false)">
+      <div class="qr-card" (click)="$event.stopPropagation()">
+        <p class="eyebrow">// scan · play · travel</p>
+        <h2 id="qr-title" class="qr-title">Scan to play on your phone</h2>
+        <app-join-qr />
+        <p class="qr-hint">Open your camera, point it at the code. No app, no sign-up.</p>
+        <div class="qr-actions">
+          <a class="btn btn-secondary" routerLink="/join">Full screen</a>
+          <button type="button" class="btn btn-primary" (click)="showQr.set(false)">Close</button>
+        </div>
+      </div>
+    </div>
+  }
 
   <app-office-map class="side" follow [me]="demoKodee()" [players]="players()" [kodeeState]="demoState()" [travelMs]="travelMs()" />
 </div>

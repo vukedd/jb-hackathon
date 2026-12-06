@@ -109,3 +109,12 @@ small {
   background: transparent;
   border: 1px solid #FF5F57;
 }
+
+.qr-preview {
+  --qr-size: 160px;
+  --qr-link-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}

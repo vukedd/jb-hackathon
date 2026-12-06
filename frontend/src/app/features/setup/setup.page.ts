@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { JoinQr } from '../../shared/join-qr/join-qr';
 import { ApiClient } from '../../core/api/api.client';
 import { DeviceSettings } from '../../core/config/device-settings';
 import { PREFETCH_DAYS } from '../../core/config/game.config';
@@ -13,7 +14,7 @@ import { CLOCK } from '../../game/engine/clock';
 /** Hidden staff screen (plan §3.10). Opened by holding the Home title for 3 s. */
 @Component({
   selector: 'app-setup-page',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, JoinQr],
   templateUrl: './setup.page.html',
   styleUrl: './setup.page.css',
 })
@@ -27,6 +28,7 @@ export class SetupPage {
   private readonly clock = inject(CLOCK);
 
   protected readonly serverUrl = signal(this.settings.serverUrl());
+  protected readonly joinUrl = signal(this.settings.joinUrl());
   protected readonly testResult = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly saved = signal(false);
@@ -37,7 +39,7 @@ export class SetupPage {
 
   protected async save(event: Event): Promise<void> {
     event.preventDefault();
-    await this.settings.save(this.serverUrl());
+    await this.settings.save(this.serverUrl(), this.joinUrl());
     this.saved.set(true);
     await this.syncNow();
   }

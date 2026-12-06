@@ -6,14 +6,16 @@ import { LeaderboardRepository } from '../../core/leaderboard/leaderboard.reposi
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
 import { AppUpdateService } from '../../core/sync/app-update.service';
 import { KODEE_STATES, type KodeeState } from '../../game/engine/game.models';
+import { JoinQr } from '../../shared/join-qr/join-qr';
 import { OfficeMap } from '../../shared/office-map/office-map';
 import { LongPressDirective } from '../../shared/long-press.directive';
 
 @Component({
   selector: 'app-home',
-  imports: [OfficeMap, RouterLink, LongPressDirective],
+  imports: [OfficeMap, RouterLink, LongPressDirective, JoinQr],
   templateUrl: './home.html',
   styleUrl: './home.css',
+  host: { '(document:keydown.escape)': 'showQr.set(false)' },
 })
 export class Home {
   private readonly router = inject(Router);
@@ -22,6 +24,8 @@ export class Home {
   protected readonly sound = inject(SoundEffectsService);
 
   protected readonly questionCount = QUESTIONS_PER_SESSION;
+  /** The "scan to play" QR overlay. */
+  protected readonly showQr = signal(false);
 
   /** Dev-only design controls (ai_agent_instructions §4). Not rendered in production builds. */
   protected readonly devMode = isDevMode();
