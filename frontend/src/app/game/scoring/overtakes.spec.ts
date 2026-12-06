@@ -17,7 +17,7 @@ describe('overtakes', () => {
     expect(overtakes(500, 500, [rival('a', 500)])).toEqual([]);
   });
 
-  it('pass times follow the ladder easing and stay in order', () => {
+  it('pass times follow the climb easing and stay in order', () => {
     const passed = overtakes(0, 1000, [rival('low', 100), rival('mid', 500), rival('high', 900)]);
     const times = passed.map((o) => o.atFraction);
     expect(times[0]).toBeLessThan(times[1]);
