@@ -74,7 +74,7 @@ export class LeaderboardRepository {
     }
   }
 
-  /** Every other player today, not just the top 5 (ladder flags, map pins, overtake sounds). Reads signals. */
+  /** Every other player today, not just the top 5 (map pins, overtake sounds). Reads signals. */
   rivalsFor(date: string, excludeId: string | null = null): { id: string; username: string; meters: number }[] {
     return this.topFor(date, null, PLAYERS_LIMIT)
       .rows.filter((r) => r.id !== excludeId)

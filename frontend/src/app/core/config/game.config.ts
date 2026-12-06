@@ -13,7 +13,7 @@ export const IDLE_RESET_MS = 45000;
 export const PREFETCH_DAYS = 3;
 export const SYNC_INTERVAL_MS = 60000;
 export const LEADERBOARD_SIZE = 5;
-/** How many of today's players the ladder and the office map show (API `limit` maximum). */
+/** How many of today's players the office map shows (API `limit` maximum). */
 export const PLAYERS_LIMIT = 100;
 export const FUZZY_THRESHOLD = 0.88;
 export const FUZZY_MIN_LENGTH = 4;
@@ -37,10 +37,8 @@ export function climbMsFor(meters: number): number {
 }
 /** The result card stays this long after Kodee arrives (time to read the JetBrains Air fact; tap skips). */
 export const CARD_MS = 5800;
-/** Easing of the climb (CSS cubic-bezier). Sounds use the same curve to stay in sync with the ladder. */
+/** Easing of the climb (CSS cubic-bezier). Sounds use the same curve to stay in sync with the climb. */
 export const CLIMB_EASING: readonly [number, number, number, number] = [0.45, 0, 0.2, 1];
-/** Ladder scale: one rung is this many meters. */
-export const METERS_PER_RUNG = 10;
 
 /** Used until the server has sent the real tier table once. */
 export const FALLBACK_TIERS: readonly Tier[] = [

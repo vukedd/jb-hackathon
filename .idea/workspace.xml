@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a545f274-da8f-494f-87d1-8de301fc9f51" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/audio/sound-effects.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/audio/sound-effects.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/config/game.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/config/game.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/leaderboard/leaderboard.repository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/leaderboard/leaderboard.repository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.ts" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.3446786522880796" />
+      <entry key="MS500" value="3.1238686197697922" />
+      <entry key="S2" value="6.639266186424903" />
+      <entry key="S5" value="9.338594555479187" />
+      <entry key="S10" value="10.876300503947787" />
+      <entry key="S30" value="12.211313686911957" />
+      <entry key="S60" value="12.594365290137688" />
+      <entry key="M2" value="12.794260736240775" />
+      <entry key="M5" value="12.916989925154676" />
+      <entry key="M10" value="12.958374789673272" />
+      <entry key="M15" value="12.972223071691863" />
+      <entry key="M30" value="12.98609812098492" />
+      <entry key="H1" value="12.993045702868056" />
+      <entry key="H2" value="12.996522011538739" />
+      <entry key="H4" value="12.998260795734366" />
+      <entry key="D1" value="12.99971010344567" />
+      <entry key="W1" value="12.999958585491926" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1016572210533069" />
+      <entry key="MS500" value="2.9272460191176015" />
+      <entry key="S2" value="6.512760223918344" />
+      <entry key="S5" value="9.248168845286513" />
+      <entry key="S10" value="10.817162797371674" />
+      <entry key="S30" value="12.18721063866333" />
+      <entry key="S60" value="12.581658220418984" />
+      <entry key="M2" value="12.7877341041501" />
+      <entry key="M5" value="12.914336493361521" />
+      <entry key="M10" value="12.957040838530322" />
+      <entry key="M15" value="12.97133215519936" />
+      <entry key="M30" value="12.985651852890244" />
+      <entry key="H1" value="12.99282236598596" />
+      <entry key="H2" value="12.996410292342345" />
+      <entry key="H4" value="12.998204923441495" />
+      <entry key="D1" value="12.999700789633213" />
+      <entry key="W1" value="12.999957254904091" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3N4ZntipzU60mbBWtvEOhsBV9XL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "fix/logo-colors",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/home/vukasin/jb-hackathon",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a545f274-da8f-494f-87d1-8de301fc9f51" name="Changes" comment="" />
+      <created>1796508469468</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796508469468</updated>
+      <workItem from="1796508471059" duration="10383000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

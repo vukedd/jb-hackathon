@@ -1,6 +1,6 @@
 import { CLIMB_EASING } from '../../core/config/game.config';
 
-/** Another player's run, shown on the ladder and overtaken during a climb. */
+/** Another player's run, shown on the office map and overtaken during a climb. */
 export interface Rival {
   readonly id: string;
   readonly username: string;
@@ -19,7 +19,7 @@ function bezier(t: number, p1: number, p2: number): number {
 }
 
 /**
- * Inverse of the climb easing: the fraction of the animation time at which the ladder has
+ * Inverse of the climb easing: the fraction of the animation time at which the climb has
  * covered `progress` (0–1) of the distance. Sampled, which is plenty for sound timing.
  */
 export function climbTimeFraction(progress: number, easing = CLIMB_EASING): number {
