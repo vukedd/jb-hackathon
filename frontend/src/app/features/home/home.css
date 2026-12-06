@@ -10,12 +10,17 @@
   font-size: clamp(30px, 9vw, 64px);
   line-height: 1.05;
   letter-spacing: 0.02em;
-  /* IntelliJ IDEA logo colours: blue → purple → pink-red → orange. */
-  background: linear-gradient(90deg, #087CFA 0%, #6B57FF 35%, #FE2857 68%, #FC801D 100%);
   text-shadow: none; /* a shadow would show through the transparent gradient letters and dull them */
+  white-space: nowrap;
+  width: fit-content; /* the gradient spans the word, not the whole row */
+  /* JetBrains brand colours: black letters with an orange → yellow → pink outline.
+     The transparent stroke lets the text-clipped gradient show through; the black fill covers its
+     inner half, so the outer half is the outline. */
+  color: #000000;
+  background-image: linear-gradient(90deg, #FC801D 0%, #FDB60D 50%, #FF318C 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-stroke: 0.09em transparent;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;

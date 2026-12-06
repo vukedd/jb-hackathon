@@ -117,7 +117,7 @@ The one up-to-date list (updated 2026-12-06). Board details per task: `frontend/
 | 2 | **Blocklist false positives:** substring matching blocks real names: `shit` → *Kshitij*, `peder` → *Peder*, `admin` → *badminton*, `picka` → *Pickard*. Needs word-boundary rules or an allowlist (same change on both sides), plus the names added to `TestSharedBlocklist`. | Backend + Frontend |
 | 3 | **Test players on Render:** ~170 `load_*` / `crowd_*` runs from the load tests on 2026-12-06. Delete them (or use the admin hide) before real players play. | Backend |
 | 4 | **No `.gitattributes`:** Windows checks out CRLF, so local `gofmt -l` flags every Go file (CI on Linux is fine). Add `*.go text eol=lf` (or `* text=auto eol=lf`). | Anyone |
-| 5 | **Unused ladder code** (`frontend/src/app/shared/ladder/**`): delete it. | Frontend |
+| 5 | ~~Unused ladder code~~ **Done 2026-12-06** (PR #12): `shared/ladder/**` deleted. | Frontend |
 | 6 | **Leaderboard page on desktop:** the card is slightly cut off at the bottom (scrolls). | Frontend |
 
 ### Needs a decision
@@ -127,7 +127,7 @@ The one up-to-date list (updated 2026-12-06). Board details per task: `frontend/
 | 7 | **Prizes and cheating:** the API is open (no device key since PR #7) and the app downloads every answer with its level, so a perfect 6000 km run can be faked with a script. Acceptable, or staff confirm winners at the booth / limit submissions? | Product |
 | 8 | **https for players' phones:** offline mode (service worker) needs https. Render gives https: is the Render address the one used at the fair (QR code)? | Product + Backend |
 | 9 | **Fair dates unknown.** All 8 placeholder days (2026-12-05 … 12) serve the same 6 questions. Needed: the real dates (`FIRST_DATE`/`LAST_DATE` in `build-fixtures.mjs`) and a different set per fair day. | Content |
-| 10 | **Questions below 30 answers** (the validator warns): big-o 15, math-constants 20, data-structures 25, ml-models 25. | Content |
+| 10 | ~~Questions below 30 answers~~ **Done 2026-12-06** (PR #11): every question now has 42–77 answers (products 57, data structures 67, git 77, math 52, big-O 42, ML 76); the validator shows 0 warnings. Every answer has a fun fact for the result card. | Content |
 | 11 | **Instagram / careers links on shared booth tablets** open outside the game: show a QR code there instead? | Product |
 | 12 | **Email consent text** for the real fair (legal wording). | Product |
 | 13 | **Mute toggle:** reset for each new player (kiosk) or move to the setup screen? | Product |

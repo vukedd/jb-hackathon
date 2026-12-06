@@ -8,26 +8,37 @@ questions:
     prompt: "Name a JetBrains product (IDE, tool or language)"
     tip: "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings."
     answers:
-      - { text: "IntelliJ IDEA", tier: "student", aliases: ["IntelliJ", "IDEA"], fact: "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform." }
+      - { text: "IntelliJ IDEA", tier: "student", aliases: ["IntelliJ", "IDEA", "IntelliJ IDEA Ultimate", "IntelliJ IDEA Community"], fact: "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform." }
       - { text: "Kotlin", tier: "student", fact: "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island." }
-      - { text: "PyCharm", tier: "intern", fact: "PyCharm is one of the most popular Python IDEs and has a free edition." }
+      - { text: "PyCharm", tier: "intern", aliases: ["PyCharm Community", "PyCharm Professional"], fact: "PyCharm is one of the most popular Python IDEs and has a free edition." }
       - { text: "WebStorm", tier: "intern", fact: "Since 2024, WebStorm has been free for non-commercial use." }
       - { text: "Android Studio", tier: "intern", fact: "Android Studio is Google's IDE, built on the IntelliJ Platform." }
+      - { text: "ReSharper", tier: "intern", fact: "ReSharper, the JetBrains extension for .NET in Visual Studio, came out in 2004." }
       - { text: "Rider", tier: "junior", fact: "Rider puts ReSharper's .NET engine inside the IntelliJ Platform." }
       - { text: "GoLand", tier: "junior", fact: "GoLand's early-access codename was Gogland." }
       - { text: "PhpStorm", tier: "junior", fact: "PhpStorm includes everything WebStorm does, plus PHP." }
       - { text: "CLion", tier: "junior", fact: "CLion is the JetBrains IDE for C and C++, with CMake support built in." }
       - { text: "Toolbox App", tier: "junior", aliases: ["Toolbox"], fact: "The Toolbox App installs and updates all your JetBrains IDEs from one place." }
+      - { text: "JetBrains Mono", tier: "junior", fact: "JetBrains Mono is a free, open-source font made for reading code, with ligatures." }
+      - { text: "JetBrains AI Assistant", tier: "junior", aliases: ["AI Assistant"], fact: "JetBrains AI Assistant brings completion, chat and refactoring help into the IDE." }
       - { text: "DataGrip", tier: "medior", fact: "DataGrip is the JetBrains IDE for databases and SQL." }
       - { text: "RubyMine", tier: "medior", fact: "RubyMine is the JetBrains IDE for Ruby and Rails." }
       - { text: "RustRover", tier: "medior", fact: "RustRover, the JetBrains IDE for Rust, was announced in 2023." }
       - { text: "YouTrack", tier: "medior", fact: "YouTrack is JetBrains' issue tracker and project management tool." }
       - { text: "TeamCity", tier: "medior", fact: "TeamCity is JetBrains' CI/CD server." }
+      - { text: "dotPeek", tier: "medior", fact: "dotPeek is a free .NET decompiler: it turns compiled assemblies back into C#." }
+      - { text: "IdeaVim", tier: "medior", fact: "IdeaVim brings Vim modes and keybindings to every JetBrains IDE." }
+      - { text: "JetBrains Academy", tier: "medior", aliases: ["Hyperskill"], fact: "JetBrains Academy teaches programming through hands-on projects." }
       - { text: "Qodana", tier: "senior", fact: "Qodana runs the JetBrains IDE inspections in your CI pipeline." }
-      - { text: "Space", tier: "senior" }
+      - { text: "Space", tier: "senior", fact: "Space was JetBrains' all-in-one platform for teams: Git hosting, CI, chats and docs." }
       - { text: "Code With Me", tier: "senior", fact: "Code With Me lets you pair-program inside the IDE in real time." }
       - { text: "Gateway", tier: "senior", fact: "JetBrains Gateway connects your IDE to a remote machine for remote development." }
-      - { text: "Compose Multiplatform", tier: "senior", fact: "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web." }
+      - { text: "Compose Multiplatform", tier: "senior", aliases: ["Compose for Desktop"], fact: "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web." }
+      - { text: "dotTrace", tier: "senior", fact: "dotTrace is the JetBrains performance profiler for .NET." }
+      - { text: "dotMemory", tier: "senior", fact: "dotMemory is the JetBrains memory profiler for .NET: it helps you find leaks." }
+      - { text: "dotCover", tier: "senior", fact: "dotCover measures code coverage for .NET unit tests." }
+      - { text: "Hub", tier: "senior", fact: "Hub handles users and single sign-on for JetBrains team tools like YouTrack." }
+      - { text: "Kotlin Notebook", tier: "senior", fact: "Kotlin Notebook runs Jupyter-style notebooks in Kotlin, right inside IntelliJ IDEA." }
       - { text: "Fleet", tier: "staff", fact: "Fleet was discontinued, and JetBrains Air was built on its foundations." }
       - { text: "Junie", tier: "staff", fact: "Junie is JetBrains' AI coding agent." }
       - { text: "Writerside", tier: "staff", fact: "Writerside is JetBrains' tool for writing documentation." }
@@ -35,12 +46,25 @@ questions:
       - { text: "Ktor", tier: "staff", fact: "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains." }
       - { text: "Aqua", tier: "staff", fact: "Aqua was the JetBrains IDE for test automation." }
       - { text: "Kotlin Multiplatform", tier: "staff", aliases: ["KMP"], fact: "Kotlin Multiplatform shares business logic between Android, iOS and more." }
+      - { text: "Upsource", tier: "staff", fact: "Upsource was the JetBrains code review tool; it has since been discontinued." }
+      - { text: "Projector", tier: "staff", fact: "Projector ran a JetBrains IDE on a server and showed it in your browser." }
+      - { text: "Amper", tier: "staff", fact: "Amper is an experimental JetBrains build tool with short, declarative project files." }
+      - { text: "Kover", tier: "staff", fact: "Kover measures code coverage for Kotlin projects." }
+      - { text: "Dokka", tier: "staff", fact: "Dokka is the documentation engine for Kotlin, what Javadoc is for Java." }
+      - { text: "PyCharm Edu", tier: "staff", aliases: ["IntelliJ IDEA Edu", "EduTools"], fact: "PyCharm Edu turned the IDE into an interactive course for learning Python." }
       - { text: "MPS", tier: "jetbrillion", aliases: ["Meta Programming System"], fact: "MPS lets you design your own languages with a projectional editor." }
       - { text: "Datalore", tier: "jetbrillion", fact: "Datalore is JetBrains' collaborative data science notebook platform." }
       - { text: "Grazie", tier: "jetbrillion", fact: "Grazie checks grammar and spelling in your IDE, even in code comments." }
       - { text: "JetBrains Air", tier: "jetbrillion", aliases: ["Air"], fact: "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋" }
       - { text: "AppCode", tier: "jetbrillion", fact: "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023." }
       - { text: "Exposed", tier: "jetbrillion", fact: "Exposed is the Kotlin SQL library from JetBrains." }
+      - { text: "Mellum", tier: "jetbrillion", fact: "Mellum is the JetBrains language model built just for code completion." }
+      - { text: "Koog", tier: "jetbrillion", fact: "Koog is the JetBrains framework for building AI agents in Kotlin." }
+      - { text: "CodeCanvas", tier: "jetbrillion", fact: "CodeCanvas is the JetBrains platform for cloud development environments." }
+      - { text: "Ring UI", tier: "jetbrillion", fact: "Ring UI is the open-source React component library behind JetBrains web tools." }
+      - { text: "dotUltimate", tier: "jetbrillion", fact: "dotUltimate bundles ReSharper, Rider and the .NET profilers in one license." }
+      - { text: "ReSharper C++", tier: "jetbrillion", fact: "ReSharper C++ brings ReSharper's navigation and refactorings to C++ in Visual Studio." }
+      - { text: "Big Data Tools", tier: "jetbrillion", fact: "Big Data Tools lets you work with Spark, Kafka and cloud storage from the IDE." }
   - id: "data-structures"
     category: "CS"
     prompt: "Name a data structure"
@@ -52,25 +76,67 @@ questions:
       - { text: "Queue", tier: "student", fact: "Breadth-first search uses a queue to visit a graph level by level." }
       - { text: "Hash map", tier: "intern", aliases: ["hash table", "dictionary", "map"], fact: "Kotlin's mutableMapOf() keeps insertion order: it's a LinkedHashMap." }
       - { text: "Set", tier: "intern", aliases: ["hash set"], fact: "Kotlin's setOf() keeps insertion order too: it's a LinkedHashSet." }
+      - { text: "Tuple", tier: "intern", fact: "A tuple is a fixed-size group of values; in Python, tuples are immutable." }
+      - { text: "Struct", tier: "intern", aliases: ["record"], fact: "A struct groups named fields; in C they sit in memory in declaration order, plus padding." }
       - { text: "Tree", tier: "junior", aliases: ["binary tree"], fact: "Your file system is a tree: folders are nodes, files are leaves." }
       - { text: "Graph", tier: "junior", fact: "Dijkstra's algorithm finds shortest paths in graphs with non-negative edge weights." }
-      - { text: "Heap", tier: "junior", aliases: ["priority queue"], fact: "A binary heap gives you the minimum in O(1) and inserts in O(log n)." }
+      - { text: "Heap", tier: "junior", aliases: ["priority queue", "binary heap", "min heap", "max heap"], fact: "A binary heap gives you the minimum in O(1) and inserts in O(log n)." }
+      - { text: "Dynamic array", tier: "junior", aliases: ["vector"], fact: "A dynamic array grows by a constant factor when full, so appends are amortized O(1)." }
+      - { text: "Matrix", tier: "junior", aliases: ["2D array", "multidimensional array"], fact: "A 2D array is usually stored row by row, so looping in that order is much faster thanks to the cache." }
       - { text: "Trie", tier: "medior", aliases: ["prefix tree"], fact: "Tries power autocomplete: words with the same prefix share a path." }
       - { text: "Deque", tier: "medior", fact: "A deque adds and removes at both ends in O(1); Kotlin has ArrayDeque." }
       - { text: "Binary search tree", tier: "medior", aliases: ["BST"], fact: "Without balancing, a binary search tree can turn into a linked list." }
+      - { text: "Doubly linked list", tier: "medior", fact: "Each node of a doubly linked list points both ways, so removing a known node is O(1)." }
+      - { text: "Circular buffer", tier: "medior", aliases: ["ring buffer", "circular queue"], fact: "A ring buffer reuses fixed memory: when it reaches the end it wraps around to the start." }
+      - { text: "Adjacency list", tier: "medior", fact: "Adjacency lists store only the edges that exist, ideal for sparse graphs." }
+      - { text: "Adjacency matrix", tier: "medior", fact: "An adjacency matrix answers \"is there an edge?\" in O(1) but needs V² memory." }
+      - { text: "Bit array", tier: "medior", aliases: ["bitset", "bitmap", "bit vector"], fact: "A bit array stores one boolean per bit: 8× smaller than an array of bytes." }
       - { text: "Red-black tree", tier: "senior", fact: "Java's TreeMap is a red-black tree." }
       - { text: "AVL tree", tier: "senior", fact: "AVL trees (1962) were the first self-balancing binary search trees." }
       - { text: "B-tree", tier: "senior", fact: "Most database indexes are B-trees or B+ trees." }
       - { text: "Disjoint set", tier: "senior", aliases: ["union find", "DSU"], fact: "Union-find is the heart of Kruskal's minimum spanning tree algorithm." }
+      - { text: "B+ tree", tier: "senior", fact: "In a B+ tree all data sits in leaves linked in order, so a range scan just walks along the leaves." }
+      - { text: "Splay tree", tier: "senior", fact: "A splay tree moves every node you access to the root, so frequently used keys get fast." }
+      - { text: "Interval tree", tier: "senior", fact: "An interval tree finds every interval that overlaps a point, like clashing calendar events." }
+      - { text: "LRU cache", tier: "senior", fact: "An LRU cache is a hash map plus a doubly linked list: O(1) get and put." }
+      - { text: "Multiset", tier: "senior", aliases: ["bag"], fact: "A multiset is a set that remembers how many times each element appears." }
+      - { text: "Sorted set", tier: "senior", aliases: ["tree set", "TreeMap", "sorted map"], fact: "A sorted set keeps its elements in order, so \"smallest element ≥ x\" takes O(log n)." }
       - { text: "Bloom filter", tier: "staff", fact: "A Bloom filter can answer \"maybe\" but never gives a false negative." }
       - { text: "Skip list", tier: "staff", fact: "Redis uses skip lists for its sorted sets." }
       - { text: "Segment tree", tier: "staff", fact: "Segment trees answer range queries like \"sum of a[i..j]\" in O(log n)." }
       - { text: "Fenwick tree", tier: "staff", aliases: ["binary indexed tree", "BIT"], fact: "A Fenwick tree does prefix sums in O(log n) using a single array." }
+      - { text: "Suffix array", tier: "staff", fact: "A suffix array lists all suffixes of a string in sorted order; it powers fast text search." }
+      - { text: "Suffix tree", tier: "staff", fact: "A suffix tree can be built in linear time with Ukkonen's algorithm." }
+      - { text: "Sparse table", tier: "staff", fact: "A sparse table answers range-minimum queries in O(1) after O(n log n) preprocessing." }
+      - { text: "K-d tree", tier: "staff", fact: "A k-d tree splits space on one coordinate at a time; it speeds up nearest-neighbour search." }
+      - { text: "Quadtree", tier: "staff", fact: "A quadtree splits 2D space into four squares, again and again; maps and games use them." }
+      - { text: "Octree", tier: "staff", fact: "An octree is the 3D quadtree: each cube splits into eight." }
+      - { text: "R-tree", tier: "staff", fact: "R-trees index rectangles; spatial databases use them to answer \"what is near here?\"" }
+      - { text: "Merkle tree", tier: "staff", aliases: ["hash tree"], fact: "Git and Bitcoin both rely on Merkle-style trees of hashes." }
+      - { text: "Binomial heap", tier: "staff", fact: "Merging two binomial heaps works just like adding two binary numbers." }
+      - { text: "Radix tree", tier: "staff", aliases: ["Patricia trie", "compressed trie"], fact: "A radix tree is a trie that merges chains of single children; IP routing tables use them." }
       - { text: "Rope", tier: "jetbrillion", fact: "Text editors use ropes to edit huge strings without copying them." }
       - { text: "Van Emde Boas tree", tier: "jetbrillion", aliases: ["vEB tree"], fact: "A van Emde Boas tree finds the next key in O(log log U) time." }
       - { text: "Treap", tier: "jetbrillion", fact: "A treap is a search tree by key and a heap by random priority at the same time." }
       - { text: "Finger tree", tier: "jetbrillion", fact: "Haskell's Data.Sequence is built on finger trees." }
       - { text: "HyperLogLog", tier: "jetbrillion", fact: "HyperLogLog counts billions of distinct items using only kilobytes of memory." }
+      - { text: "Fibonacci heap", tier: "jetbrillion", fact: "Fibonacci heaps make Dijkstra's algorithm O(E + V log V)." }
+      - { text: "Count-min sketch", tier: "jetbrillion", fact: "A count-min sketch estimates how often items appear in a stream, using tiny memory." }
+      - { text: "Pairing heap", tier: "jetbrillion", fact: "Pairing heaps are simple and very fast in practice, yet their exact bounds are still an open problem." }
+      - { text: "Cuckoo hash table", tier: "jetbrillion", aliases: ["cuckoo hashing"], fact: "Cuckoo hashing kicks an existing key out to its other slot, like a cuckoo chick; lookups are worst-case O(1)." }
+      - { text: "Cuckoo filter", tier: "jetbrillion", fact: "A cuckoo filter works like a Bloom filter, but it also lets you delete items." }
+      - { text: "Wavelet tree", tier: "jetbrillion", fact: "A wavelet tree answers \"how often does x appear before position i?\" in O(log σ)." }
+      - { text: "Cartesian tree", tier: "jetbrillion", fact: "A Cartesian tree is a heap by value and a binary search tree by position, at the same time." }
+      - { text: "Link-cut tree", tier: "jetbrillion", fact: "Link-cut trees, by Sleator and Tarjan, keep a changing forest queryable in O(log n) amortized." }
+      - { text: "Scapegoat tree", tier: "jetbrillion", fact: "A scapegoat tree stores no balance info: it rebuilds a whole subtree when one gets lopsided." }
+      - { text: "Leftist heap", tier: "jetbrillion", fact: "A leftist heap keeps its right spine short, so two heaps merge in O(log n)." }
+      - { text: "Suffix automaton", tier: "jetbrillion", fact: "A suffix automaton recognises every substring of a string with at most 2n states." }
+      - { text: "Hash array mapped trie", tier: "jetbrillion", aliases: ["HAMT"], fact: "Hash array mapped tries power the immutable maps in Clojure and Scala." }
+      - { text: "XOR linked list", tier: "jetbrillion", fact: "An XOR linked list stores prev XOR next in one field, saving a pointer per node." }
+      - { text: "Gap buffer", tier: "jetbrillion", fact: "A gap buffer keeps an empty gap at the cursor so typing is cheap; Emacs stores text this way." }
+      - { text: "Piece table", tier: "jetbrillion", fact: "VS Code stores open files in a piece tree, a balanced-tree take on the piece table." }
+      - { text: "LSM tree", tier: "jetbrillion", aliases: ["log-structured merge tree"], fact: "LSM trees turn random writes into sequential ones; RocksDB and Cassandra use them." }
+      - { text: "Zipper", tier: "jetbrillion", fact: "A zipper is a functional \"cursor\" into an immutable structure, popular in Haskell." }
   - id: "git-commands"
     category: "CS"
     prompt: "Name a Git command"
@@ -87,34 +153,73 @@ questions:
       - { text: "log", tier: "intern", fact: "git log --oneline --graph draws your branch history in the terminal." }
       - { text: "diff", tier: "intern", fact: "git diff --staged shows what will go into the next commit." }
       - { text: "branch", tier: "intern", fact: "A Git branch is just a tiny file that holds one commit hash." }
+      - { text: "config", tier: "intern", fact: "git config --global alias.co checkout creates your own shortcut commands." }
+      - { text: "rm", tier: "intern", fact: "git rm --cached stops tracking a file but keeps it on disk." }
+      - { text: "mv", tier: "intern", fact: "Git does not store renames; it detects them later by comparing file contents." }
       - { text: "merge", tier: "junior", fact: "git merge --no-ff always creates a merge commit, even when a fast-forward is possible." }
       - { text: "checkout", tier: "junior", fact: "git checkout did so much that Git 2.23 split it into git switch and git restore." }
       - { text: "switch", tier: "junior", fact: "git switch -c creates a new branch and switches to it in one step." }
       - { text: "fetch", tier: "junior", fact: "git fetch downloads new commits without touching your working files." }
       - { text: "remote", tier: "junior", fact: "\"origin\" is just the default name for the remote you cloned from." }
+      - { text: "clean", tier: "junior", fact: "git clean -n shows which untracked files would be deleted, before you really do it." }
+      - { text: "help", tier: "junior", fact: "git help everyday lists the handful of commands you need for daily work." }
       - { text: "rebase", tier: "medior", fact: "git rebase -i lets you reorder, squash and edit commits before you share them." }
       - { text: "stash", tier: "medior", fact: "git stash -u stashes untracked files too." }
       - { text: "cherry-pick", tier: "medior", fact: "git cherry-pick copies a single commit onto your current branch." }
       - { text: "reset", tier: "medior", fact: "git reset --soft HEAD~1 undoes the last commit but keeps its changes staged." }
       - { text: "tag", tier: "medior", fact: "Annotated tags (git tag -a) also store an author, a date and a message." }
       - { text: "restore", tier: "medior", fact: "git restore arrived in Git 2.23 for throwing away changes to files." }
+      - { text: "apply", tier: "medior", fact: "git apply applies a patch file to your working tree without making a commit." }
+      - { text: "describe", tier: "medior", fact: "git describe names a commit after the nearest tag, like v1.2-5-gabc1234." }
+      - { text: "grep", tier: "medior", fact: "git grep searches only tracked files, so it skips build output and dependencies." }
       - { text: "bisect", tier: "senior", fact: "git bisect binary-searches your history to find the commit that broke something." }
       - { text: "reflog", tier: "senior", fact: "The reflog remembers where HEAD has been, so \"lost\" commits can usually be found again." }
       - { text: "revert", tier: "senior", fact: "git revert undoes a commit by adding a new one, so history is not rewritten." }
       - { text: "blame", tier: "senior", fact: "git blame -w ignores whitespace changes when finding who last changed a line." }
       - { text: "show", tier: "senior", fact: "git show <commit>:<path> prints a file exactly as it was in any commit." }
+      - { text: "format-patch", tier: "senior", fact: "git format-patch turns commits into email-ready patch files." }
+      - { text: "am", tier: "senior", fact: "git am turns emailed patches into commits; \"am\" stands for apply mailbox." }
+      - { text: "archive", tier: "senior", fact: "git archive exports a snapshot as a zip or tar file, without the .git folder." }
+      - { text: "mergetool", tier: "senior", fact: "git mergetool opens a graphical merge tool, such as a JetBrains IDE, for every conflict." }
+      - { text: "difftool", tier: "senior", fact: "git difftool shows a diff in a graphical tool instead of the terminal." }
+      - { text: "gui", tier: "senior", fact: "git gui is a small graphical client that ships with Git itself." }
       - { text: "worktree", tier: "staff", fact: "git worktree lets you check out several branches at once, each in its own folder." }
       - { text: "submodule", tier: "staff", fact: "A submodule pins another repository at one exact commit inside yours." }
       - { text: "sparse-checkout", tier: "staff", fact: "git sparse-checkout checks out only part of a huge monorepo." }
       - { text: "gc", tier: "staff", fact: "git gc packs loose objects and tidies up; Git also runs it on its own now and then." }
       - { text: "filter-branch", tier: "staff", fact: "Git's own docs now recommend git filter-repo instead of filter-branch." }
       - { text: "shortlog", tier: "staff", fact: "git shortlog -sn ranks contributors by their number of commits." }
+      - { text: "cat-file", tier: "staff", fact: "git cat-file -p prints any Git object: a commit, tree, blob or tag." }
+      - { text: "ls-files", tier: "staff", fact: "git ls-files lists every file Git is tracking." }
+      - { text: "rev-parse", tier: "staff", fact: "git rev-parse HEAD prints the full hash of the current commit." }
+      - { text: "rev-list", tier: "staff", fact: "git rev-list lists commit hashes; scripts use it where humans use git log." }
+      - { text: "merge-base", tier: "staff", fact: "git merge-base finds the common ancestor a merge starts from." }
+      - { text: "prune", tier: "staff", fact: "git prune deletes objects that no branch, tag or commit can reach any more." }
+      - { text: "maintenance", tier: "staff", fact: "git maintenance start schedules background cleanups for your repository." }
+      - { text: "ls-remote", tier: "staff", fact: "git ls-remote lists the branches and tags of a remote without cloning it." }
+      - { text: "request-pull", tier: "staff", fact: "git request-pull writes a pull request as plain text; it is older than GitHub." }
       - { text: "rerere", tier: "jetbrillion", aliases: ["reuse recorded resolution"], fact: "rerere = \"reuse recorded resolution\": Git remembers how you solved a conflict and repeats it." }
       - { text: "fsck", tier: "jetbrillion", fact: "git fsck checks the integrity of every object in the repository." }
       - { text: "range-diff", tier: "jetbrillion", fact: "git range-diff compares two versions of a patch series, e.g. before and after a rebase." }
       - { text: "notes", tier: "jetbrillion", fact: "git notes attach extra information to commits without changing their hashes." }
       - { text: "replace", tier: "jetbrillion", fact: "git replace makes Git treat one object as another, without rewriting history." }
       - { text: "bundle", tier: "jetbrillion", fact: "git bundle packs a repository into a single file you can carry offline." }
+      - { text: "hash-object", tier: "jetbrillion", fact: "git hash-object shows the exact hash Git would give a file." }
+      - { text: "update-ref", tier: "jetbrillion", fact: "git update-ref moves a branch pointer directly, the low-level way." }
+      - { text: "for-each-ref", tier: "jetbrillion", fact: "git for-each-ref lists branches and tags in any format you like, handy for scripts." }
+      - { text: "ls-tree", tier: "jetbrillion", fact: "git ls-tree shows the files and folders stored in a commit's tree." }
+      - { text: "commit-tree", tier: "jetbrillion", fact: "git commit-tree makes a commit by hand from a tree, without touching any branch." }
+      - { text: "write-tree", tier: "jetbrillion", fact: "git write-tree saves the staging area as a tree object." }
+      - { text: "symbolic-ref", tier: "jetbrillion", fact: "HEAD is usually a symbolic ref: it points to a branch, not straight at a commit." }
+      - { text: "interpret-trailers", tier: "jetbrillion", fact: "git interpret-trailers adds lines like \"Co-authored-by:\" to commit messages." }
+      - { text: "send-email", tier: "jetbrillion", fact: "The Linux kernel is still developed by sending patches to mailing lists with git send-email." }
+      - { text: "instaweb", tier: "jetbrillion", fact: "git instaweb starts a web server so you can browse the repository in your browser." }
+      - { text: "fast-import", tier: "jetbrillion", fact: "git fast-import is how migration tools move whole repositories into Git at high speed." }
+      - { text: "repack", tier: "jetbrillion", fact: "git repack packs loose objects into packfiles with delta compression." }
+      - { text: "count-objects", tier: "jetbrillion", fact: "git count-objects -vH shows how much disk space your repository uses." }
+      - { text: "name-rev", tier: "jetbrillion", fact: "git name-rev gives a commit a readable name like main~3." }
+      - { text: "svn", tier: "jetbrillion", fact: "git svn lets you use Git locally while the rest of the team stays on Subversion." }
+      - { text: "scalar", tier: "jetbrillion", fact: "Scalar, from Microsoft, tunes Git for huge repositories; it became part of Git in 2.38." }
   - id: "math-constants"
     category: "Maths"
     prompt: "Name a famous mathematical constant or number"
@@ -122,44 +227,103 @@ questions:
     answers:
       - { text: "Pi", tier: "student", fact: "Pi Day is 14 March (3/14), which is also Einstein's birthday." }
       - { text: "e", tier: "student", aliases: ["Euler's number"], fact: "e ≈ 2.71828 is the base of the natural logarithm." }
+      - { text: "Zero", tier: "student", aliases: ["0"], fact: "Brahmagupta wrote down rules for zero as a number in its own right in 628 AD." }
+      - { text: "Infinity", tier: "student", aliases: ["inf"], fact: "Infinity is not a real number, and Cantor showed that some infinities are bigger than others." }
       - { text: "Golden ratio", tier: "intern", aliases: ["phi"], fact: "Ratios of consecutive Fibonacci numbers approach the golden ratio, ≈ 1.618." }
-      - { text: "Square root of 2", tier: "intern", aliases: ["sqrt 2", "root 2"], fact: "√2 was probably the first number proven to be irrational." }
+      - { text: "Square root of 2", tier: "intern", aliases: ["sqrt 2", "root 2", "Pythagoras' constant"], fact: "√2 was probably the first number proven to be irrational." }
       - { text: "i", tier: "intern", aliases: ["imaginary unit"], fact: "Euler's identity links e, i, π, 1 and 0: e^(iπ) + 1 = 0." }
+      - { text: "Googol", tier: "intern", fact: "A googol is 10^100; the name Google comes from a misspelling of it." }
+      - { text: "Tau", tier: "intern", aliases: ["2pi"], fact: "τ = 2π ≈ 6.283, the number of radians in a full circle." }
       - { text: "Euler–Mascheroni constant", tier: "junior", aliases: ["gamma", "Euler Mascheroni"], fact: "Nobody knows yet whether the Euler–Mascheroni constant γ ≈ 0.5772 is irrational." }
+      - { text: "Googolplex", tier: "junior", fact: "A googolplex is 10^googol: even one digit per atom in the universe could not write it out." }
+      - { text: "Square root of 3", tier: "junior", aliases: ["sqrt 3", "root 3", "Theodorus' constant"], fact: "√3 ≈ 1.732 is the height of an equilateral triangle with side 2." }
+      - { text: "Natural logarithm of 2", tier: "junior", aliases: ["ln 2", "log 2"], fact: "ln 2 ≈ 0.693 is behind the rule of 70: growing r% a year doubles in about 70/r years." }
+      - { text: "Aleph-null", tier: "junior", aliases: ["aleph zero", "aleph 0", "aleph naught"], fact: "ℵ₀ is the size of the natural numbers: the smallest infinity." }
       - { text: "Apéry's constant", tier: "medior", aliases: ["zeta 3"], fact: "Apéry proved in 1978 that ζ(3) ≈ 1.202 is irrational." }
       - { text: "Feigenbaum constant", tier: "medior", fact: "Feigenbaum's constant ≈ 4.669 shows up in period doubling on the way to chaos." }
       - { text: "Avogadro's number", tier: "medior", aliases: ["Avogadro"], fact: "Since 2019, Avogadro's number is exactly 6.02214076 × 10²³ by definition." }
+      - { text: "Silver ratio", tier: "medior", fact: "The silver ratio is 1 + √2 ≈ 2.414." }
+      - { text: "1729", tier: "medior", aliases: ["Hardy–Ramanujan number", "taxicab number"], fact: "1729 = 1³ + 12³ = 9³ + 10³, the smallest number that is a sum of two cubes in two ways." }
+      - { text: "Gelfond's constant", tier: "medior", aliases: ["e^pi", "e to the pi"], fact: "Gelfond's constant e^π ≈ 23.14 is proven to be transcendental." }
       - { text: "Catalan's constant", tier: "senior", fact: "Nobody knows yet whether Catalan's constant ≈ 0.916 is irrational." }
       - { text: "Khinchin's constant", tier: "senior", fact: "For almost every real number, the continued fraction terms have geometric mean ≈ 2.685: Khinchin's constant." }
       - { text: "Champernowne constant", tier: "senior", fact: "0.123456789101112… was one of the first numbers proven normal in base 10." }
+      - { text: "Ramanujan's constant", tier: "senior", fact: "e^(π√163) ≈ 262537412640768743.99999999999925, almost exactly an integer." }
+      - { text: "Twin prime constant", tier: "senior", fact: "The twin prime constant ≈ 0.6602 appears in the predicted count of twin primes." }
+      - { text: "Gauss's constant", tier: "senior", fact: "Gauss's constant ≈ 0.8346 is 1 over the arithmetic–geometric mean of 1 and √2." }
+      - { text: "Liouville's constant", tier: "senior", fact: "Liouville's constant was one of the first numbers proven to be transcendental." }
+      - { text: "Cube root of 2", tier: "senior", aliases: ["Delian constant"], fact: "Doubling a cube needs ∛2, which no ruler-and-compass construction can produce." }
       - { text: "Glaisher–Kinkelin constant", tier: "staff", fact: "The Glaisher–Kinkelin constant ≈ 1.282 does for hyperfactorials what Stirling does for factorials." }
       - { text: "Conway's constant", tier: "staff", fact: "Conway's constant ≈ 1.3036 is how fast the look-and-say sequence grows." }
       - { text: "Plastic number", tier: "staff", aliases: ["plastic ratio"], fact: "The plastic number ≈ 1.3247 is the real solution of x³ = x + 1." }
       - { text: "Graham's number", tier: "staff", fact: "Graham's number has too many digits to write down in the observable universe." }
+      - { text: "Brun's constant", tier: "staff", fact: "Computing Brun's constant (the sum of 1/p over twin primes) exposed the Pentium FDIV bug." }
+      - { text: "Kaprekar's constant", tier: "staff", aliases: ["6174"], fact: "Sort a 4-digit number's digits high and low, subtract, repeat: you reach 6174 (unless all digits match)." }
+      - { text: "Dottie number", tier: "staff", fact: "Press cos (in radians) on a calculator again and again and you land on the Dottie number ≈ 0.739." }
+      - { text: "Lemniscate constant", tier: "staff", fact: "The lemniscate constant ϖ ≈ 2.622 plays the role of π for the figure-eight lemniscate." }
+      - { text: "Supergolden ratio", tier: "staff", fact: "The supergolden ratio ≈ 1.4656 is the real solution of x³ = x² + 1." }
+      - { text: "Omega constant", tier: "staff", fact: "The omega constant Ω ≈ 0.567 solves Ω·e^Ω = 1." }
       - { text: "Chaitin's constant", tier: "jetbrillion", aliases: ["omega"], fact: "Chaitin's Ω is perfectly well defined, yet no program can compute it." }
       - { text: "Mills' constant", tier: "jetbrillion", fact: "With Mills' constant A, ⌊A^(3^n)⌋ is prime for every n ≥ 1." }
       - { text: "Skewes's number", tier: "jetbrillion", aliases: ["Skewes number"], fact: "Skewes's number was a famous bound on where π(x) first exceeds li(x)." }
       - { text: "TREE(3)", tier: "jetbrillion", fact: "TREE(3) makes Graham's number look tiny." }
+      - { text: "Meissel–Mertens constant", tier: "jetbrillion", fact: "The Meissel–Mertens constant ≈ 0.2615 describes how the sum of 1/p over primes grows." }
+      - { text: "Gompertz constant", tier: "jetbrillion", fact: "The Gompertz constant ≈ 0.596 is the value Euler gave the divergent series 0! − 1! + 2! − 3! + …" }
+      - { text: "Lévy's constant", tier: "jetbrillion", fact: "Lévy's constant ≈ 3.2758 says how fast continued-fraction approximations grow for almost every number." }
+      - { text: "Copeland–Erdős constant", tier: "jetbrillion", fact: "The Copeland–Erdős constant 0.235711131719… glues all the primes together after the decimal point." }
+      - { text: "Landau–Ramanujan constant", tier: "jetbrillion", fact: "The Landau–Ramanujan constant ≈ 0.764 counts the numbers that are a sum of two squares." }
+      - { text: "Cahen's constant", tier: "jetbrillion", fact: "Cahen's constant ≈ 0.6434 is built from Sylvester's sequence 2, 3, 7, 43, 1807, …" }
+      - { text: "Golomb–Dickman constant", tier: "jetbrillion", fact: "The Golomb–Dickman constant ≈ 0.6243 is the average share of the longest cycle in a random permutation." }
+      - { text: "Viswanath's constant", tier: "jetbrillion", fact: "Viswanath's constant ≈ 1.1319 is how fast a Fibonacci sequence with random ± signs grows." }
+      - { text: "Rayo's number", tier: "jetbrillion", fact: "Rayo's number was invented at MIT in 2007 for a \"name the biggest number\" duel." }
+      - { text: "Universal parabolic constant", tier: "jetbrillion", fact: "The universal parabolic constant ≈ 2.2956 is the same for every parabola, just as π is for every circle." }
   - id: "big-o"
     category: "Maths"
     prompt: "Name a time complexity class"
     tip: "Profile before you optimise: the JetBrains profilers show where the time really goes."
     answers:
-      - { text: "O(n)", tier: "student", aliases: ["linear"], fact: "Linear time: look at every element once, e.g. finding the maximum of a list." }
-      - { text: "O(1)", tier: "student", aliases: ["constant"], fact: "Constant time: an array index, or a hash map lookup on average." }
-      - { text: "O(n^2)", tier: "intern", aliases: ["quadratic"], fact: "Quadratic time: comparing every pair, like bubble sort does." }
-      - { text: "O(log n)", tier: "intern", aliases: ["logarithmic"], fact: "Logarithmic time: binary search halves what is left at every step." }
-      - { text: "O(n log n)", tier: "junior", aliases: ["linearithmic", "n log n"], fact: "n log n is the best a comparison-based sort can do." }
-      - { text: "O(2^n)", tier: "medior", aliases: ["exponential"], fact: "Exponential time: trying every subset, like brute-force subset sum." }
-      - { text: "factorial", tier: "medior", aliases: ["O(n factorial)"], fact: "Factorial time: trying every ordering, like brute-force travelling salesman." }
-      - { text: "O(n^3)", tier: "senior", aliases: ["cubic"], fact: "Cubic time: the schoolbook way to multiply two n × n matrices." }
+      - { text: "O(n)", tier: "student", aliases: ["linear", "linear time", "n"], fact: "Linear time: look at every element once, e.g. finding the maximum of a list." }
+      - { text: "O(1)", tier: "student", aliases: ["constant", "constant time", "1"], fact: "Constant time: an array index, or a hash map lookup on average." }
+      - { text: "O(n^2)", tier: "intern", aliases: ["quadratic", "n^2", "n squared"], fact: "Quadratic time: comparing every pair, like bubble sort does." }
+      - { text: "O(log n)", tier: "intern", aliases: ["logarithmic", "log n", "logarithmic time"], fact: "Logarithmic time: binary search halves what is left at every step." }
+      - { text: "O(n log n)", tier: "junior", aliases: ["linearithmic", "n log n", "loglinear"], fact: "n log n is the best a comparison-based sort can do." }
+      - { text: "NP", tier: "junior", aliases: ["nondeterministic polynomial"], fact: "NP problems have answers that are quick to check, even if they may be hard to find." }
+      - { text: "O(2^n)", tier: "medior", aliases: ["exponential", "2^n", "O(e^n)"], fact: "Exponential time: trying every subset, like brute-force subset sum." }
+      - { text: "factorial", tier: "medior", aliases: ["O(n factorial)", "n factorial"], fact: "Factorial time: trying every ordering, like brute-force travelling salesman." }
+      - { text: "polynomial", tier: "medior", aliases: ["O(n^k)", "P", "polynomial time"], fact: "P is the class of problems that can be solved in polynomial time." }
+      - { text: "NP-complete", tier: "medior", fact: "Cook and Levin proved in the early 1970s that SAT is NP-complete." }
+      - { text: "NP-hard", tier: "medior", fact: "NP-hard problems are at least as hard as everything in NP; the halting problem is NP-hard too." }
+      - { text: "O(n^3)", tier: "senior", aliases: ["cubic", "n^3", "n cubed"], fact: "Cubic time: the schoolbook way to multiply two n × n matrices." }
       - { text: "O(sqrt n)", tier: "senior", aliases: ["square root"], fact: "Square-root time: testing whether n is prime by trial division up to √n." }
+      - { text: "O(V + E)", tier: "senior", aliases: ["V + E", "O(E + V)"], fact: "BFS and DFS run in O(V + E): every vertex and every edge is visited once." }
+      - { text: "O(n * m)", tier: "senior", fact: "The edit distance between two strings takes O(n·m) with dynamic programming." }
+      - { text: "amortized constant", tier: "senior", aliases: ["amortized O(1)"], fact: "Appending to an ArrayList is amortized O(1): the rare O(n) resizes average out." }
+      - { text: "sublinear", tier: "senior", fact: "Sublinear algorithms don't even read the whole input; binary search is one." }
+      - { text: "EXPTIME", tier: "senior", aliases: ["EXP"], fact: "Generalised chess on an n×n board is EXPTIME-complete." }
+      - { text: "O(log^2 n)", tier: "senior", aliases: ["log squared"], fact: "Bitonic sorting networks have depth O(log² n)." }
       - { text: "O(log log n)", tier: "staff", aliases: ["double logarithmic"], fact: "Interpolation search on evenly spread data takes O(log log n) on average." }
       - { text: "O(n log log n)", tier: "staff", fact: "The Sieve of Eratosthenes finds every prime up to n in O(n log log n)." }
-      - { text: "polynomial", tier: "staff", aliases: ["O(n^k)"], fact: "P is the class of problems that can be solved in polynomial time." }
+      - { text: "O(n^n)", tier: "staff", fact: "O(n^n) grows even faster than O(n!), since n! < n^n." }
+      - { text: "O(n log^2 n)", tier: "staff", fact: "Shell sort with Pratt's gap sequence runs in O(n log² n)." }
+      - { text: "O(n^4)", tier: "staff", aliases: ["quartic"], fact: "Four nested loops over the input give O(n^4), e.g. checking every pair of pairs." }
+      - { text: "O(n^1.5)", tier: "staff", aliases: ["O(n sqrt n)"], fact: "Hopcroft–Karp bipartite matching runs in O(E√V), which is O(n^1.5) on sparse graphs." }
+      - { text: "pseudo-polynomial", tier: "staff", fact: "The knapsack DP is pseudo-polynomial: polynomial in the values of the numbers, not in their size in bits." }
+      - { text: "subexponential", tier: "staff", fact: "The best known factoring algorithm, the number field sieve, runs in subexponential time." }
+      - { text: "double exponential", tier: "staff", aliases: ["O(2^(2^n))"], fact: "Deciding Presburger arithmetic provably needs at least double exponential time." }
+      - { text: "polylogarithmic", tier: "staff", aliases: ["polylog"], fact: "Polylogarithmic means O((log n)^k): it barely moves even for huge n." }
+      - { text: "co-NP", tier: "staff", fact: "co-NP holds the problems whose \"no\" answers are quick to check, like \"this formula is always true\"." }
+      - { text: "BPP", tier: "staff", fact: "BPP is what fast randomised algorithms can solve with a small chance of error." }
+      - { text: "BQP", tier: "staff", fact: "BQP is what quantum computers solve efficiently; Shor's factoring algorithm puts factoring in it." }
       - { text: "inverse Ackermann", tier: "jetbrillion", aliases: ["O(alpha(n))", "alpha(n)"], fact: "Union-find with path compression runs in α(n), which is at most 4 for any realistic n." }
       - { text: "iterated logarithm", tier: "jetbrillion", aliases: ["log star", "O(log star n)"], fact: "log* n is at most 5 for any n you will ever meet in practice." }
       - { text: "quasi-polynomial", tier: "jetbrillion", fact: "Babai's 2015 graph isomorphism algorithm runs in quasi-polynomial time." }
+      - { text: "O(n^2.37)", tier: "jetbrillion", aliases: ["O(n^2.373)"], fact: "The fastest known matrix multiplication algorithms run in about O(n^2.37)." }
+      - { text: "superpolynomial", tier: "jetbrillion", fact: "Superpolynomial means faster growth than any polynomial, like 2^n or n^(log n)." }
+      - { text: "ZPP", tier: "jetbrillion", fact: "ZPP algorithms are always right; only their running time is random (Las Vegas algorithms)." }
+      - { text: "RP", tier: "jetbrillion", fact: "RP algorithms never say \"yes\" by mistake, but may miss a \"yes\" with a small probability." }
+      - { text: "NEXPTIME", tier: "jetbrillion", fact: "NEXPTIME is to EXPTIME what NP is to P." }
+      - { text: "2-EXPTIME", tier: "jetbrillion", fact: "Deciding first-order statements about the real numbers takes doubly exponential time in the worst case." }
+      - { text: "P-complete", tier: "jetbrillion", fact: "P-complete problems, like evaluating a circuit, are believed to resist big speed-ups from parallelism." }
   - id: "ml-models"
     category: "AI"
     prompt: "Name a machine learning model or algorithm"
@@ -170,23 +334,74 @@ questions:
       - { text: "Decision tree", tier: "intern", fact: "Decision trees are easy to explain: each prediction is a path of yes/no questions." }
       - { text: "Logistic regression", tier: "intern", fact: "Despite the name, logistic regression is used for classification." }
       - { text: "K-means", tier: "intern", fact: "K-means needs you to choose k, the number of clusters, up front." }
+      - { text: "GPT", tier: "intern", aliases: ["ChatGPT"], fact: "GPT stands for Generative Pre-trained Transformer." }
+      - { text: "Large language model", tier: "intern", aliases: ["LLM"], fact: "Large language models are pre-trained to predict the next token; most of their skills come from that." }
       - { text: "Random forest", tier: "junior", fact: "A random forest averages many decision trees, each trained on a random sample of the data." }
       - { text: "Support vector machine", tier: "junior", aliases: ["SVM"], fact: "An SVM looks for the boundary with the widest margin between classes." }
       - { text: "K-nearest neighbors", tier: "junior", aliases: ["KNN", "k nearest neighbours"], fact: "k-NN has no training step at all: it just remembers the data." }
       - { text: "Naive Bayes", tier: "junior", fact: "Naive Bayes was an early workhorse of email spam filters." }
+      - { text: "Perceptron", tier: "junior", fact: "Frank Rosenblatt built the Mark I Perceptron in 1958 as a real machine, with motors turning its weights." }
+      - { text: "Gradient descent", tier: "junior", aliases: ["SGD", "stochastic gradient descent"], fact: "Gradient descent walks downhill on the loss, one small step at a time." }
+      - { text: "Backpropagation", tier: "junior", aliases: ["backprop"], fact: "Backpropagation was made famous by Rumelhart, Hinton and Williams in 1986." }
+      - { text: "Polynomial regression", tier: "junior", fact: "Polynomial regression is still linear regression, just on powers of the inputs." }
       - { text: "Transformer", tier: "medior", fact: "Transformers come from the 2017 paper \"Attention Is All You Need\"." }
       - { text: "Convolutional neural network", tier: "medior", aliases: ["CNN"], fact: "CNNs took off when AlexNet won the ImageNet challenge in 2012." }
       - { text: "Recurrent neural network", tier: "medior", aliases: ["RNN"], fact: "An RNN reads a sequence one step at a time, carrying a hidden state along." }
       - { text: "LSTM", tier: "medior", aliases: ["long short-term memory"], fact: "LSTMs (1997) were designed to fix vanishing gradients in RNNs." }
+      - { text: "BERT", tier: "medior", fact: "BERT (Google, 2018) reads text in both directions at once." }
+      - { text: "Multilayer perceptron", tier: "medior", aliases: ["MLP"], fact: "An MLP with a single hidden layer can approximate any continuous function, in theory." }
+      - { text: "Q-learning", tier: "medior", fact: "Q-learning (Watkins, 1989) learns how good each action is without a model of the world." }
+      - { text: "Hierarchical clustering", tier: "medior", fact: "Hierarchical clustering draws a dendrogram: a tree of clusters inside clusters." }
+      - { text: "Ridge regression", tier: "medior", fact: "Ridge regression adds an L2 penalty that shrinks every weight a little." }
+      - { text: "Lasso", tier: "medior", aliases: ["lasso regression"], fact: "Lasso uses an L1 penalty, which pushes some weights exactly to zero." }
+      - { text: "AdaBoost", tier: "medior", fact: "AdaBoost's inventors, Freund and Schapire, won the 2003 Gödel Prize for it." }
+      - { text: "ResNet", tier: "medior", fact: "ResNet's skip connections made 152-layer networks trainable in 2015." }
       - { text: "Gradient boosting", tier: "senior", aliases: ["XGBoost"], fact: "XGBoost has been behind many winning Kaggle solutions." }
       - { text: "GAN", tier: "senior", aliases: ["generative adversarial network"], fact: "A GAN (2014) trains two networks against each other: a generator and a discriminator." }
       - { text: "Autoencoder", tier: "senior", fact: "An autoencoder learns to squeeze its input into a small code and rebuild it." }
       - { text: "PCA", tier: "senior", aliases: ["principal component analysis"], fact: "Karl Pearson introduced principal component analysis in 1901." }
+      - { text: "GRU", tier: "senior", aliases: ["gated recurrent unit"], fact: "A GRU is a slimmer LSTM, with two gates instead of three." }
+      - { text: "YOLO", tier: "senior", fact: "YOLO stands for \"You Only Look Once\": it finds every object in a single pass." }
+      - { text: "Word2Vec", tier: "senior", fact: "Word2Vec famously learned that king − man + woman ≈ queen." }
+      - { text: "LightGBM", tier: "senior", fact: "LightGBM is Microsoft's gradient boosting library, known for its speed." }
+      - { text: "Elastic net", tier: "senior", fact: "Elastic net mixes the L1 and L2 penalties of lasso and ridge." }
+      - { text: "Gaussian mixture model", tier: "senior", aliases: ["GMM"], fact: "A Gaussian mixture model is a \"soft\" k-means: each point belongs to every cluster with some probability." }
+      - { text: "Hidden Markov model", tier: "senior", aliases: ["HMM"], fact: "Hidden Markov models powered speech recognition for decades." }
+      - { text: "Bayesian network", tier: "senior", fact: "Judea Pearl won the 2011 Turing Award, in part for Bayesian networks." }
+      - { text: "Deep Q-network", tier: "senior", aliases: ["DQN"], fact: "DeepMind's DQN learned to play Atari games from raw pixels." }
+      - { text: "t-SNE", tier: "senior", fact: "t-SNE squeezes high-dimensional data into 2D plots, but cluster sizes in them can mislead." }
+      - { text: "Linear discriminant analysis", tier: "senior", aliases: ["LDA"], fact: "Linear discriminant analysis goes back to Ronald Fisher in 1936." }
+      - { text: "AlphaGo", tier: "senior", aliases: ["AlphaZero"], fact: "AlphaGo beat Go champion Lee Sedol 4–1 in 2016." }
+      - { text: "U-Net", tier: "senior", fact: "U-Net was designed in 2015 for medical image segmentation; diffusion models use it too." }
       - { text: "Diffusion model", tier: "staff", fact: "Diffusion models create images by learning to remove noise, step by step." }
       - { text: "Variational autoencoder", tier: "staff", aliases: ["VAE"], fact: "VAEs (2013) learn a smooth latent space that you can sample new data from." }
       - { text: "Mixture of experts", tier: "staff", aliases: ["MoE"], fact: "A mixture of experts sends each input to only a few specialised sub-networks." }
       - { text: "DBSCAN", tier: "staff", fact: "DBSCAN finds clusters of any shape and labels outliers as noise." }
+      - { text: "CatBoost", tier: "staff", fact: "CatBoost, from Yandex, handles categorical features out of the box." }
+      - { text: "UMAP", tier: "staff", fact: "UMAP makes t-SNE-style 2D maps faster, and keeps more of the global structure." }
+      - { text: "Isolation forest", tier: "staff", fact: "Isolation forests spot anomalies because outliers are cut off by just a few random splits." }
+      - { text: "Extra trees", tier: "staff", aliases: ["extremely randomized trees"], fact: "Extra trees choose split thresholds at random, which makes them very fast to train." }
+      - { text: "Graph neural network", tier: "staff", aliases: ["GNN"], fact: "Graph neural networks learn by passing messages between neighbouring nodes." }
+      - { text: "Vision transformer", tier: "staff", aliases: ["ViT"], fact: "Vision transformers cut an image into 16×16 patches and treat them like words." }
+      - { text: "Siamese network", tier: "staff", fact: "A Siamese network compares two inputs with twin networks that share weights, e.g. for face verification." }
+      - { text: "PPO", tier: "staff", aliases: ["proximal policy optimization"], fact: "PPO (OpenAI, 2017) was used to fine-tune early ChatGPT models with human feedback." }
+      - { text: "Apriori", tier: "staff", fact: "Apriori mines \"people who buy X also buy Y\" rules from shopping baskets." }
+      - { text: "Mean shift", tier: "staff", fact: "Mean shift moves every point uphill to the densest area, so you never pick the number of clusters." }
+      - { text: "Spectral clustering", tier: "staff", fact: "Spectral clustering splits data using eigenvectors of a graph Laplacian." }
+      - { text: "Gaussian process", tier: "staff", fact: "A Gaussian process predicts a whole distribution over functions, error bars included." }
+      - { text: "Monte Carlo tree search", tier: "staff", aliases: ["MCTS"], fact: "Monte Carlo tree search was at the heart of AlphaGo." }
       - { text: "Kolmogorov–Arnold network", tier: "jetbrillion", aliases: ["KAN"], fact: "KANs (2024) learn functions on the edges instead of using fixed activations on the nodes." }
       - { text: "Restricted Boltzmann machine", tier: "jetbrillion", aliases: ["RBM"], fact: "Restricted Boltzmann machines helped start the deep learning boom in the mid-2000s." }
       - { text: "Hopfield network", tier: "jetbrillion", fact: "John Hopfield shared the 2024 Nobel Prize in Physics, partly for Hopfield networks." }
       - { text: "Mamba", tier: "jetbrillion", aliases: ["state space model"], fact: "Mamba (2023) is a state space model that scales linearly with sequence length." }
+      - { text: "Self-organizing map", tier: "jetbrillion", aliases: ["SOM", "Kohonen map"], fact: "Self-organizing maps, by Teuvo Kohonen, arrange data on a 2D grid of neurons." }
+      - { text: "Echo state network", tier: "jetbrillion", aliases: ["reservoir computing"], fact: "An echo state network trains only its output layer; the recurrent part stays random." }
+      - { text: "Neural ODE", tier: "jetbrillion", fact: "Neural ODEs treat a network's depth as continuous time; the paper won a NeurIPS 2018 best paper award." }
+      - { text: "Capsule network", tier: "jetbrillion", aliases: ["CapsNet"], fact: "Geoffrey Hinton proposed capsule networks to model how parts relate to wholes." }
+      - { text: "Conditional random field", tier: "jetbrillion", aliases: ["CRF"], fact: "Conditional random fields were the go-to model for tagging words before deep learning." }
+      - { text: "Liquid neural network", tier: "jetbrillion", fact: "Liquid neural networks, from MIT, are inspired by the 302-neuron nervous system of a tiny worm." }
+      - { text: "NeRF", tier: "jetbrillion", aliases: ["neural radiance field"], fact: "NeRF learns a 3D scene from a set of photos and renders it from new viewpoints." }
+      - { text: "Spiking neural network", tier: "jetbrillion", aliases: ["SNN"], fact: "Spiking neural networks send discrete spikes over time, like real neurons." }
+      - { text: "Deep belief network", tier: "jetbrillion", aliases: ["DBN"], fact: "A deep belief network is a stack of restricted Boltzmann machines, trained one layer at a time." }
+      - { text: "Normalizing flow", tier: "jetbrillion", fact: "Normalizing flows turn simple noise into data through invertible steps, so likelihoods are exact." }
+      - { text: "RWKV", tier: "jetbrillion", fact: "RWKV is an RNN that trains in parallel like a transformer; its name is pronounced \"RwaKuv\"." }

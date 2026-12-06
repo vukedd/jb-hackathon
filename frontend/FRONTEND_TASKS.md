@@ -83,7 +83,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 |---|------|--------|-------|
 | F3.1 | Routes + IDE shell | ✅ | `/`, `/leaderboard`, `/username`, `/play` (guard → `/username`), `/setup`. Tabs: Welcome.kt, Game.kt, Leaderboard.kt. |
 | F3.2 | Kodee: 7 states | 🟡 | **Animation lane.** Redrawn from JetBrains' official asset pack (`kotlin_mascot_2.zip`, linked from the [Kotlin Mascot Guidelines](https://resources.jetbrains.com/storage/products/kotlin/docs/Kotlin_Mascot_Guidelines.pdf) v2.1): body and ears, visor, ring eyes, smile and legs use the official paths (viewBox 150, color `#7F52FF`). Faces follow the official emotions: idle waves and blinks, climbing goes hand over hand, nervous frowns, sweats and glances, panicking has "frightened" eyes and flailing arms, faceplant has "shocked" eyes, disappointed has "sad" brows and a tear, celebrating has "happy" ∩∩ eyes and both arms up. Guideline rules: don't change proportions, the 4° tilt is built into the drawing, eyes and mouth move together, avoid low-contrast backgrounds. Still to polish: the faceplant fall looks basic. |
-| F3.3 | Ladder | 🟡 | **Animation lane.** Endless, meters-based, biome per career level, markers "150 m · Intern · Forest Canopy". Climb animates over `CLIMB_MS`. Polish: pixel-art biomes, Kodee hand-over-hand climbing, parallax. |
+| F3.3 | Ladder | ⛔ deleted | Replaced by the office trip map (F7.2); `shared/ladder/**` deleted in PR #12. |
 | F3.4 | Timer bar | ✅ | `shared/timer-bar`, scaleX only, amber ≤ 15 s, red pulse ≤ 5 s. |
 | F3.5 | Home | ✅ | Start (disabled "Setting up…" without content), Leaderboard, tier legend, dev-only design controls, update banner. |
 | F3.6 | Username | ✅ | Rules in `core/config/username-rules.ts`; the blocklist is the shared `contract/username_blocklist.json`, matched on normalized text exactly like the server. |
@@ -115,7 +115,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 ## Open work (pick these up)
 
 The one up-to-date list of open issues, decisions and ideas is **README.md → "Open issues"** (updated 2026-12-06).
-Frontend items there: #1 input security, #2 blocklist false positives, #5 delete the ladder code, #6 leaderboard card on desktop,
+Frontend items there: #1 input security, #2 blocklist false positives, #6 leaderboard card on desktop,
 #11 QR code instead of links on shared tablets, #13 mute toggle, #14 font, #15 tab names, #19 finish map zoom, #20 landscape tablets, #21 sprites, #22 real devices.
 
 ## F7: Hackathon features (everyone on the ladder, office map, JetBrains Air tips)

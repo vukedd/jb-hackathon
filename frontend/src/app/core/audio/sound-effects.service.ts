@@ -109,7 +109,7 @@ export class SoundEffectsService {
   climb(tier: TierKey, overtakeAtSeconds: readonly number[], climbSeconds: number): void {
     const level = Math.max(0, TIER_KEYS.indexOf(tier));
 
-    // Rung ticks: spaced like the ladder's easing so they match Kodee's speed.
+    // Rung ticks: spaced like the climb easing so they match Kodee's speed.
     const ticks = [3, 4, 6, 8, 10, 13, 16][level];
     for (let k = 0; k < ticks; k++) {
       const at = climbTimeFraction((k + 0.5) / ticks) * climbSeconds;
