@@ -4,6 +4,7 @@ import { type Observable, delay, of, throwError } from 'rxjs';
 import fixtureSets from '../../../../../contract/fixtures/question-sets.json';
 import fixtureLeaderboard from '../../../../../contract/fixtures/leaderboard.json';
 import { DeviceSettings } from '../config/device-settings';
+import { usernameKey } from '../config/username-rules';
 import type {
   LeaderboardEntry,
   QuestionSet,
@@ -127,9 +128,8 @@ export const mockBackendInterceptor: HttpInterceptorFn = (req, next) => {
     return json(204, null);
   }
 
-  if (req.method === 'GET' && path === '/api/v1/leaderboard') {
-    const date = req.params.get('date') ?? today;
-    const limit = Math.min(100, Number(req.params.get('limit') ?? 5));
+  /** Every run of a day, best first, one per username (like the server). */
+  const runsOf = (date: string): LeaderboardEntry[] => {
     const seeded: LeaderboardEntry[] = fixtureLeaderboard.entries.map((e) => ({
       ...e,
       id: `${e.id}-${date}`,
@@ -143,10 +143,29 @@ export const mockBackendInterceptor: HttpInterceptorFn = (req, next) => {
         distance: s.distance,
         finishedAt: s.payload.finishedAt,
       }));
-    const entries = [...seeded, ...played]
+    const seen = new Set<string>();
+    return [...seeded, ...played]
       .sort((a, b) => b.distance - a.distance || a.finishedAt.localeCompare(b.finishedAt))
-      .slice(0, limit);
-    return json(200, { date, entries });
+      .filter((e) => {
+        const key = usernameKey(e.username);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+  };
+
+  if (req.method === 'GET' && path === '/api/v1/leaderboard') {
+    const date = req.params.get('date') ?? today;
+    const limit = Math.min(100, Number(req.params.get('limit') ?? 5));
+    return json(200, { date, entries: runsOf(date).slice(0, limit) });
+  }
+
+  if (req.method === 'GET' && path === '/api/v1/usernames/available') {
+    const name = (req.params.get('name') ?? '').trim();
+    if (!name) return fail(req, 400, 'validation_failed', 'name is required');
+    const key = usernameKey(name);
+    const available = !runsOf(req.params.get('date') ?? today).some((e) => usernameKey(e.username) === key);
+    return json(200, { available });
   }
 
   return fail(req, 404, 'not_found', `no mock for ${req.method} ${path}`);

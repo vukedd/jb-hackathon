@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { ApiClient } from '../api/api.client';
 import type { LeaderboardEntry } from '../api/api.models';
 import { LEADERBOARD_SIZE, PLAYERS_LIMIT } from '../config/game.config';
+import { usernameKey } from '../config/username-rules';
 import { AppStorage, type CachedLeaderboard } from '../storage/db';
 import { OutboxService } from '../sync/outbox.service';
 import { CLOCK } from '../../game/engine/clock';
@@ -19,7 +20,9 @@ export interface LeaderboardView {
 
 /**
  * Plan §3.9: server entries + this tablet's unsent runs + the current run, de-duplicated by id,
- * sorted by distance DESC then finishedAt ASC (earlier result keeps the spot), top N.
+ * sorted by distance DESC then finishedAt ASC (earlier result keeps the spot), then one row per
+ * username (its best run, like the server; usernameKey), top N. The current player's row is
+ * highlighted even when this run is not their best.
  */
 export function mergeLeaderboard(
   server: readonly LeaderboardEntry[],
@@ -34,15 +37,20 @@ export function mergeLeaderboard(
   const sorted = [...byId.values()].sort(
     (a, b) => b.distance - a.distance || a.finishedAt.localeCompare(b.finishedAt),
   );
-  const rows = sorted.slice(0, size).map((e, i) => ({
-    ...e,
-    rank: i + 1,
-    highlight: current !== null && e.id === current.id,
-  }));
-  const inTop = current !== null && rows.some((r) => r.id === current.id);
+  const seen = new Set<string>();
+  const best = sorted.filter((e) => {
+    const key = usernameKey(e.username);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const currentKey = current ? usernameKey(current.username) : null;
+  const isCurrent = (e: LeaderboardEntry) => currentKey !== null && usernameKey(e.username) === currentKey;
+  const rows = best.slice(0, size).map((e, i) => ({ ...e, rank: i + 1, highlight: isCurrent(e) }));
+  const mine = best.find(isCurrent);
   return {
     rows,
-    outsideRow: current && !inTop ? { username: current.username, distance: current.distance } : null,
+    outsideRow: mine && !rows.some((r) => r.highlight) ? { username: mine.username, distance: mine.distance } : null,
   };
 }
 

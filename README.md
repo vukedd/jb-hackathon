@@ -79,7 +79,7 @@ For the booth with HTTPS, see `backend/deploy/docker-compose.yml` and `Caddyfile
 |------|---------|--------------------------|
 | Backend: vet + all tests | `cd backend; go vet ./...; go test ./...` | all pass |
 | Content validity | `cd backend; go run ./cmd/jetbrillion validate-content ../content` | 8 sets OK |
-| Frontend unit tests | `cd frontend; npm test` | 114/114 |
+| Frontend unit tests | `cd frontend; npm test` | 129/129 |
 | E2E with the mock and a fake API | `cd frontend; npm run e2e` (first time: `npx playwright install chromium`) | 3/3 |
 | E2E against the real Go server | `cd frontend; npm run e2e:api` | 1/1 |
 | API by hand | open `backend/requests.http`, pick the `dev` environment, Run All | |
@@ -133,7 +133,7 @@ The one up-to-date list (updated 2026-12-06). Board details per task: `frontend/
 | 13 | **Mute toggle:** reset for each new player (kiosk) or move to the setup screen? | Product |
 | 14 | **Font:** keep the pixel font (Silkscreen) or switch to JetBrains Sans / Inter? | Product |
 | 15 | **Tab names:** keep "Welcome.kt / Game.kt / Leaderboard.kt" or plain names? | Product |
-| 16 | **Barcelona office** on the route: changes the km of every later office (FRONTEND_TASKS F9.4). | Product |
+| 16 | ~~Barcelona office~~ **Closed 2026-12-06:** not on JetBrains' official office list (15 offices, all on the map). | Product |
 
 ### Later / nice to have
 

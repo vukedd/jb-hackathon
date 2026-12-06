@@ -37,6 +37,7 @@ func NewRouter(d Deps) http.Handler {
 	api.HandleFunc("POST /api/v1/sessions", handleSubmitSession(d))
 	api.HandleFunc("POST /api/v1/sessions/{id}/contact", handleContact(d))
 	api.HandleFunc("GET /api/v1/leaderboard", handleLeaderboard(d))
+	api.HandleFunc("GET /api/v1/usernames/available", handleUsernameAvailable(d))
 	api.HandleFunc("/api/v1/", handleNotFound)
 
 	mux := http.NewServeMux()

@@ -15,6 +15,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"golang.org/x/text/unicode/norm"
+
 	"jetbrillion/internal/content"
 	"jetbrillion/internal/game"
 	"jetbrillion/internal/store"
@@ -214,9 +216,66 @@ func validUsernameChars(s string) bool {
 	return true
 }
 
-// Leaderboard returns the top entries for a set date.
+// allRunsOfADay bounds how many runs of one day are read to build the leaderboard
+// (a booth day has hundreds; this is a safety cap, not a real limit).
+const allRunsOfADay = 100000
+
+// UsernameKey is how two usernames are compared for uniqueness: NFKD, accents
+// dropped, lowercase, only letters (any script) and digits kept. So "Andrija 1",
+// "andrija1" and "ANDRIJA-1" are the same player, while Cyrillic names stay
+// distinct (unlike the answer normalization, which keeps only a-z).
+// The client's usernameKey() in username-rules.ts uses the same rule.
+func UsernameKey(username string) string {
+	var b strings.Builder
+	for _, r := range norm.NFKD.String(username) {
+		if unicode.Is(unicode.Mn, r) {
+			continue
+		}
+		r = unicode.ToLower(r)
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+// Leaderboard returns the top entries for a set date: one entry per username
+// (its best run; ties go to the earlier run), ordered by distance DESC, finished_at ASC.
 func (s *Service) Leaderboard(ctx context.Context, date string, limit int) ([]store.LeaderboardEntry, error) {
-	return s.store.Leaderboard(ctx, date, limit)
+	runs, err := s.store.Leaderboard(ctx, date, allRunsOfADay)
+	if err != nil {
+		return nil, err
+	}
+	seen := make(map[string]bool, len(runs))
+	out := make([]store.LeaderboardEntry, 0, min(limit, len(runs)))
+	for _, r := range runs { // already best-first, so the first run per name is its best
+		key := UsernameKey(r.Username)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		out = append(out, r)
+		if len(out) == limit {
+			break
+		}
+	}
+	return out, nil
+}
+
+// UsernameAvailable reports whether nobody has played under this username
+// (by UsernameKey) on that set date yet.
+func (s *Service) UsernameAvailable(ctx context.Context, date, username string) (bool, error) {
+	runs, err := s.store.Leaderboard(ctx, date, allRunsOfADay)
+	if err != nil {
+		return false, err
+	}
+	key := UsernameKey(username)
+	for _, r := range runs {
+		if UsernameKey(r.Username) == key {
+			return false, nil
+		}
+	}
+	return true, nil
 }
 
 // AttachContact stores (or overwrites) the optional email for a session

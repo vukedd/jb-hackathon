@@ -159,10 +159,10 @@ func TestLeaderboardEndpoint(t *testing.T) {
 		}
 	}
 	for _, body := range []string{
-		submission(id1, "2026-12-10T10:00:00.000Z"),             // 1950
-		submission(id2, "2026-12-10T09:30:00.000Z"),             // 1950, earlier: ranks first
-		submission(id3, "2026-12-10T09:20:00.000Z", timeout(0)), // 950
-		submission(id4, "2026-12-10T09:20:00.000Z", timeout(4)), // 1450
+		submission(id1, "2026-12-10T10:00:00.000Z", named("ana")),             // 1950
+		submission(id2, "2026-12-10T09:30:00.000Z", named("bo")),              // 1950, earlier: ranks first
+		submission(id3, "2026-12-10T09:20:00.000Z", timeout(0), named("cy")),  // 950
+		submission(id4, "2026-12-10T09:20:00.000Z", timeout(4), named("dee")), // 1450
 	} {
 		if rec := post(t, h, "/api/v1/sessions", body); rec.Code != http.StatusCreated {
 			t.Fatalf("submit: %d %s", rec.Code, rec.Body.String())
@@ -206,6 +206,70 @@ func TestLeaderboardEndpoint(t *testing.T) {
 
 	if rec := get(t, h, "/api/v1/leaderboard?date=2026-12-11"); !strings.Contains(rec.Body.String(), `"entries":[]`) {
 		t.Errorf("empty day must return \"entries\":[], got %s", rec.Body.String())
+	}
+}
+
+// named sets the submission's username.
+func named(username string) func(map[string]any) {
+	return func(m map[string]any) { m["username"] = username }
+}
+
+func TestLeaderboardOneEntryPerUsername(t *testing.T) {
+	h := newTestRouter(t, sampleDay)
+	timeout := func(m map[string]any) { m["answers"].([]map[string]any)[0]["answerId"] = nil }
+	for _, body := range []string{
+		submission(id1, "2026-12-10T09:20:00.000Z", timeout, named("andrija1")), // 950
+		submission(id2, "2026-12-10T09:30:00.000Z", named("Andrija 1")),         // 1950: same player, best run
+		submission(id3, "2026-12-10T09:40:00.000Z", timeout, named("ana")),      // 950
+	} {
+		if rec := post(t, h, "/api/v1/sessions", body); rec.Code != http.StatusCreated {
+			t.Fatalf("submit: %d %s", rec.Code, rec.Body.String())
+		}
+	}
+	var resp leaderboardResponse
+	if err := json.Unmarshal(get(t, h, "/api/v1/leaderboard?date=2026-12-10").Body.Bytes(), &resp); err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, e := range resp.Entries {
+		got = append(got, e.ID)
+	}
+	if want := []string{id2, id3}; !reflect.DeepEqual(got, want) {
+		t.Errorf("entries = %v, want %v (one per username, the best run)", got, want)
+	}
+}
+
+func TestUsernameAvailable(t *testing.T) {
+	h := newTestRouter(t, sampleDay)
+	if rec := post(t, h, "/api/v1/sessions", submission(id1, "2026-12-10T10:00:00.000Z", named("andrija1"))); rec.Code != http.StatusCreated {
+		t.Fatalf("submit: %d %s", rec.Code, rec.Body.String())
+	}
+	cases := []struct {
+		query string
+		want  bool
+	}{
+		{"?name=andrija1", false},                  // today defaults to 2026-12-10
+		{"?name=ANDRIJA-1&date=2026-12-10", false}, // same UsernameKey
+		{"?name=andrija2", true},
+		{"?name=andrija1&date=2026-12-11", true}, // another day
+	}
+	for _, tc := range cases {
+		rec := get(t, h, "/api/v1/usernames/available"+tc.query)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%q: status %d %s", tc.query, rec.Code, rec.Body.String())
+		}
+		var resp usernameAvailableResponse
+		if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+			t.Fatal(err)
+		}
+		if resp.Available != tc.want {
+			t.Errorf("%q: available = %v, want %v", tc.query, resp.Available, tc.want)
+		}
+	}
+	for _, q := range []string{"", "?name=%20", "?name=ana&date=tomorrow"} {
+		if rec := get(t, h, "/api/v1/usernames/available"+q); rec.Code != http.StatusBadRequest {
+			t.Errorf("%q: status = %d, want 400", q, rec.Code)
+		}
 	}
 }
 

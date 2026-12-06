@@ -171,7 +171,7 @@ The game is now about **travelling**, not climbing. Every accepted answer moves 
 | F9.1 | A pixel building stands on every office | ✅ | See files above. |
 | F9.2 | Draw from the real buildings | 🟡 | 10 sprites are now photo-based; 3 are from written descriptions and Paphos + Yerevan remain approximate (table below). |
 | F9.3 | Kodee covers the building he stands on | ✅ | `kodeeAt` flags when `shownKm` is within 12 km of an office; `.kodee.at-office` shifts him beside the facade (56 px desktop, 36 px phone strip). |
-| F9.4 | Barcelona office (Carrer de Tànger 86) | ⬜ | On the user's office list, not on the route. Needs an `OFFICES` entry (x/y on the 3600×1200 map, km) in `game/journey/offices.ts` (Core lane) + a sprite. Changes the km of later offices: **ask the user first**. |
+| F9.4 | Barcelona office | ⛔ closed | Not on JetBrains' official office list (2026-12-06); all 15 listed offices are on the map. |
 | F9.5 | Check the other screens | 🟡 | Checked Home, Play and Leaderboard at 1280×800 and 390×844. Follow HUD fits the phone strip; the European overview's office/player labels collide on Leaderboard and the phone strip. Label spacing still needs polish. |
 | F9.6 | E2E | ⬜ | Optional: assert `.office .building` exists in `e2e/`. |
 | F9.7 | Commit + push | ⬜ | Only when the user says so. Don't commit `.idea/`. |
@@ -221,6 +221,7 @@ On tablet/desktop (≥640 px) the trip map fills the whole page and the content 
 | F10.13 | Email before the results page | ✅ | Game end → email screen with a short result (level, km, place today; "You're in the top 3" headline when on the podium) → results page (answers, world map, podium, Instagram/careers, "✔ Thanks" when an email was sent) → "Done · next player". The thanks screen and `THANK_YOU_MS` are gone; `engine.playAgain()` returns Home. Result card shows only the last office reached. Send is the big email button, Skip the small one. |
 | F10.14 | Load-test tools | ✅ | `scripts/crowd-test.mjs` (N real browsers play together) and `scripts/crowd-api-test.mjs` (N virtual players). 2026-12-06 on Render: 150 players at once, every game scored correctly, sending a game < 0.1 s. |
 | F10.15 | JetBrains question last + flying hint; email for everyone | ✅ | Order: data structures → Git → math constants → Big-O → ML → JetBrains products (finale). In the last `HINT_AT_MS` (10 s) of a question listed in `QUESTION_HINTS` (game.config.ts) a plane tows a "Psst… try JetBrains Air!" banner across the screen (`engine.flyingHint()`, rendered in play.page). Email screen: always "Stay in touch with us" (no top-3-only heading); thanks line "We'll stay in touch". |
+| F10.16 | Unique usernames per day (with backend) | ✅ | Name screen: taken today → "…already on today's leaderboard. Try another one, like andrija2." Checks this device's cached board, then `GET /api/v1/usernames/available` (2.5 s timeout; offline or error = allowed). A name this device played today (`PlayerSession.playedHere`, localStorage `jetbrillion.myNames`) may be reused. Leaderboard = one row per name, its best run (server `session.Service.Leaderboard`, client `mergeLeaderboard`, dev mock). Names compared by `usernameKey()` = Go `session.UsernameKey` (NFKD, no accents, lowercase, letters of any script + digits). Plan §1.7a. |
 
 ## Test log
 
