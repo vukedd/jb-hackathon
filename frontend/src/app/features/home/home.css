@@ -260,3 +260,11 @@
   display: flex;
   gap: 12px;
 }
+
+/* "Play on your phone" is for the booth tablet and the laptop; on a phone the player is already there
+   (they scanned the code). Phones = narrow screens, or touch screens that are short (phone in landscape). */
+@media (max-width: 639px), (pointer: coarse) and (max-height: 500px) {
+  .play-on-phone {
+    display: none;
+  }
+}
