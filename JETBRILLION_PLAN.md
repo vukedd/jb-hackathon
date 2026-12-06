@@ -299,7 +299,7 @@ The shared test vectors live in `contract/normalize_cases.json`. **Both the Go a
 ```
 jb-hackathon/                    ← repository root
 ├── JETBRILLION_PLAN.md          ← this file
-├── README.md                    ← status, how to run and test, open issues
+├── README.md                    ← status, how to run and test
 ├── contract/
 │   ├── normalize_cases.json     ← shared normalization test vectors (hand-maintained)
 │   ├── username_blocklist.json  ← shared username blocklist (§2.6)
