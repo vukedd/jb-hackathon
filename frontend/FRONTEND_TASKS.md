@@ -118,7 +118,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 |------|------|
 | Animation | Polish the 7 Kodee states (F3.2) and the ladder art (F3.3). Keep transform/opacity only plus a reduced-motion fallback. Rival flags (`.rival` in `ladder.css`) are placeholders too: on big climbs they flash past in ~0.1 s, so consider a short slow-down or a "passed X!" toast. |
 | Core / Screens | Decide whether the mute toggle resets for each new player (kiosk), or moves to the setup screen. |
-| Content | Grow every question to ≥ 30 answers (big-o has 15, math-constants 20, ML/data-structures 25). A different set per fair day once the dates are known. `build-fixtures.mjs` now writes `content/sets/*.yaml` too (2026-12-05 … 12-12, same set each day). |
+| Content | ~~Grow every question to ≥ 30 answers~~ done 2026-12-06 (42–77 each). A different set per fair day once the dates are known. `build-fixtures.mjs` now writes `content/sets/*.yaml` too (2026-12-05 … 12-12, same set each day). |
 | Screens | Landscape-tablet layout pass; a better intro screen; consent text placeholder on the email screen for the real fair. |
 | QA | Run E2E on the real tablets; add a Playwright mobile/tablet viewport project. |
 | Core | Optional (plan Part 5): show the 1–2 rarest answers on the result card ("A JetBrillion would have said: `rerere`"). |

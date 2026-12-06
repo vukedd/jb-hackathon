@@ -108,7 +108,7 @@ In Docker, prefix these with `docker compose exec app /app/jetbrillion ...`. Con
 | # | Issue | Owner |
 |---|-------|-------|
 | 1 | **Fair dates unknown.** All 8 placeholder days (2026-12-05 … 12) serve the same 6 questions. Needed: the real dates (`FIRST_DATE`/`LAST_DATE` in `build-fixtures.mjs`) and a different set per fair day. | Content |
-| 2 | **Questions below 30 answers** (the validator warns): big-o 15, math-constants 20, data-structures 25, ml-models 25. | Content |
+| 2 | ~~Questions below 30 answers~~ **Done 2026-12-06:** every question now has 42–77 answers (products 57, data structures 67, git 77, math 52, big-O 42, ML 76); the validator shows 0 warnings. Every answer has a fun fact for the result card. | Content |
 | 3 | **Blocklist false positives:** substring matching blocks real names: `shit` → *Kshitij*, `peder` → *Peder*, `admin` → *badminton*, `picka` → *Pickard*. Needs an allowlist or word-boundary rules (same change on both sides), plus the names added to `TestSharedBlocklist`. | Backend + Frontend |
 | 4 | **The generator rewrites every day**, including today: a careless content edit during the fair changes answer IDs mid-day. Consider freezing past and current days. | Content |
 | 5 | **No `.gitattributes`:** Windows checks out CRLF, so local `gofmt -l` flags every Go file (CI on Linux is fine). Add `*.go text eol=lf` (or `* text=auto eol=lf`). | Anyone |
