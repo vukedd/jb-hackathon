@@ -36,11 +36,11 @@ test('plays a full game offline and submits exactly once when back online', asyn
     await page.getByRole('dialog').click();
   }
 
-  // 3. Summary shows the merged leaderboard: the unsent local run is in it.
+  // 3. Email screen (skip), then the results page shows the merged leaderboard: the unsent local run is in it.
+  await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page.locator('.stats dd').first()).toHaveText('2100 km');
   await expect(page.locator('app-leaderboard-table .me')).toContainText('e2e_offline');
-  await page.getByRole('button', { name: /Continue/ }).click();
-  await page.getByRole('button', { name: 'Skip' }).click();
+  await page.getByRole('button', { name: /next player/ }).click();
   await expect(page).toHaveURL(/\/$/, { timeout: 10_000 });
 
   let sessions = await (await request.get(`${SERVER}/__e2e/sessions`)).json();

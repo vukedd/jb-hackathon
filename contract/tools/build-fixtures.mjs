@@ -23,6 +23,8 @@ const TIERS = [
 
 // tier -> list of "text|alias|alias"
 const Q = [
+  // Order = difficulty curve: an easy warm-up first, building up to the hardest at #5, then a medium,
+  // fun one to finish on (so the game does not end on a timeout).
   {
     id: 'jetbrains-products',
     category: 'CS',
@@ -35,6 +37,20 @@ const Q = [
       senior: ['Qodana', 'Space', 'Code With Me', 'Gateway', 'Compose Multiplatform'],
       staff: ['Fleet', 'Junie', 'Writerside', 'DataSpell', 'Ktor', 'Aqua', 'Kotlin Multiplatform|KMP'],
       jetbrillion: ['MPS|Meta Programming System', 'Datalore', 'Grazie', 'JetBrains Air|Air', 'AppCode', 'Exposed'],
+    },
+  },
+  {
+    id: 'data-structures',
+    category: 'CS',
+    prompt: 'Name a data structure',
+    answers: {
+      student: ['Array', 'List|linked list|ArrayList', 'Stack', 'Queue'],
+      intern: ['Hash map|hashmap|hash table|dictionary|map', 'Set|hash set'],
+      junior: ['Tree|binary tree', 'Graph', 'Heap|priority queue'],
+      medior: ['Trie|prefix tree', 'Deque', 'Binary search tree|BST'],
+      senior: ['Red-black tree', 'AVL tree', 'B-tree', 'Disjoint set|union find|DSU'],
+      staff: ['Bloom filter', 'Skip list', 'Segment tree', 'Fenwick tree|binary indexed tree|BIT'],
+      jetbrillion: ['Rope', 'Van Emde Boas tree|vEB tree', 'Treap', 'Finger tree', 'HyperLogLog'],
     },
   },
   {
@@ -53,6 +69,20 @@ const Q = [
     },
   },
   {
+    id: 'math-constants',
+    category: 'Maths',
+    prompt: 'Name a famous mathematical constant or number',
+    answers: {
+      student: ['Pi', "e|Euler's number"],
+      intern: ['Golden ratio|phi', 'Square root of 2|sqrt 2|root 2', 'i|imaginary unit'],
+      junior: ['Euler–Mascheroni constant|gamma|Euler Mascheroni'],
+      medior: ["Apéry's constant|zeta 3", 'Feigenbaum constant', "Avogadro's number|Avogadro"],
+      senior: ["Catalan's constant", "Khinchin's constant", 'Champernowne constant'],
+      staff: ['Glaisher–Kinkelin constant', "Conway's constant", 'Plastic number|plastic ratio', "Graham's number"],
+      jetbrillion: ["Chaitin's constant|omega", "Mills' constant", "Skewes's number|Skewes number", 'TREE(3)'],
+    },
+  },
+  {
     id: 'big-o',
     category: 'Maths',
     prompt: 'Name a time complexity class',
@@ -67,20 +97,6 @@ const Q = [
     },
   },
   {
-    id: 'data-structures',
-    category: 'CS',
-    prompt: 'Name a data structure',
-    answers: {
-      student: ['Array', 'List|linked list|ArrayList', 'Stack', 'Queue'],
-      intern: ['Hash map|hashmap|hash table|dictionary|map', 'Set|hash set'],
-      junior: ['Tree|binary tree', 'Graph', 'Heap|priority queue'],
-      medior: ['Trie|prefix tree', 'Deque', 'Binary search tree|BST'],
-      senior: ['Red-black tree', 'AVL tree', 'B-tree', 'Disjoint set|union find|DSU'],
-      staff: ['Bloom filter', 'Skip list', 'Segment tree', 'Fenwick tree|binary indexed tree|BIT'],
-      jetbrillion: ['Rope', 'Van Emde Boas tree|vEB tree', 'Treap', 'Finger tree', 'HyperLogLog'],
-    },
-  },
-  {
     id: 'ml-models',
     category: 'AI',
     prompt: 'Name a machine learning model or algorithm',
@@ -92,20 +108,6 @@ const Q = [
       senior: ['Gradient boosting|XGBoost', 'GAN|generative adversarial network', 'Autoencoder', 'PCA|principal component analysis'],
       staff: ['Diffusion model', 'Variational autoencoder|VAE', 'Mixture of experts|MoE', 'DBSCAN'],
       jetbrillion: ['Kolmogorov–Arnold network|KAN', 'Restricted Boltzmann machine|RBM', 'Hopfield network', 'Mamba|state space model'],
-    },
-  },
-  {
-    id: 'math-constants',
-    category: 'Maths',
-    prompt: 'Name a famous mathematical constant or number',
-    answers: {
-      student: ['Pi', "e|Euler's number"],
-      intern: ['Golden ratio|phi', 'Square root of 2|sqrt 2|root 2', 'i|imaginary unit'],
-      junior: ['Euler–Mascheroni constant|gamma|Euler Mascheroni'],
-      medior: ["Apéry's constant|zeta 3", 'Feigenbaum constant', "Avogadro's number|Avogadro"],
-      senior: ["Catalan's constant", "Khinchin's constant", 'Champernowne constant'],
-      staff: ['Glaisher–Kinkelin constant', "Conway's constant", 'Plastic number|plastic ratio', "Graham's number"],
-      jetbrillion: ["Chaitin's constant|omega", "Mills' constant", "Skewes's number|Skewes number", 'TREE(3)'],
     },
   },
 ];

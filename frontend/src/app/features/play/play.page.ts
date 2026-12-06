@@ -7,7 +7,6 @@ import { OfficeMap } from '../../shared/office-map/office-map';
 import { EmailView } from './email-view/email-view';
 import { QuestionView } from './question-view/question-view';
 import { SummaryView } from './summary-view/summary-view';
-import { ThanksView } from './thanks-view/thanks-view';
 
 /** Finish screen on phones: the map's collapsed height (px) and its expanded share of the screen height. */
 const FINISH_MAP_MIN = 150;
@@ -18,17 +17,18 @@ export const requireUsername: CanActivateFn = () =>
   inject(PlayerSession).username() ? true : inject(Router).createUrlTree(['/username']);
 
 /**
- * Hosts the whole game: intro → questions → summary → email → thanks.
+ * Hosts the whole game: intro → questions → email (with a short result) → results page.
  * No route changes mid-game; the view follows the engine's phase.
  */
 @Component({
   selector: 'app-play-page',
-  imports: [OfficeMap, QuestionView, SummaryView, EmailView, ThanksView],
+  imports: [OfficeMap, QuestionView, SummaryView, EmailView],
   providers: [GameEngine],
   template: `
     <div
       class="page"
       [class.finish]="finish()"
+      [class.email]="engine.phase() === 'email'"
       [class.reading]="engine.phase() === 'reading'"
       [class.map-clear]="mapClear()"
       [style.--finish-map-full.px]="finishMapFull()"
@@ -51,9 +51,6 @@ export const requireUsername: CanActivateFn = () =>
           }
           @case ('email') {
             <app-email-view />
-          }
-          @case ('thanks') {
-            <app-thanks-view />
           }
           @default {
             <app-question-view />

@@ -1,7 +1,7 @@
 import type { TierKey } from '../../core/api/api.models';
 
 /** 'idle' = engine created but no game started yet. The rest follow plan §3.6. */
-export type Phase = 'idle' | 'intro' | 'reading' | 'answering' | 'resolved' | 'summary' | 'email' | 'thanks';
+export type Phase = 'idle' | 'intro' | 'reading' | 'answering' | 'resolved' | 'email' | 'summary';
 
 export type ResolvedOutcome = 'accepted' | 'timeout';
 

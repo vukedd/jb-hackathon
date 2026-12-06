@@ -76,7 +76,7 @@
               <span class="gain"><strong>+{{ c.result.meters }}</strong> km</span>
               <span class="gain total"><strong>{{ engine.totalDistance() }}</strong> km total</span>
             </div>
-            @for (o of newOffices(); track o.key) {
+            @if (reachedOffice(); as o) {
               <p class="card-office">📍 Kodee reached <strong>{{ o.city }}</strong> · {{ o.role }}</p>
             }
           </div>

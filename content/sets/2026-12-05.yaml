@@ -41,6 +41,36 @@ questions:
       - { text: "JetBrains Air", tier: "jetbrillion", aliases: ["Air"], fact: "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋" }
       - { text: "AppCode", tier: "jetbrillion", fact: "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023." }
       - { text: "Exposed", tier: "jetbrillion", fact: "Exposed is the Kotlin SQL library from JetBrains." }
+  - id: "data-structures"
+    category: "CS"
+    prompt: "Name a data structure"
+    tip: "The JetBrains debugger shows maps and lists as tables, so you can inspect them while stepping."
+    answers:
+      - { text: "Array", tier: "student", fact: "Arrays keep elements next to each other in memory, which makes them very cache-friendly." }
+      - { text: "List", tier: "student", aliases: ["linked list", "ArrayList"], fact: "A linked list inserts in O(1) but needs O(n) to find an element." }
+      - { text: "Stack", tier: "student", fact: "The call stack is why endless recursion ends in a stack overflow." }
+      - { text: "Queue", tier: "student", fact: "Breadth-first search uses a queue to visit a graph level by level." }
+      - { text: "Hash map", tier: "intern", aliases: ["hash table", "dictionary", "map"], fact: "Kotlin's mutableMapOf() keeps insertion order: it's a LinkedHashMap." }
+      - { text: "Set", tier: "intern", aliases: ["hash set"], fact: "Kotlin's setOf() keeps insertion order too: it's a LinkedHashSet." }
+      - { text: "Tree", tier: "junior", aliases: ["binary tree"], fact: "Your file system is a tree: folders are nodes, files are leaves." }
+      - { text: "Graph", tier: "junior", fact: "Dijkstra's algorithm finds shortest paths in graphs with non-negative edge weights." }
+      - { text: "Heap", tier: "junior", aliases: ["priority queue"], fact: "A binary heap gives you the minimum in O(1) and inserts in O(log n)." }
+      - { text: "Trie", tier: "medior", aliases: ["prefix tree"], fact: "Tries power autocomplete: words with the same prefix share a path." }
+      - { text: "Deque", tier: "medior", fact: "A deque adds and removes at both ends in O(1); Kotlin has ArrayDeque." }
+      - { text: "Binary search tree", tier: "medior", aliases: ["BST"], fact: "Without balancing, a binary search tree can turn into a linked list." }
+      - { text: "Red-black tree", tier: "senior", fact: "Java's TreeMap is a red-black tree." }
+      - { text: "AVL tree", tier: "senior", fact: "AVL trees (1962) were the first self-balancing binary search trees." }
+      - { text: "B-tree", tier: "senior", fact: "Most database indexes are B-trees or B+ trees." }
+      - { text: "Disjoint set", tier: "senior", aliases: ["union find", "DSU"], fact: "Union-find is the heart of Kruskal's minimum spanning tree algorithm." }
+      - { text: "Bloom filter", tier: "staff", fact: "A Bloom filter can answer \"maybe\" but never gives a false negative." }
+      - { text: "Skip list", tier: "staff", fact: "Redis uses skip lists for its sorted sets." }
+      - { text: "Segment tree", tier: "staff", fact: "Segment trees answer range queries like \"sum of a[i..j]\" in O(log n)." }
+      - { text: "Fenwick tree", tier: "staff", aliases: ["binary indexed tree", "BIT"], fact: "A Fenwick tree does prefix sums in O(log n) using a single array." }
+      - { text: "Rope", tier: "jetbrillion", fact: "Text editors use ropes to edit huge strings without copying them." }
+      - { text: "Van Emde Boas tree", tier: "jetbrillion", aliases: ["vEB tree"], fact: "A van Emde Boas tree finds the next key in O(log log U) time." }
+      - { text: "Treap", tier: "jetbrillion", fact: "A treap is a search tree by key and a heap by random priority at the same time." }
+      - { text: "Finger tree", tier: "jetbrillion", fact: "Haskell's Data.Sequence is built on finger trees." }
+      - { text: "HyperLogLog", tier: "jetbrillion", fact: "HyperLogLog counts billions of distinct items using only kilobytes of memory." }
   - id: "git-commands"
     category: "CS"
     prompt: "Name a Git command"
@@ -85,6 +115,31 @@ questions:
       - { text: "notes", tier: "jetbrillion", fact: "git notes attach extra information to commits without changing their hashes." }
       - { text: "replace", tier: "jetbrillion", fact: "git replace makes Git treat one object as another, without rewriting history." }
       - { text: "bundle", tier: "jetbrillion", fact: "git bundle packs a repository into a single file you can carry offline." }
+  - id: "math-constants"
+    category: "Maths"
+    prompt: "Name a famous mathematical constant or number"
+    tip: "Kotlin has kotlin.math.PI and kotlin.math.E built in."
+    answers:
+      - { text: "Pi", tier: "student", fact: "Pi Day is 14 March (3/14), which is also Einstein's birthday." }
+      - { text: "e", tier: "student", aliases: ["Euler's number"], fact: "e ≈ 2.71828 is the base of the natural logarithm." }
+      - { text: "Golden ratio", tier: "intern", aliases: ["phi"], fact: "Ratios of consecutive Fibonacci numbers approach the golden ratio, ≈ 1.618." }
+      - { text: "Square root of 2", tier: "intern", aliases: ["sqrt 2", "root 2"], fact: "√2 was probably the first number proven to be irrational." }
+      - { text: "i", tier: "intern", aliases: ["imaginary unit"], fact: "Euler's identity links e, i, π, 1 and 0: e^(iπ) + 1 = 0." }
+      - { text: "Euler–Mascheroni constant", tier: "junior", aliases: ["gamma", "Euler Mascheroni"], fact: "Nobody knows yet whether the Euler–Mascheroni constant γ ≈ 0.5772 is irrational." }
+      - { text: "Apéry's constant", tier: "medior", aliases: ["zeta 3"], fact: "Apéry proved in 1978 that ζ(3) ≈ 1.202 is irrational." }
+      - { text: "Feigenbaum constant", tier: "medior", fact: "Feigenbaum's constant ≈ 4.669 shows up in period doubling on the way to chaos." }
+      - { text: "Avogadro's number", tier: "medior", aliases: ["Avogadro"], fact: "Since 2019, Avogadro's number is exactly 6.02214076 × 10²³ by definition." }
+      - { text: "Catalan's constant", tier: "senior", fact: "Nobody knows yet whether Catalan's constant ≈ 0.916 is irrational." }
+      - { text: "Khinchin's constant", tier: "senior", fact: "For almost every real number, the continued fraction terms have geometric mean ≈ 2.685: Khinchin's constant." }
+      - { text: "Champernowne constant", tier: "senior", fact: "0.123456789101112… was one of the first numbers proven normal in base 10." }
+      - { text: "Glaisher–Kinkelin constant", tier: "staff", fact: "The Glaisher–Kinkelin constant ≈ 1.282 does for hyperfactorials what Stirling does for factorials." }
+      - { text: "Conway's constant", tier: "staff", fact: "Conway's constant ≈ 1.3036 is how fast the look-and-say sequence grows." }
+      - { text: "Plastic number", tier: "staff", aliases: ["plastic ratio"], fact: "The plastic number ≈ 1.3247 is the real solution of x³ = x + 1." }
+      - { text: "Graham's number", tier: "staff", fact: "Graham's number has too many digits to write down in the observable universe." }
+      - { text: "Chaitin's constant", tier: "jetbrillion", aliases: ["omega"], fact: "Chaitin's Ω is perfectly well defined, yet no program can compute it." }
+      - { text: "Mills' constant", tier: "jetbrillion", fact: "With Mills' constant A, ⌊A^(3^n)⌋ is prime for every n ≥ 1." }
+      - { text: "Skewes's number", tier: "jetbrillion", aliases: ["Skewes number"], fact: "Skewes's number was a famous bound on where π(x) first exceeds li(x)." }
+      - { text: "TREE(3)", tier: "jetbrillion", fact: "TREE(3) makes Graham's number look tiny." }
   - id: "big-o"
     category: "Maths"
     prompt: "Name a time complexity class"
@@ -105,36 +160,6 @@ questions:
       - { text: "inverse Ackermann", tier: "jetbrillion", aliases: ["O(alpha(n))", "alpha(n)"], fact: "Union-find with path compression runs in α(n), which is at most 4 for any realistic n." }
       - { text: "iterated logarithm", tier: "jetbrillion", aliases: ["log star", "O(log star n)"], fact: "log* n is at most 5 for any n you will ever meet in practice." }
       - { text: "quasi-polynomial", tier: "jetbrillion", fact: "Babai's 2015 graph isomorphism algorithm runs in quasi-polynomial time." }
-  - id: "data-structures"
-    category: "CS"
-    prompt: "Name a data structure"
-    tip: "The JetBrains debugger shows maps and lists as tables, so you can inspect them while stepping."
-    answers:
-      - { text: "Array", tier: "student", fact: "Arrays keep elements next to each other in memory, which makes them very cache-friendly." }
-      - { text: "List", tier: "student", aliases: ["linked list", "ArrayList"], fact: "A linked list inserts in O(1) but needs O(n) to find an element." }
-      - { text: "Stack", tier: "student", fact: "The call stack is why endless recursion ends in a stack overflow." }
-      - { text: "Queue", tier: "student", fact: "Breadth-first search uses a queue to visit a graph level by level." }
-      - { text: "Hash map", tier: "intern", aliases: ["hash table", "dictionary", "map"], fact: "Kotlin's mutableMapOf() keeps insertion order: it's a LinkedHashMap." }
-      - { text: "Set", tier: "intern", aliases: ["hash set"], fact: "Kotlin's setOf() keeps insertion order too: it's a LinkedHashSet." }
-      - { text: "Tree", tier: "junior", aliases: ["binary tree"], fact: "Your file system is a tree: folders are nodes, files are leaves." }
-      - { text: "Graph", tier: "junior", fact: "Dijkstra's algorithm finds shortest paths in graphs with non-negative edge weights." }
-      - { text: "Heap", tier: "junior", aliases: ["priority queue"], fact: "A binary heap gives you the minimum in O(1) and inserts in O(log n)." }
-      - { text: "Trie", tier: "medior", aliases: ["prefix tree"], fact: "Tries power autocomplete: words with the same prefix share a path." }
-      - { text: "Deque", tier: "medior", fact: "A deque adds and removes at both ends in O(1); Kotlin has ArrayDeque." }
-      - { text: "Binary search tree", tier: "medior", aliases: ["BST"], fact: "Without balancing, a binary search tree can turn into a linked list." }
-      - { text: "Red-black tree", tier: "senior", fact: "Java's TreeMap is a red-black tree." }
-      - { text: "AVL tree", tier: "senior", fact: "AVL trees (1962) were the first self-balancing binary search trees." }
-      - { text: "B-tree", tier: "senior", fact: "Most database indexes are B-trees or B+ trees." }
-      - { text: "Disjoint set", tier: "senior", aliases: ["union find", "DSU"], fact: "Union-find is the heart of Kruskal's minimum spanning tree algorithm." }
-      - { text: "Bloom filter", tier: "staff", fact: "A Bloom filter can answer \"maybe\" but never gives a false negative." }
-      - { text: "Skip list", tier: "staff", fact: "Redis uses skip lists for its sorted sets." }
-      - { text: "Segment tree", tier: "staff", fact: "Segment trees answer range queries like \"sum of a[i..j]\" in O(log n)." }
-      - { text: "Fenwick tree", tier: "staff", aliases: ["binary indexed tree", "BIT"], fact: "A Fenwick tree does prefix sums in O(log n) using a single array." }
-      - { text: "Rope", tier: "jetbrillion", fact: "Text editors use ropes to edit huge strings without copying them." }
-      - { text: "Van Emde Boas tree", tier: "jetbrillion", aliases: ["vEB tree"], fact: "A van Emde Boas tree finds the next key in O(log log U) time." }
-      - { text: "Treap", tier: "jetbrillion", fact: "A treap is a search tree by key and a heap by random priority at the same time." }
-      - { text: "Finger tree", tier: "jetbrillion", fact: "Haskell's Data.Sequence is built on finger trees." }
-      - { text: "HyperLogLog", tier: "jetbrillion", fact: "HyperLogLog counts billions of distinct items using only kilobytes of memory." }
   - id: "ml-models"
     category: "AI"
     prompt: "Name a machine learning model or algorithm"
@@ -165,28 +190,3 @@ questions:
       - { text: "Restricted Boltzmann machine", tier: "jetbrillion", aliases: ["RBM"], fact: "Restricted Boltzmann machines helped start the deep learning boom in the mid-2000s." }
       - { text: "Hopfield network", tier: "jetbrillion", fact: "John Hopfield shared the 2024 Nobel Prize in Physics, partly for Hopfield networks." }
       - { text: "Mamba", tier: "jetbrillion", aliases: ["state space model"], fact: "Mamba (2023) is a state space model that scales linearly with sequence length." }
-  - id: "math-constants"
-    category: "Maths"
-    prompt: "Name a famous mathematical constant or number"
-    tip: "Kotlin has kotlin.math.PI and kotlin.math.E built in."
-    answers:
-      - { text: "Pi", tier: "student", fact: "Pi Day is 14 March (3/14), which is also Einstein's birthday." }
-      - { text: "e", tier: "student", aliases: ["Euler's number"], fact: "e ≈ 2.71828 is the base of the natural logarithm." }
-      - { text: "Golden ratio", tier: "intern", aliases: ["phi"], fact: "Ratios of consecutive Fibonacci numbers approach the golden ratio, ≈ 1.618." }
-      - { text: "Square root of 2", tier: "intern", aliases: ["sqrt 2", "root 2"], fact: "√2 was probably the first number proven to be irrational." }
-      - { text: "i", tier: "intern", aliases: ["imaginary unit"], fact: "Euler's identity links e, i, π, 1 and 0: e^(iπ) + 1 = 0." }
-      - { text: "Euler–Mascheroni constant", tier: "junior", aliases: ["gamma", "Euler Mascheroni"], fact: "Nobody knows yet whether the Euler–Mascheroni constant γ ≈ 0.5772 is irrational." }
-      - { text: "Apéry's constant", tier: "medior", aliases: ["zeta 3"], fact: "Apéry proved in 1978 that ζ(3) ≈ 1.202 is irrational." }
-      - { text: "Feigenbaum constant", tier: "medior", fact: "Feigenbaum's constant ≈ 4.669 shows up in period doubling on the way to chaos." }
-      - { text: "Avogadro's number", tier: "medior", aliases: ["Avogadro"], fact: "Since 2019, Avogadro's number is exactly 6.02214076 × 10²³ by definition." }
-      - { text: "Catalan's constant", tier: "senior", fact: "Nobody knows yet whether Catalan's constant ≈ 0.916 is irrational." }
-      - { text: "Khinchin's constant", tier: "senior", fact: "For almost every real number, the continued fraction terms have geometric mean ≈ 2.685: Khinchin's constant." }
-      - { text: "Champernowne constant", tier: "senior", fact: "0.123456789101112… was one of the first numbers proven normal in base 10." }
-      - { text: "Glaisher–Kinkelin constant", tier: "staff", fact: "The Glaisher–Kinkelin constant ≈ 1.282 does for hyperfactorials what Stirling does for factorials." }
-      - { text: "Conway's constant", tier: "staff", fact: "Conway's constant ≈ 1.3036 is how fast the look-and-say sequence grows." }
-      - { text: "Plastic number", tier: "staff", aliases: ["plastic ratio"], fact: "The plastic number ≈ 1.3247 is the real solution of x³ = x + 1." }
-      - { text: "Graham's number", tier: "staff", fact: "Graham's number has too many digits to write down in the observable universe." }
-      - { text: "Chaitin's constant", tier: "jetbrillion", aliases: ["omega"], fact: "Chaitin's Ω is perfectly well defined, yet no program can compute it." }
-      - { text: "Mills' constant", tier: "jetbrillion", fact: "With Mills' constant A, ⌊A^(3^n)⌋ is prime for every n ≥ 1." }
-      - { text: "Skewes's number", tier: "jetbrillion", aliases: ["Skewes number"], fact: "Skewes's number was a famous bound on where π(x) first exceeds li(x)." }
-      - { text: "TREE(3)", tier: "jetbrillion", fact: "TREE(3) makes Graham's number look tiny." }

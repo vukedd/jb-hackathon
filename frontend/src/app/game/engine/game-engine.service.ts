@@ -11,7 +11,6 @@ import {
   QUESTIONS_PER_SESSION,
   READ_MS,
   RESOLVED_MS,
-  THANK_YOU_MS,
   climbMsFor,
 } from '../../core/config/game.config';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
@@ -36,7 +35,6 @@ const PHASE_DURATION: Partial<Record<Phase, number>> = {
   reading: READ_MS,
   answering: ANSWER_MS,
   resolved: RESOLVED_MS,
-  thanks: THANK_YOU_MS,
 };
 
 export interface WrongGuess {
@@ -72,6 +70,8 @@ export class GameEngine implements OnDestroy {
   readonly username = signal('');
   readonly sessionId = signal('');
   readonly finalResult = signal<SessionResult | null>(null);
+  /** The player left an email on the email screen (the results page thanks them). */
+  readonly emailSent = signal(false);
 
   readonly totalQuestions = computed(() =>
     Math.min(QUESTIONS_PER_SESSION, this.questionSet()?.questions.length ?? QUESTIONS_PER_SESSION),
@@ -200,16 +200,18 @@ export class GameEngine implements OnDestroy {
     if (this.phase() === 'resolved' && this.showResultCard()) this.advance(this.clock.now());
   }
 
-  /** Summary → email. */
-  continueToEmail(): void {
-    if (this.phase() === 'summary') this.enter('email', this.clock.now());
-  }
-
+  /** Email screen → results page. `null` = skipped. */
   submitEmail(email: string | null): void {
     if (this.phase() !== 'email') return;
     const clean = email?.trim();
     if (clean) void this.outbox.attachEmail(this.sessionId(), clean).catch((e) => console.error(e));
-    this.enter('thanks', this.clock.now());
+    this.emailSent.set(!!clean);
+    this.enter('summary', this.clock.now());
+  }
+
+  /** Results page "Play again": back to Home for the next player. */
+  playAgain(): void {
+    if (this.phase() === 'summary') this.finish();
   }
 
   /** Stops the game without navigating (used when the page is destroyed). */
@@ -219,6 +221,7 @@ export class GameEngine implements OnDestroy {
     this.deadline.set(null);
     this.questionSet.set(null);
     this.results.set([]);
+    this.emailSent.set(false);
     this.resetQuestionState();
   }
 
@@ -257,11 +260,8 @@ export class GameEngine implements OnDestroy {
           this.questionIndex.update((i) => i + 1);
           this.enterReading(at);
         } else {
-          this.enterSummary(at);
+          this.finishGame(at);
         }
-        break;
-      case 'thanks':
-        this.finish();
         break;
       default:
         this.deadline.set(null);
@@ -298,7 +298,8 @@ export class GameEngine implements OnDestroy {
     this.enter('resolved', at);
   }
 
-  private enterSummary(at: number): void {
+  /** Last question done: save the run, then ask for the email (the results page comes after it). */
+  private finishGame(at: number): void {
     const set = this.questionSet()!;
     const result: SessionResult = {
       id: this.sessionId(),
@@ -312,7 +313,7 @@ export class GameEngine implements OnDestroy {
       distance: this.totalDistance(),
     };
     this.finalResult.set(result);
-    this.enter('summary', at);
+    this.enter('email', at);
     // Saved right away, before the email screen, so it is not lost if the player walks off.
     void this.outbox.enqueue(result).catch((e) => console.error(e));
   }

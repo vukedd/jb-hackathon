@@ -11,7 +11,6 @@ import {
   INTRO_MS,
   READ_MS,
   RESOLVED_MS,
-  THANK_YOU_MS,
   climbMsFor,
 } from '../../core/config/game.config';
 import { QuestionSetRepository } from '../../core/content/question-set.repository';
@@ -157,7 +156,7 @@ describe('GameEngine (FakeClock)', () => {
     expect(engine.resolvedOutcome()).toBe('timeout');
   });
 
-  it('full game: 6 questions → summary (queued in outbox) → email → thanks → home', async () => {
+  it('full game: 6 questions → email (queued in outbox) → results page → home', async () => {
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     TestBed.inject(PlayerSession).username.set('ana_dev');
@@ -180,7 +179,7 @@ describe('GameEngine (FakeClock)', () => {
       clock.advance(RESOLVED_MS);
     }
 
-    expect(engine.phase()).toBe('summary');
+    expect(engine.phase()).toBe('email');
     expect(engine.kodeeState()).toBe('celebrating');
     const result = engine.finalResult()!;
     expect(result.answers.length).toBe(6);
@@ -195,13 +194,12 @@ describe('GameEngine (FakeClock)', () => {
     expect(queued.session).not.toHaveProperty('distance');
     expect(queued.distance).toBe(result.distance);
 
-    engine.continueToEmail();
-    expect(engine.phase()).toBe('email');
     engine.submitEmail('ana@example.com');
-    expect(engine.phase()).toBe('thanks');
+    expect(engine.phase()).toBe('summary');
+    expect(engine.emailSent()).toBe(true);
     await vi.waitFor(async () => expect((await storage.get('outbox', result.id))?.contact).toEqual({ email: 'ana@example.com' }));
 
-    clock.advance(THANK_YOU_MS);
+    engine.playAgain();
     expect(engine.phase()).toBe('idle');
     expect(navigate).toHaveBeenCalledWith('/');
     expect(TestBed.inject(PlayerSession).username()).toBeNull();

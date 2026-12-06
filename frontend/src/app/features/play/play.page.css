@@ -68,11 +68,10 @@
   }
 }
 
-/* Results, email and thanks: a dark card floating over the map. */
+/* Email and results: a dark card floating over the map. */
 @media (min-width: 640px) {
   .page > .pane > app-summary-view,
-  .page > .pane > app-email-view,
-  .page > .pane > app-thanks-view {
+  .page > .pane > app-email-view {
     max-width: 700px;
     margin: auto;
     padding: 28px 32px;
@@ -174,5 +173,17 @@
   .page > app-office-map.side,
   .page > .pane {
     transition: none;
+  }
+}
+
+/* Phones, email screen: no map strip, so the form (and Send / Skip) fits without scrolling,
+   also with the on-screen keyboard open. */
+@media (max-width: 639px) {
+  .page.email > .side {
+    display: none;
+  }
+
+  .page.email > .pane {
+    flex: 1 1 auto;
   }
 }
