@@ -23,23 +23,10 @@ const TIERS = [
 
 // tier -> list of "text|alias|alias"
 const Q = [
-  // Order = difficulty curve: an easy warm-up first, building up to the hardest at #5, then a medium,
-  // fun one to finish on (so the game does not end on a timeout).
+  // Order = difficulty curve: an easy warm-up, the hardest (Big-O) at #4, and the JetBrains question last:
+  // at the booth it is the fun finale, and a hint flies over ("JetBrains Air", a One in a JetBrillion answer;
+  // see QUESTION_HINTS in frontend game.config.ts).
   // Tiers: student = what most people say first … jetbrillion = what almost nobody thinks of.
-  {
-    id: 'jetbrains-products',
-    category: 'CS',
-    prompt: 'Name a JetBrains product (IDE, tool or language)',
-    answers: {
-      student: ['IntelliJ IDEA|IntelliJ|IDEA|IntelliJ IDEA Ultimate|IntelliJ IDEA Community', 'Kotlin'],
-      intern: ['PyCharm|PyCharm Community|PyCharm Professional', 'WebStorm', 'Android Studio', 'ReSharper'],
-      junior: ['Rider', 'GoLand', 'PhpStorm', 'CLion', 'Toolbox App|Toolbox', 'JetBrains Mono', 'JetBrains AI Assistant|AI Assistant'],
-      medior: ['DataGrip', 'RubyMine', 'RustRover', 'YouTrack', 'TeamCity', 'dotPeek', 'IdeaVim', 'JetBrains Academy|Hyperskill'],
-      senior: ['Qodana', 'Space', 'Code With Me', 'Gateway', 'Compose Multiplatform|Compose for Desktop', 'dotTrace', 'dotMemory', 'dotCover', 'Hub', 'Kotlin Notebook'],
-      staff: ['Fleet', 'Junie', 'Writerside', 'DataSpell', 'Ktor', 'Aqua', 'Kotlin Multiplatform|KMP', 'Upsource', 'Projector', 'Amper', 'Kover', 'Dokka', 'PyCharm Edu|IntelliJ IDEA Edu|EduTools'],
-      jetbrillion: ['MPS|Meta Programming System', 'Datalore', 'Grazie', 'JetBrains Air|Air', 'AppCode', 'Exposed', 'Mellum', 'Koog', 'CodeCanvas', 'Ring UI', 'dotUltimate', 'ReSharper C++', 'Big Data Tools'],
-    },
-  },
   {
     id: 'data-structures',
     category: 'CS',
@@ -109,6 +96,20 @@ const Q = [
       senior: ['Gradient boosting|XGBoost', 'GAN|generative adversarial network', 'Autoencoder', 'PCA|principal component analysis', 'GRU|gated recurrent unit', 'YOLO', 'Word2Vec', 'LightGBM', 'Elastic net', 'Gaussian mixture model|GMM', 'Hidden Markov model|HMM', 'Bayesian network', 'Deep Q-network|DQN', 't-SNE', 'Linear discriminant analysis|LDA', 'AlphaGo|AlphaZero', 'U-Net'],
       staff: ['Diffusion model', 'Variational autoencoder|VAE', 'Mixture of experts|MoE', 'DBSCAN', 'CatBoost', 'UMAP', 'Isolation forest', 'Extra trees|extremely randomized trees', 'Graph neural network|GNN', 'Vision transformer|ViT', 'Siamese network', 'PPO|proximal policy optimization', 'Apriori', 'Mean shift', 'Spectral clustering', 'Gaussian process', 'Monte Carlo tree search|MCTS'],
       jetbrillion: ['Kolmogorov–Arnold network|KAN', 'Restricted Boltzmann machine|RBM', 'Hopfield network', 'Mamba|state space model', 'Self-organizing map|SOM|Kohonen map', 'Echo state network|reservoir computing', 'Neural ODE', 'Capsule network|CapsNet', 'Conditional random field|CRF', 'Liquid neural network', 'NeRF|neural radiance field', 'Spiking neural network|SNN', 'Deep belief network|DBN', 'Normalizing flow', 'RWKV'],
+    },
+  },
+  {
+    id: 'jetbrains-products',
+    category: 'CS',
+    prompt: 'Name a JetBrains product (IDE, tool or language)',
+    answers: {
+      student: ['IntelliJ IDEA|IntelliJ|IDEA|IntelliJ IDEA Ultimate|IntelliJ IDEA Community', 'Kotlin'],
+      intern: ['PyCharm|PyCharm Community|PyCharm Professional', 'WebStorm', 'Android Studio', 'ReSharper'],
+      junior: ['Rider', 'GoLand', 'PhpStorm', 'CLion', 'Toolbox App|Toolbox', 'JetBrains Mono', 'JetBrains AI Assistant|AI Assistant'],
+      medior: ['DataGrip', 'RubyMine', 'RustRover', 'YouTrack', 'TeamCity', 'dotPeek', 'IdeaVim', 'JetBrains Academy|Hyperskill'],
+      senior: ['Qodana', 'Space', 'Code With Me', 'Gateway', 'Compose Multiplatform|Compose for Desktop', 'dotTrace', 'dotMemory', 'dotCover', 'Hub', 'Kotlin Notebook'],
+      staff: ['Fleet', 'Junie', 'Writerside', 'DataSpell', 'Ktor', 'Aqua', 'Kotlin Multiplatform|KMP', 'Upsource', 'Projector', 'Amper', 'Kover', 'Dokka', 'PyCharm Edu|IntelliJ IDEA Edu|EduTools'],
+      jetbrillion: ['MPS|Meta Programming System', 'Datalore', 'Grazie', 'JetBrains Air|Air', 'AppCode', 'Exposed', 'Mellum', 'Koog', 'CodeCanvas', 'Ring UI', 'dotUltimate', 'ReSharper C++', 'Big Data Tools'],
     },
   },
 ];

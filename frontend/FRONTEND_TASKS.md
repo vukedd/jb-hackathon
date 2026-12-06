@@ -1,4 +1,4 @@
-# Jetbrillion: Frontend Status Board
+| F10.6 | Finish screen: whole-world map | ✅ | `<app-office-map world>`: framed Madrid … Boston (8:3), every office a dot with its name, no buildings, other players as dots, smaller Kodee without a name tag; the results card is 1000 px wide on ≥ 1024 px. Next (README #19): a zoomed Europe view, or zoom to where the player travelled. || F7.2 | Office trip map (Dokle-style) | ✅ | `shared/office-map` + `game/journey/offices.ts`: meters = game km along Belgrade → Munich → Prague → Berlin → Warsaw → Amsterdam (HQ) → London → Madrid → Paphos → Limassol → Yerevan → Shanghai → Foster City → Marlton → Boston (6000 km = a perfect game). Map: `public/map/world.svg` (Natural Earth 110m, public domain; Americas drawn on a copy to the east). **Follow mode** (Home, Play): a fixed zoom centred on Kodee, the map glides under him (`PHONE_VIEW_WIDTH` 120 on phones, `WIDE_VIEW_WIDTH` 300 on wider screens); HUD in the top-left corner = km, last office, next office (no other players). **During a game no other players are drawn** (they are on the finish screen and the leaderboard). Polish (README #19): labels can still crowd in Europe. || F3.3 | Ladder | ⛔ unused | Replaced by the office trip map (F7.2). `shared/ladder/**` is no longer used anywhere: delete it (README open issue #5). || F3.2 | Kodee: 7 states | ✅ | **Animation lane.** Redrawn from JetBrains' official asset pack (`kotlin_mascot_2.zip`, linked from the [Kotlin Mascot Guidelines](https://resources.jetbrains.com/storage/products/kotlin/docs/Kotlin_Mascot_Guidelines.pdf) v2.1): body and ears, visor, ring eyes, smile and legs use the official paths (viewBox 150, color `#7F52FF`). States: idle waves and blinks, climbing (travelling) hops with arms going, nervous frowns, sweats and glances, panicking has "frightened" eyes and flailing arms, **facepalm** (wrong guess, was "faceplant") puts a hand over the eyes, frowns and shakes his head, disappointed has "sad" brows and a tear, celebrating has "happy" ∩∩ eyes and both arms up. Guideline rules: don't change proportions, the 4° tilt is built into the drawing, eyes and mouth move together. |# Jetbrillion: Frontend Status Board
 
 > Source of truth for **what is done** and **who owns what**. Update it in the same commit as the work.
 > Spec: `../JETBRILLION_PLAN.md` (repo root, the only copy) · Project status, how to run, open issues: `../README.md` · Angular rules: `ai_agent_instructions.md`.
@@ -83,7 +83,7 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 |---|------|--------|-------|
 | F3.1 | Routes + IDE shell | ✅ | `/`, `/leaderboard`, `/username`, `/play` (guard → `/username`), `/setup`. Tabs: Welcome.kt, Game.kt, Leaderboard.kt. |
 | F3.2 | Kodee: 7 states | 🟡 | **Animation lane.** Redrawn from JetBrains' official asset pack (`kotlin_mascot_2.zip`, linked from the [Kotlin Mascot Guidelines](https://resources.jetbrains.com/storage/products/kotlin/docs/Kotlin_Mascot_Guidelines.pdf) v2.1): body and ears, visor, ring eyes, smile and legs use the official paths (viewBox 150, color `#7F52FF`). Faces follow the official emotions: idle waves and blinks, climbing goes hand over hand, nervous frowns, sweats and glances, panicking has "frightened" eyes and flailing arms, faceplant has "shocked" eyes, disappointed has "sad" brows and a tear, celebrating has "happy" ∩∩ eyes and both arms up. Guideline rules: don't change proportions, the 4° tilt is built into the drawing, eyes and mouth move together, avoid low-contrast backgrounds. Still to polish: the faceplant fall looks basic. |
-| F3.3 | Ladder | 🟡 | **Animation lane.** Endless, meters-based, biome per career level, markers "150 m · Intern · Forest Canopy". Climb animates over `CLIMB_MS`. Polish: pixel-art biomes, Kodee hand-over-hand climbing, parallax. |
+| F3.3 | Ladder | ⛔ deleted | Replaced by the office trip map (F7.2); `shared/ladder/**` deleted in PR #12. |
 | F3.4 | Timer bar | ✅ | `shared/timer-bar`, scaleX only, amber ≤ 15 s, red pulse ≤ 5 s. |
 | F3.5 | Home | ✅ | Start (disabled "Setting up…" without content), Leaderboard, tier legend, dev-only design controls, update banner. |
 | F3.6 | Username | ✅ | Rules in `core/config/username-rules.ts`; the blocklist is the shared `contract/username_blocklist.json`, matched on normalized text exactly like the server. |
@@ -114,16 +114,9 @@ Run each agent in its own git worktree/branch. **Stay inside your folders.** If 
 
 ## Open work (pick these up)
 
-| Lane | Task |
-|------|------|
-| Animation | Polish the 7 Kodee states (F3.2) and the ladder art (F3.3). Keep transform/opacity only plus a reduced-motion fallback. Rival flags (`.rival` in `ladder.css`) are placeholders too: on big climbs they flash past in ~0.1 s, so consider a short slow-down or a "passed X!" toast. |
-| Core / Screens | Decide whether the mute toggle resets for each new player (kiosk), or moves to the setup screen. |
-| Content | ~~Grow every question to ≥ 30 answers~~ done 2026-12-06 (42–77 each). A different set per fair day once the dates are known. `build-fixtures.mjs` now writes `content/sets/*.yaml` too (2026-12-05 … 12-12, same set each day). |
-| Screens | Landscape-tablet layout pass; a better intro screen; consent text placeholder on the email screen for the real fair. |
-| QA | Run E2E on the real tablets; add a Playwright mobile/tablet viewport project. |
-| Core | Optional (plan Part 5): show the 1–2 rarest answers on the result card ("A JetBrillion would have said: `rerere`"). |
-| ~~Server team~~ | **Done 2026-12-05** (F8): contract confirmed, server S1–S4 done, `limit` max 100, `fact`/`tip` served. |
-| Screens | The ladder (`shared/ladder/**`) is unused: delete it once nobody wants it back. |
+The one up-to-date list of open issues, decisions and ideas is **README.md → "Open issues"** (updated 2026-12-06).
+Frontend items there: #1 input security, #2 blocklist false positives, #6 leaderboard card on desktop,
+#11 QR code instead of links on shared tablets, #13 mute toggle, #14 font, #15 tab names, #19 finish map zoom, #20 landscape tablets, #21 sprites, #22 real devices.
 
 ## F7: Hackathon features (everyone on the ladder, office map, JetBrains Air tips)
 
@@ -226,6 +219,8 @@ On tablet/desktop (≥640 px) the trip map fills the whole page and the content 
 | F10.11 | Phone testing over the LAN | ✅ | `npm run start:api -- --host 0.0.0.0`, open `http://<PC IP>:4200`. Plain http has no `crypto.randomUUID`, so `game/engine/uuid.ts` falls back to `getRandomValues`. No service worker on http (offline mode needs https or localhost). |
 | F10.12 | Polish after play-testing | ✅ | Welcome page: levels and feature chips removed. Web camera follows Kodee centred (`WIDE_VIEW_WIDTH`). No other players on the map during the game (finish screen + leaderboard still show them). Finish world map: framed Madrid…Boston, 8:3, wider results card on ≥1024 px, smaller Kodee. Wrong guess: Kodee face-palms (`facepalm`, was `faceplant`). Sounds: bell when answering starts, "next" when the result closes, heartbeat + alarm on the last 5 s. |
 | F10.13 | Email before the results page | ✅ | Game end → email screen with a short result (level, km, place today; "You're in the top 3" headline when on the podium) → results page (answers, world map, podium, Instagram/careers, "✔ Thanks" when an email was sent) → "Done · next player". The thanks screen and `THANK_YOU_MS` are gone; `engine.playAgain()` returns Home. Result card shows only the last office reached. Send is the big email button, Skip the small one. |
+| F10.14 | Load-test tools | ✅ | `scripts/crowd-test.mjs` (N real browsers play together) and `scripts/crowd-api-test.mjs` (N virtual players). 2026-12-06 on Render: 150 players at once, every game scored correctly, sending a game < 0.1 s. |
+| F10.15 | JetBrains question last + flying hint; email for everyone | ✅ | Order: data structures → Git → math constants → Big-O → ML → JetBrains products (finale). In the last `HINT_AT_MS` (10 s) of a question listed in `QUESTION_HINTS` (game.config.ts) a plane tows a "Psst… try JetBrains Air!" banner across the screen (`engine.flyingHint()`, rendered in play.page). Email screen: always "Stay in touch with us" (no top-3-only heading); thanks line "We'll stay in touch". |
 
 ## Test log
 

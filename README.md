@@ -39,7 +39,7 @@ Branches: `main` (backend merged in PR #1), `backend`, `frontend` (frontend + in
 | **Frontend** | Plan milestones C1–C5 done except testing on the real tablets. The game is playable end to end, works offline (IndexedDB + service worker + outbox), and has the office trip map, 7 Kodee states, sound, and the "JetBrains Air suggests" result card. Details in `FRONTEND_TASKS.md`. |
 | **Integration** | Done 2026-12-05 and tested: a full game against the real Go server serving the production build (`npm run e2e:api`). |
 | **Content** | 6 questions, 156 answers, 155 facts. The same set for every day from 2026-12-05 to 2026-12-12 (the fair dates are not known yet). |
-| **Deploy** | `backend/deploy/` (Docker Compose + Caddy for HTTPS) exists; **not tried end to end yet**. |
+| **Deploy** | Hosted on Render (https://jb-hackathon.onrender.com/). Load-tested 2026-12-06: 150 players at once, every game scored, sending a game < 0.1 s. `backend/deploy/` (Docker Compose + Caddy) is an alternative, not tried. |
 
 ## How to run
 
@@ -75,16 +75,18 @@ For the booth with HTTPS, see `backend/deploy/docker-compose.yml` and `Caddyfile
 
 ## How to test
 
-| What | Command | Last result (2026-12-05) |
+| What | Command | Last result (2026-12-06) |
 |------|---------|--------------------------|
 | Backend: vet + all tests | `cd backend; go vet ./...; go test ./...` | all pass |
 | Content validity | `cd backend; go run ./cmd/jetbrillion validate-content ../content` | 8 sets OK |
-| Frontend unit tests | `cd frontend; npm test` | 90/90 |
+| Frontend unit tests | `cd frontend; npm test` | 114/114 |
 | E2E with the mock and a fake API | `cd frontend; npm run e2e` (first time: `npx playwright install chromium`) | 3/3 |
 | E2E against the real Go server | `cd frontend; npm run e2e:api` | 1/1 |
 | API by hand | open `backend/requests.http`, pick the `dev` environment, Run All | |
+| N real browsers play together | `cd frontend; node scripts/crowd-test.mjs <url> 6` | 6/6 on Render |
+| Server load (N virtual players) | `cd frontend; node scripts/crowd-api-test.mjs <url> 150` | 150/150 on Render |
 
-Things to try by hand: wrong guesses (Kodee faceplants), letting the timer run out, going offline in DevTools mid-game and back online (the outbox submits exactly once), a blocked username, the leaderboard page, the setup screen (Sync now, dead letters).
+Things to try by hand: wrong guesses (Kodee face-palms), letting the timer run out, going offline in DevTools mid-game and back online (the outbox submits exactly once), a blocked username, the leaderboard page, the setup screen (Sync now, dead letters).
 
 ## Operator cheat sheet (server)
 
@@ -105,14 +107,42 @@ In Docker, prefix these with `docker compose exec app /app/jetbrillion ...`. Con
 
 ## Open issues
 
+The one up-to-date list (updated 2026-12-06). Board details per task: `frontend/FRONTEND_TASKS.md`.
+
+### Can be done now (no decision needed)
+
 | # | Issue | Owner |
 |---|-------|-------|
-| 1 | **Fair dates unknown.** All 8 placeholder days (2026-12-05 … 12) serve the same 6 questions. Needed: the real dates (`FIRST_DATE`/`LAST_DATE` in `build-fixtures.mjs`) and a different set per fair day. | Content |
-| 2 | ~~Questions below 30 answers~~ **Done 2026-12-06:** every question now has 42–77 answers (products 57, data structures 67, git 77, math 52, big-O 42, ML 76); the validator shows 0 warnings. Every answer has a fun fact for the result card. | Content |
-| 3 | **Blocklist false positives:** substring matching blocks real names: `shit` → *Kshitij*, `peder` → *Peder*, `admin` → *badminton*, `picka` → *Pickard*. Needs an allowlist or word-boundary rules (same change on both sides), plus the names added to `TestSharedBlocklist`. | Backend + Frontend |
-| 4 | **The generator rewrites every day**, including today: a careless content edit during the fair changes answer IDs mid-day. Consider freezing past and current days. | Content |
-| 5 | **No `.gitattributes`:** Windows checks out CRLF, so local `gofmt -l` flags every Go file (CI on Linux is fine). Add `*.go text eol=lf` (or `* text=auto eol=lf`). | Anyone |
-| 6 | **Docker image and HTTPS deploy not tried** (`backend/deploy`), including installing Caddy's local CA on the tablets. | Backend |
-| 7 | **Real-tablet testing** (performance, landscape layout, kiosk mode). | QA |
-| 8 | Unused ladder code (`frontend/src/app/shared/ladder/**`); mute toggle per player or on the setup screen; email consent text for the real fair. | Frontend / Product |
-| 9 | `frontend` is not merged into `main` yet: open a PR once the team has reviewed it. | Team |
+| 1 | **Simple input security** for answers, names and email (length limits, odd characters, what the server accepts). Next topic. | Backend + Frontend |
+| 2 | **Blocklist false positives:** substring matching blocks real names: `shit` → *Kshitij*, `peder` → *Peder*, `admin` → *badminton*, `picka` → *Pickard*. Needs word-boundary rules or an allowlist (same change on both sides), plus the names added to `TestSharedBlocklist`. | Backend + Frontend |
+| 3 | **Test players on Render:** ~170 `load_*` / `crowd_*` runs from the load tests on 2026-12-06. Delete them (or use the admin hide) before real players play. | Backend |
+| 4 | **No `.gitattributes`:** Windows checks out CRLF, so local `gofmt -l` flags every Go file (CI on Linux is fine). Add `*.go text eol=lf` (or `* text=auto eol=lf`). | Anyone |
+| 5 | ~~Unused ladder code~~ **Done 2026-12-06** (PR #12): `shared/ladder/**` deleted. | Frontend |
+| 6 | **Leaderboard page on desktop:** the card is slightly cut off at the bottom (scrolls). | Frontend |
+
+### Needs a decision
+
+| # | Question | Owner |
+|---|----------|-------|
+| 7 | **Prizes and cheating:** the API is open (no device key since PR #7) and the app downloads every answer with its level, so a perfect 6000 km run can be faked with a script. Acceptable, or staff confirm winners at the booth / limit submissions? | Product |
+| 8 | **https for players' phones:** offline mode (service worker) needs https. Render gives https: is the Render address the one used at the fair (QR code)? | Product + Backend |
+| 9 | **Fair dates unknown.** All 8 placeholder days (2026-12-05 … 12) serve the same 6 questions. Needed: the real dates (`FIRST_DATE`/`LAST_DATE` in `build-fixtures.mjs`) and a different set per fair day. | Content |
+| 10 | ~~Questions below 30 answers~~ **Done 2026-12-06** (PR #11): every question now has 42–77 answers (products 57, data structures 67, git 77, math 52, big-O 42, ML 76); the validator shows 0 warnings. Every answer has a fun fact for the result card. | Content |
+| 11 | **Instagram / careers links on shared booth tablets** open outside the game: show a QR code there instead? | Product |
+| 12 | **Email consent text** for the real fair (legal wording). | Product |
+| 13 | **Mute toggle:** reset for each new player (kiosk) or move to the setup screen? | Product |
+| 14 | **Font:** keep the pixel font (Silkscreen) or switch to JetBrains Sans / Inter? | Product |
+| 15 | **Tab names:** keep "Welcome.kt / Game.kt / Leaderboard.kt" or plain names? | Product |
+| 16 | **Barcelona office** on the route: changes the km of every later office (FRONTEND_TASKS F9.4). | Product |
+
+### Later / nice to have
+
+| # | Idea | Owner |
+|---|------|-------|
+| 17 | **Content safety during the fair:** the generator rewrites every day, including today, so an edit mid-day changes answer IDs (and reordering questions rejects today's unsent games). Freeze past and current days. | Content |
+| 18 | **Question difficulty from real data:** average km and timeouts per question, to order each day's questions (today: easy → hardest at #5 → medium finish, by judgement). | Content |
+| 19 | **Finish map:** a zoomed Europe view, or zoom to where the player travelled; office labels still crowd in Europe. | Frontend |
+| 20 | **Landscape-tablet layout** and a nicer intro screen. | Frontend |
+| 21 | **Building sprites:** Paphos and Yerevan are approximate (FRONTEND_TASKS F9.2). | Frontend |
+| 22 | **Real-device testing:** booth tablets (performance, kiosk mode) and players' phones at the fair. | QA |
+| 23 | **Docker / Caddy deploy** (`backend/deploy`) not tried; only needed if not using Render. | Backend |

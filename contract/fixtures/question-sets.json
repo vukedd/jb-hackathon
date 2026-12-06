@@ -40,445 +40,11 @@
     {
       "id": "2026-12-10",
       "date": "2026-12-10",
-      "version": "1ae13b36",
+      "version": "fb765e2a",
       "questions": [
         {
-          "id": "jetbrains-products",
-          "position": 1,
-          "category": "CS",
-          "prompt": "Name a JetBrains product (IDE, tool or language)",
-          "ignorePrefixes": [],
-          "tip": "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings.",
-          "answers": [
-            {
-              "id": "intellijidea",
-              "text": "IntelliJ IDEA",
-              "aliases": [
-                "IntelliJ",
-                "IDEA",
-                "IntelliJ IDEA Ultimate",
-                "IntelliJ IDEA Community"
-              ],
-              "tier": "student",
-              "fact": "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform."
-            },
-            {
-              "id": "kotlin",
-              "text": "Kotlin",
-              "aliases": [],
-              "tier": "student",
-              "fact": "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island."
-            },
-            {
-              "id": "pycharm",
-              "text": "PyCharm",
-              "aliases": [
-                "PyCharm Community",
-                "PyCharm Professional"
-              ],
-              "tier": "intern",
-              "fact": "PyCharm is one of the most popular Python IDEs and has a free edition."
-            },
-            {
-              "id": "webstorm",
-              "text": "WebStorm",
-              "aliases": [],
-              "tier": "intern",
-              "fact": "Since 2024, WebStorm has been free for non-commercial use."
-            },
-            {
-              "id": "androidstudio",
-              "text": "Android Studio",
-              "aliases": [],
-              "tier": "intern",
-              "fact": "Android Studio is Google's IDE, built on the IntelliJ Platform."
-            },
-            {
-              "id": "resharper",
-              "text": "ReSharper",
-              "aliases": [],
-              "tier": "intern",
-              "fact": "ReSharper, the JetBrains extension for .NET in Visual Studio, came out in 2004."
-            },
-            {
-              "id": "rider",
-              "text": "Rider",
-              "aliases": [],
-              "tier": "junior",
-              "fact": "Rider puts ReSharper's .NET engine inside the IntelliJ Platform."
-            },
-            {
-              "id": "goland",
-              "text": "GoLand",
-              "aliases": [],
-              "tier": "junior",
-              "fact": "GoLand's early-access codename was Gogland."
-            },
-            {
-              "id": "phpstorm",
-              "text": "PhpStorm",
-              "aliases": [],
-              "tier": "junior",
-              "fact": "PhpStorm includes everything WebStorm does, plus PHP."
-            },
-            {
-              "id": "clion",
-              "text": "CLion",
-              "aliases": [],
-              "tier": "junior",
-              "fact": "CLion is the JetBrains IDE for C and C++, with CMake support built in."
-            },
-            {
-              "id": "toolboxapp",
-              "text": "Toolbox App",
-              "aliases": [
-                "Toolbox"
-              ],
-              "tier": "junior",
-              "fact": "The Toolbox App installs and updates all your JetBrains IDEs from one place."
-            },
-            {
-              "id": "jetbrainsmono",
-              "text": "JetBrains Mono",
-              "aliases": [],
-              "tier": "junior",
-              "fact": "JetBrains Mono is a free, open-source font made for reading code, with ligatures."
-            },
-            {
-              "id": "jetbrainsaiassistant",
-              "text": "JetBrains AI Assistant",
-              "aliases": [
-                "AI Assistant"
-              ],
-              "tier": "junior",
-              "fact": "JetBrains AI Assistant brings completion, chat and refactoring help into the IDE."
-            },
-            {
-              "id": "datagrip",
-              "text": "DataGrip",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "DataGrip is the JetBrains IDE for databases and SQL."
-            },
-            {
-              "id": "rubymine",
-              "text": "RubyMine",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "RubyMine is the JetBrains IDE for Ruby and Rails."
-            },
-            {
-              "id": "rustrover",
-              "text": "RustRover",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "RustRover, the JetBrains IDE for Rust, was announced in 2023."
-            },
-            {
-              "id": "youtrack",
-              "text": "YouTrack",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "YouTrack is JetBrains' issue tracker and project management tool."
-            },
-            {
-              "id": "teamcity",
-              "text": "TeamCity",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "TeamCity is JetBrains' CI/CD server."
-            },
-            {
-              "id": "dotpeek",
-              "text": "dotPeek",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "dotPeek is a free .NET decompiler: it turns compiled assemblies back into C#."
-            },
-            {
-              "id": "ideavim",
-              "text": "IdeaVim",
-              "aliases": [],
-              "tier": "medior",
-              "fact": "IdeaVim brings Vim modes and keybindings to every JetBrains IDE."
-            },
-            {
-              "id": "jetbrainsacademy",
-              "text": "JetBrains Academy",
-              "aliases": [
-                "Hyperskill"
-              ],
-              "tier": "medior",
-              "fact": "JetBrains Academy teaches programming through hands-on projects."
-            },
-            {
-              "id": "qodana",
-              "text": "Qodana",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "Qodana runs the JetBrains IDE inspections in your CI pipeline."
-            },
-            {
-              "id": "space",
-              "text": "Space",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "Space was JetBrains' all-in-one platform for teams: Git hosting, CI, chats and docs."
-            },
-            {
-              "id": "codewithme",
-              "text": "Code With Me",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "Code With Me lets you pair-program inside the IDE in real time."
-            },
-            {
-              "id": "gateway",
-              "text": "Gateway",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "JetBrains Gateway connects your IDE to a remote machine for remote development."
-            },
-            {
-              "id": "composemultiplatform",
-              "text": "Compose Multiplatform",
-              "aliases": [
-                "Compose for Desktop"
-              ],
-              "tier": "senior",
-              "fact": "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web."
-            },
-            {
-              "id": "dottrace",
-              "text": "dotTrace",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "dotTrace is the JetBrains performance profiler for .NET."
-            },
-            {
-              "id": "dotmemory",
-              "text": "dotMemory",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "dotMemory is the JetBrains memory profiler for .NET: it helps you find leaks."
-            },
-            {
-              "id": "dotcover",
-              "text": "dotCover",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "dotCover measures code coverage for .NET unit tests."
-            },
-            {
-              "id": "hub",
-              "text": "Hub",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "Hub handles users and single sign-on for JetBrains team tools like YouTrack."
-            },
-            {
-              "id": "kotlinnotebook",
-              "text": "Kotlin Notebook",
-              "aliases": [],
-              "tier": "senior",
-              "fact": "Kotlin Notebook runs Jupyter-style notebooks in Kotlin, right inside IntelliJ IDEA."
-            },
-            {
-              "id": "fleet",
-              "text": "Fleet",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Fleet was discontinued, and JetBrains Air was built on its foundations."
-            },
-            {
-              "id": "junie",
-              "text": "Junie",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Junie is JetBrains' AI coding agent."
-            },
-            {
-              "id": "writerside",
-              "text": "Writerside",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Writerside is JetBrains' tool for writing documentation."
-            },
-            {
-              "id": "dataspell",
-              "text": "DataSpell",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "DataSpell is the JetBrains IDE for data science and notebooks."
-            },
-            {
-              "id": "ktor",
-              "text": "Ktor",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains."
-            },
-            {
-              "id": "aqua",
-              "text": "Aqua",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Aqua was the JetBrains IDE for test automation."
-            },
-            {
-              "id": "kotlinmultiplatform",
-              "text": "Kotlin Multiplatform",
-              "aliases": [
-                "KMP"
-              ],
-              "tier": "staff",
-              "fact": "Kotlin Multiplatform shares business logic between Android, iOS and more."
-            },
-            {
-              "id": "upsource",
-              "text": "Upsource",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Upsource was the JetBrains code review tool; it has since been discontinued."
-            },
-            {
-              "id": "projector",
-              "text": "Projector",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Projector ran a JetBrains IDE on a server and showed it in your browser."
-            },
-            {
-              "id": "amper",
-              "text": "Amper",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Amper is an experimental JetBrains build tool with short, declarative project files."
-            },
-            {
-              "id": "kover",
-              "text": "Kover",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Kover measures code coverage for Kotlin projects."
-            },
-            {
-              "id": "dokka",
-              "text": "Dokka",
-              "aliases": [],
-              "tier": "staff",
-              "fact": "Dokka is the documentation engine for Kotlin, what Javadoc is for Java."
-            },
-            {
-              "id": "pycharmedu",
-              "text": "PyCharm Edu",
-              "aliases": [
-                "IntelliJ IDEA Edu",
-                "EduTools"
-              ],
-              "tier": "staff",
-              "fact": "PyCharm Edu turned the IDE into an interactive course for learning Python."
-            },
-            {
-              "id": "mps",
-              "text": "MPS",
-              "aliases": [
-                "Meta Programming System"
-              ],
-              "tier": "jetbrillion",
-              "fact": "MPS lets you design your own languages with a projectional editor."
-            },
-            {
-              "id": "datalore",
-              "text": "Datalore",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Datalore is JetBrains' collaborative data science notebook platform."
-            },
-            {
-              "id": "grazie",
-              "text": "Grazie",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Grazie checks grammar and spelling in your IDE, even in code comments."
-            },
-            {
-              "id": "jetbrainsair",
-              "text": "JetBrains Air",
-              "aliases": [
-                "Air"
-              ],
-              "tier": "jetbrillion",
-              "fact": "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋"
-            },
-            {
-              "id": "appcode",
-              "text": "AppCode",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023."
-            },
-            {
-              "id": "exposed",
-              "text": "Exposed",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Exposed is the Kotlin SQL library from JetBrains."
-            },
-            {
-              "id": "mellum",
-              "text": "Mellum",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Mellum is the JetBrains language model built just for code completion."
-            },
-            {
-              "id": "koog",
-              "text": "Koog",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Koog is the JetBrains framework for building AI agents in Kotlin."
-            },
-            {
-              "id": "codecanvas",
-              "text": "CodeCanvas",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "CodeCanvas is the JetBrains platform for cloud development environments."
-            },
-            {
-              "id": "ringui",
-              "text": "Ring UI",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Ring UI is the open-source React component library behind JetBrains web tools."
-            },
-            {
-              "id": "dotultimate",
-              "text": "dotUltimate",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "dotUltimate bundles ReSharper, Rider and the .NET profilers in one license."
-            },
-            {
-              "id": "resharperc++",
-              "text": "ReSharper C++",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "ReSharper C++ brings ReSharper's navigation and refactorings to C++ in Visual Studio."
-            },
-            {
-              "id": "bigdatatools",
-              "text": "Big Data Tools",
-              "aliases": [],
-              "tier": "jetbrillion",
-              "fact": "Big Data Tools lets you work with Spark, Kafka and cloud storage from the IDE."
-            }
-          ]
-        },
-        {
           "id": "data-structures",
-          "position": 2,
+          "position": 1,
           "category": "CS",
           "prompt": "Name a data structure",
           "ignorePrefixes": [],
@@ -1016,7 +582,7 @@
         },
         {
           "id": "git-commands",
-          "position": 3,
+          "position": 2,
           "category": "CS",
           "prompt": "Name a Git command",
           "ignorePrefixes": [
@@ -1569,7 +1135,7 @@
         },
         {
           "id": "math-constants",
-          "position": 4,
+          "position": 3,
           "category": "Maths",
           "prompt": "Name a famous mathematical constant or number",
           "ignorePrefixes": [],
@@ -1993,7 +1559,7 @@
         },
         {
           "id": "big-o",
-          "position": 5,
+          "position": 4,
           "category": "Maths",
           "prompt": "Name a time complexity class",
           "ignorePrefixes": [],
@@ -2363,7 +1929,7 @@
         },
         {
           "id": "ml-models",
-          "position": 6,
+          "position": 5,
           "category": "AI",
           "prompt": "Name a machine learning model or algorithm",
           "ignorePrefixes": [],
@@ -2979,6 +2545,440 @@
               "aliases": [],
               "tier": "jetbrillion",
               "fact": "RWKV is an RNN that trains in parallel like a transformer; its name is pronounced \"RwaKuv\"."
+            }
+          ]
+        },
+        {
+          "id": "jetbrains-products",
+          "position": 6,
+          "category": "CS",
+          "prompt": "Name a JetBrains product (IDE, tool or language)",
+          "ignorePrefixes": [],
+          "tip": "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings.",
+          "answers": [
+            {
+              "id": "intellijidea",
+              "text": "IntelliJ IDEA",
+              "aliases": [
+                "IntelliJ",
+                "IDEA",
+                "IntelliJ IDEA Ultimate",
+                "IntelliJ IDEA Community"
+              ],
+              "tier": "student",
+              "fact": "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform."
+            },
+            {
+              "id": "kotlin",
+              "text": "Kotlin",
+              "aliases": [],
+              "tier": "student",
+              "fact": "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island."
+            },
+            {
+              "id": "pycharm",
+              "text": "PyCharm",
+              "aliases": [
+                "PyCharm Community",
+                "PyCharm Professional"
+              ],
+              "tier": "intern",
+              "fact": "PyCharm is one of the most popular Python IDEs and has a free edition."
+            },
+            {
+              "id": "webstorm",
+              "text": "WebStorm",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Since 2024, WebStorm has been free for non-commercial use."
+            },
+            {
+              "id": "androidstudio",
+              "text": "Android Studio",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "Android Studio is Google's IDE, built on the IntelliJ Platform."
+            },
+            {
+              "id": "resharper",
+              "text": "ReSharper",
+              "aliases": [],
+              "tier": "intern",
+              "fact": "ReSharper, the JetBrains extension for .NET in Visual Studio, came out in 2004."
+            },
+            {
+              "id": "rider",
+              "text": "Rider",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "Rider puts ReSharper's .NET engine inside the IntelliJ Platform."
+            },
+            {
+              "id": "goland",
+              "text": "GoLand",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "GoLand's early-access codename was Gogland."
+            },
+            {
+              "id": "phpstorm",
+              "text": "PhpStorm",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "PhpStorm includes everything WebStorm does, plus PHP."
+            },
+            {
+              "id": "clion",
+              "text": "CLion",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "CLion is the JetBrains IDE for C and C++, with CMake support built in."
+            },
+            {
+              "id": "toolboxapp",
+              "text": "Toolbox App",
+              "aliases": [
+                "Toolbox"
+              ],
+              "tier": "junior",
+              "fact": "The Toolbox App installs and updates all your JetBrains IDEs from one place."
+            },
+            {
+              "id": "jetbrainsmono",
+              "text": "JetBrains Mono",
+              "aliases": [],
+              "tier": "junior",
+              "fact": "JetBrains Mono is a free, open-source font made for reading code, with ligatures."
+            },
+            {
+              "id": "jetbrainsaiassistant",
+              "text": "JetBrains AI Assistant",
+              "aliases": [
+                "AI Assistant"
+              ],
+              "tier": "junior",
+              "fact": "JetBrains AI Assistant brings completion, chat and refactoring help into the IDE."
+            },
+            {
+              "id": "datagrip",
+              "text": "DataGrip",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "DataGrip is the JetBrains IDE for databases and SQL."
+            },
+            {
+              "id": "rubymine",
+              "text": "RubyMine",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "RubyMine is the JetBrains IDE for Ruby and Rails."
+            },
+            {
+              "id": "rustrover",
+              "text": "RustRover",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "RustRover, the JetBrains IDE for Rust, was announced in 2023."
+            },
+            {
+              "id": "youtrack",
+              "text": "YouTrack",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "YouTrack is JetBrains' issue tracker and project management tool."
+            },
+            {
+              "id": "teamcity",
+              "text": "TeamCity",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "TeamCity is JetBrains' CI/CD server."
+            },
+            {
+              "id": "dotpeek",
+              "text": "dotPeek",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "dotPeek is a free .NET decompiler: it turns compiled assemblies back into C#."
+            },
+            {
+              "id": "ideavim",
+              "text": "IdeaVim",
+              "aliases": [],
+              "tier": "medior",
+              "fact": "IdeaVim brings Vim modes and keybindings to every JetBrains IDE."
+            },
+            {
+              "id": "jetbrainsacademy",
+              "text": "JetBrains Academy",
+              "aliases": [
+                "Hyperskill"
+              ],
+              "tier": "medior",
+              "fact": "JetBrains Academy teaches programming through hands-on projects."
+            },
+            {
+              "id": "qodana",
+              "text": "Qodana",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Qodana runs the JetBrains IDE inspections in your CI pipeline."
+            },
+            {
+              "id": "space",
+              "text": "Space",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Space was JetBrains' all-in-one platform for teams: Git hosting, CI, chats and docs."
+            },
+            {
+              "id": "codewithme",
+              "text": "Code With Me",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Code With Me lets you pair-program inside the IDE in real time."
+            },
+            {
+              "id": "gateway",
+              "text": "Gateway",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "JetBrains Gateway connects your IDE to a remote machine for remote development."
+            },
+            {
+              "id": "composemultiplatform",
+              "text": "Compose Multiplatform",
+              "aliases": [
+                "Compose for Desktop"
+              ],
+              "tier": "senior",
+              "fact": "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web."
+            },
+            {
+              "id": "dottrace",
+              "text": "dotTrace",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "dotTrace is the JetBrains performance profiler for .NET."
+            },
+            {
+              "id": "dotmemory",
+              "text": "dotMemory",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "dotMemory is the JetBrains memory profiler for .NET: it helps you find leaks."
+            },
+            {
+              "id": "dotcover",
+              "text": "dotCover",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "dotCover measures code coverage for .NET unit tests."
+            },
+            {
+              "id": "hub",
+              "text": "Hub",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Hub handles users and single sign-on for JetBrains team tools like YouTrack."
+            },
+            {
+              "id": "kotlinnotebook",
+              "text": "Kotlin Notebook",
+              "aliases": [],
+              "tier": "senior",
+              "fact": "Kotlin Notebook runs Jupyter-style notebooks in Kotlin, right inside IntelliJ IDEA."
+            },
+            {
+              "id": "fleet",
+              "text": "Fleet",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Fleet was discontinued, and JetBrains Air was built on its foundations."
+            },
+            {
+              "id": "junie",
+              "text": "Junie",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Junie is JetBrains' AI coding agent."
+            },
+            {
+              "id": "writerside",
+              "text": "Writerside",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Writerside is JetBrains' tool for writing documentation."
+            },
+            {
+              "id": "dataspell",
+              "text": "DataSpell",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "DataSpell is the JetBrains IDE for data science and notebooks."
+            },
+            {
+              "id": "ktor",
+              "text": "Ktor",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains."
+            },
+            {
+              "id": "aqua",
+              "text": "Aqua",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Aqua was the JetBrains IDE for test automation."
+            },
+            {
+              "id": "kotlinmultiplatform",
+              "text": "Kotlin Multiplatform",
+              "aliases": [
+                "KMP"
+              ],
+              "tier": "staff",
+              "fact": "Kotlin Multiplatform shares business logic between Android, iOS and more."
+            },
+            {
+              "id": "upsource",
+              "text": "Upsource",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Upsource was the JetBrains code review tool; it has since been discontinued."
+            },
+            {
+              "id": "projector",
+              "text": "Projector",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Projector ran a JetBrains IDE on a server and showed it in your browser."
+            },
+            {
+              "id": "amper",
+              "text": "Amper",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Amper is an experimental JetBrains build tool with short, declarative project files."
+            },
+            {
+              "id": "kover",
+              "text": "Kover",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Kover measures code coverage for Kotlin projects."
+            },
+            {
+              "id": "dokka",
+              "text": "Dokka",
+              "aliases": [],
+              "tier": "staff",
+              "fact": "Dokka is the documentation engine for Kotlin, what Javadoc is for Java."
+            },
+            {
+              "id": "pycharmedu",
+              "text": "PyCharm Edu",
+              "aliases": [
+                "IntelliJ IDEA Edu",
+                "EduTools"
+              ],
+              "tier": "staff",
+              "fact": "PyCharm Edu turned the IDE into an interactive course for learning Python."
+            },
+            {
+              "id": "mps",
+              "text": "MPS",
+              "aliases": [
+                "Meta Programming System"
+              ],
+              "tier": "jetbrillion",
+              "fact": "MPS lets you design your own languages with a projectional editor."
+            },
+            {
+              "id": "datalore",
+              "text": "Datalore",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Datalore is JetBrains' collaborative data science notebook platform."
+            },
+            {
+              "id": "grazie",
+              "text": "Grazie",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Grazie checks grammar and spelling in your IDE, even in code comments."
+            },
+            {
+              "id": "jetbrainsair",
+              "text": "JetBrains Air",
+              "aliases": [
+                "Air"
+              ],
+              "tier": "jetbrillion",
+              "fact": "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋"
+            },
+            {
+              "id": "appcode",
+              "text": "AppCode",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023."
+            },
+            {
+              "id": "exposed",
+              "text": "Exposed",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Exposed is the Kotlin SQL library from JetBrains."
+            },
+            {
+              "id": "mellum",
+              "text": "Mellum",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Mellum is the JetBrains language model built just for code completion."
+            },
+            {
+              "id": "koog",
+              "text": "Koog",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Koog is the JetBrains framework for building AI agents in Kotlin."
+            },
+            {
+              "id": "codecanvas",
+              "text": "CodeCanvas",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "CodeCanvas is the JetBrains platform for cloud development environments."
+            },
+            {
+              "id": "ringui",
+              "text": "Ring UI",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Ring UI is the open-source React component library behind JetBrains web tools."
+            },
+            {
+              "id": "dotultimate",
+              "text": "dotUltimate",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "dotUltimate bundles ReSharper, Rider and the .NET profilers in one license."
+            },
+            {
+              "id": "resharperc++",
+              "text": "ReSharper C++",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "ReSharper C++ brings ReSharper's navigation and refactorings to C++ in Visual Studio."
+            },
+            {
+              "id": "bigdatatools",
+              "text": "Big Data Tools",
+              "aliases": [],
+              "tier": "jetbrillion",
+              "fact": "Big Data Tools lets you work with Spark, Kafka and cloud storage from the IDE."
             }
           ]
         }

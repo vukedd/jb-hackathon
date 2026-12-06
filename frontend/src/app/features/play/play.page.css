@@ -36,6 +36,56 @@
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
+/* Last 10 s of the JetBrains question: a plane tows a "try JetBrains Air" banner across the screen
+   (right → left, twice in the 10 s), over the map and the question. */
+.flying-hint {
+  position: fixed;
+  top: 14%;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fly-by 5s linear infinite;
+  will-change: transform;
+}
+
+.flying-hint .plane {
+  font-size: 34px;
+  color: #FFFFFF;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.flying-hint .banner {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF318C, #7F52FF 55%, #21D789);
+  color: #FFFFFF;
+  font-size: 18px;
+  box-shadow: 0 8px 24px rgba(127, 82, 255, 0.45);
+}
+
+@keyframes fly-by {
+  from { transform: translate3d(100vw, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+@media (max-width: 639px) {
+  .flying-hint .plane { font-size: 26px; }
+  .flying-hint .banner { font-size: 14px; padding: 8px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-hint {
+    left: 50%;
+    animation: none;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* Phones: the map takes the height left over under the question, instead of
    a fixed 150px strip with empty space below the Submit button. The pane keeps
    its own height (and bottom padding) and scrolls only when the map is at its
