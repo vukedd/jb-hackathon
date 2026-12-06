@@ -3,68 +3,6 @@
 id: "2026-12-06"
 date: "2026-12-06"
 questions:
-  - id: "jetbrains-products"
-    category: "CS"
-    prompt: "Name a JetBrains product (IDE, tool or language)"
-    tip: "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings."
-    answers:
-      - { text: "IntelliJ IDEA", tier: "student", aliases: ["IntelliJ", "IDEA", "IntelliJ IDEA Ultimate", "IntelliJ IDEA Community"], fact: "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform." }
-      - { text: "Kotlin", tier: "student", fact: "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island." }
-      - { text: "PyCharm", tier: "intern", aliases: ["PyCharm Community", "PyCharm Professional"], fact: "PyCharm is one of the most popular Python IDEs and has a free edition." }
-      - { text: "WebStorm", tier: "intern", fact: "Since 2024, WebStorm has been free for non-commercial use." }
-      - { text: "Android Studio", tier: "intern", fact: "Android Studio is Google's IDE, built on the IntelliJ Platform." }
-      - { text: "ReSharper", tier: "intern", fact: "ReSharper, the JetBrains extension for .NET in Visual Studio, came out in 2004." }
-      - { text: "Rider", tier: "junior", fact: "Rider puts ReSharper's .NET engine inside the IntelliJ Platform." }
-      - { text: "GoLand", tier: "junior", fact: "GoLand's early-access codename was Gogland." }
-      - { text: "PhpStorm", tier: "junior", fact: "PhpStorm includes everything WebStorm does, plus PHP." }
-      - { text: "CLion", tier: "junior", fact: "CLion is the JetBrains IDE for C and C++, with CMake support built in." }
-      - { text: "Toolbox App", tier: "junior", aliases: ["Toolbox"], fact: "The Toolbox App installs and updates all your JetBrains IDEs from one place." }
-      - { text: "JetBrains Mono", tier: "junior", fact: "JetBrains Mono is a free, open-source font made for reading code, with ligatures." }
-      - { text: "JetBrains AI Assistant", tier: "junior", aliases: ["AI Assistant"], fact: "JetBrains AI Assistant brings completion, chat and refactoring help into the IDE." }
-      - { text: "DataGrip", tier: "medior", fact: "DataGrip is the JetBrains IDE for databases and SQL." }
-      - { text: "RubyMine", tier: "medior", fact: "RubyMine is the JetBrains IDE for Ruby and Rails." }
-      - { text: "RustRover", tier: "medior", fact: "RustRover, the JetBrains IDE for Rust, was announced in 2023." }
-      - { text: "YouTrack", tier: "medior", fact: "YouTrack is JetBrains' issue tracker and project management tool." }
-      - { text: "TeamCity", tier: "medior", fact: "TeamCity is JetBrains' CI/CD server." }
-      - { text: "dotPeek", tier: "medior", fact: "dotPeek is a free .NET decompiler: it turns compiled assemblies back into C#." }
-      - { text: "IdeaVim", tier: "medior", fact: "IdeaVim brings Vim modes and keybindings to every JetBrains IDE." }
-      - { text: "JetBrains Academy", tier: "medior", aliases: ["Hyperskill"], fact: "JetBrains Academy teaches programming through hands-on projects." }
-      - { text: "Qodana", tier: "senior", fact: "Qodana runs the JetBrains IDE inspections in your CI pipeline." }
-      - { text: "Space", tier: "senior", fact: "Space was JetBrains' all-in-one platform for teams: Git hosting, CI, chats and docs." }
-      - { text: "Code With Me", tier: "senior", fact: "Code With Me lets you pair-program inside the IDE in real time." }
-      - { text: "Gateway", tier: "senior", fact: "JetBrains Gateway connects your IDE to a remote machine for remote development." }
-      - { text: "Compose Multiplatform", tier: "senior", aliases: ["Compose for Desktop"], fact: "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web." }
-      - { text: "dotTrace", tier: "senior", fact: "dotTrace is the JetBrains performance profiler for .NET." }
-      - { text: "dotMemory", tier: "senior", fact: "dotMemory is the JetBrains memory profiler for .NET: it helps you find leaks." }
-      - { text: "dotCover", tier: "senior", fact: "dotCover measures code coverage for .NET unit tests." }
-      - { text: "Hub", tier: "senior", fact: "Hub handles users and single sign-on for JetBrains team tools like YouTrack." }
-      - { text: "Kotlin Notebook", tier: "senior", fact: "Kotlin Notebook runs Jupyter-style notebooks in Kotlin, right inside IntelliJ IDEA." }
-      - { text: "Fleet", tier: "staff", fact: "Fleet was discontinued, and JetBrains Air was built on its foundations." }
-      - { text: "Junie", tier: "staff", fact: "Junie is JetBrains' AI coding agent." }
-      - { text: "Writerside", tier: "staff", fact: "Writerside is JetBrains' tool for writing documentation." }
-      - { text: "DataSpell", tier: "staff", fact: "DataSpell is the JetBrains IDE for data science and notebooks." }
-      - { text: "Ktor", tier: "staff", fact: "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains." }
-      - { text: "Aqua", tier: "staff", fact: "Aqua was the JetBrains IDE for test automation." }
-      - { text: "Kotlin Multiplatform", tier: "staff", aliases: ["KMP"], fact: "Kotlin Multiplatform shares business logic between Android, iOS and more." }
-      - { text: "Upsource", tier: "staff", fact: "Upsource was the JetBrains code review tool; it has since been discontinued." }
-      - { text: "Projector", tier: "staff", fact: "Projector ran a JetBrains IDE on a server and showed it in your browser." }
-      - { text: "Amper", tier: "staff", fact: "Amper is an experimental JetBrains build tool with short, declarative project files." }
-      - { text: "Kover", tier: "staff", fact: "Kover measures code coverage for Kotlin projects." }
-      - { text: "Dokka", tier: "staff", fact: "Dokka is the documentation engine for Kotlin, what Javadoc is for Java." }
-      - { text: "PyCharm Edu", tier: "staff", aliases: ["IntelliJ IDEA Edu", "EduTools"], fact: "PyCharm Edu turned the IDE into an interactive course for learning Python." }
-      - { text: "MPS", tier: "jetbrillion", aliases: ["Meta Programming System"], fact: "MPS lets you design your own languages with a projectional editor." }
-      - { text: "Datalore", tier: "jetbrillion", fact: "Datalore is JetBrains' collaborative data science notebook platform." }
-      - { text: "Grazie", tier: "jetbrillion", fact: "Grazie checks grammar and spelling in your IDE, even in code comments." }
-      - { text: "JetBrains Air", tier: "jetbrillion", aliases: ["Air"], fact: "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋" }
-      - { text: "AppCode", tier: "jetbrillion", fact: "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023." }
-      - { text: "Exposed", tier: "jetbrillion", fact: "Exposed is the Kotlin SQL library from JetBrains." }
-      - { text: "Mellum", tier: "jetbrillion", fact: "Mellum is the JetBrains language model built just for code completion." }
-      - { text: "Koog", tier: "jetbrillion", fact: "Koog is the JetBrains framework for building AI agents in Kotlin." }
-      - { text: "CodeCanvas", tier: "jetbrillion", fact: "CodeCanvas is the JetBrains platform for cloud development environments." }
-      - { text: "Ring UI", tier: "jetbrillion", fact: "Ring UI is the open-source React component library behind JetBrains web tools." }
-      - { text: "dotUltimate", tier: "jetbrillion", fact: "dotUltimate bundles ReSharper, Rider and the .NET profilers in one license." }
-      - { text: "ReSharper C++", tier: "jetbrillion", fact: "ReSharper C++ brings ReSharper's navigation and refactorings to C++ in Visual Studio." }
-      - { text: "Big Data Tools", tier: "jetbrillion", fact: "Big Data Tools lets you work with Spark, Kafka and cloud storage from the IDE." }
   - id: "data-structures"
     category: "CS"
     prompt: "Name a data structure"
@@ -405,3 +343,65 @@ questions:
       - { text: "Deep belief network", tier: "jetbrillion", aliases: ["DBN"], fact: "A deep belief network is a stack of restricted Boltzmann machines, trained one layer at a time." }
       - { text: "Normalizing flow", tier: "jetbrillion", fact: "Normalizing flows turn simple noise into data through invertible steps, so likelihoods are exact." }
       - { text: "RWKV", tier: "jetbrillion", fact: "RWKV is an RNN that trains in parallel like a transformer; its name is pronounced \"RwaKuv\"." }
+  - id: "jetbrains-products"
+    category: "CS"
+    prompt: "Name a JetBrains product (IDE, tool or language)"
+    tip: "Press Shift twice in any JetBrains IDE: Search Everywhere finds files, actions and settings."
+    answers:
+      - { text: "IntelliJ IDEA", tier: "student", aliases: ["IntelliJ", "IDEA", "IntelliJ IDEA Ultimate", "IntelliJ IDEA Community"], fact: "IntelliJ IDEA came out in 2001; most other JetBrains IDEs are built on its platform." }
+      - { text: "Kotlin", tier: "student", fact: "Kotlin is named after Kotlin Island near St. Petersburg, just as Java is named after an island." }
+      - { text: "PyCharm", tier: "intern", aliases: ["PyCharm Community", "PyCharm Professional"], fact: "PyCharm is one of the most popular Python IDEs and has a free edition." }
+      - { text: "WebStorm", tier: "intern", fact: "Since 2024, WebStorm has been free for non-commercial use." }
+      - { text: "Android Studio", tier: "intern", fact: "Android Studio is Google's IDE, built on the IntelliJ Platform." }
+      - { text: "ReSharper", tier: "intern", fact: "ReSharper, the JetBrains extension for .NET in Visual Studio, came out in 2004." }
+      - { text: "Rider", tier: "junior", fact: "Rider puts ReSharper's .NET engine inside the IntelliJ Platform." }
+      - { text: "GoLand", tier: "junior", fact: "GoLand's early-access codename was Gogland." }
+      - { text: "PhpStorm", tier: "junior", fact: "PhpStorm includes everything WebStorm does, plus PHP." }
+      - { text: "CLion", tier: "junior", fact: "CLion is the JetBrains IDE for C and C++, with CMake support built in." }
+      - { text: "Toolbox App", tier: "junior", aliases: ["Toolbox"], fact: "The Toolbox App installs and updates all your JetBrains IDEs from one place." }
+      - { text: "JetBrains Mono", tier: "junior", fact: "JetBrains Mono is a free, open-source font made for reading code, with ligatures." }
+      - { text: "JetBrains AI Assistant", tier: "junior", aliases: ["AI Assistant"], fact: "JetBrains AI Assistant brings completion, chat and refactoring help into the IDE." }
+      - { text: "DataGrip", tier: "medior", fact: "DataGrip is the JetBrains IDE for databases and SQL." }
+      - { text: "RubyMine", tier: "medior", fact: "RubyMine is the JetBrains IDE for Ruby and Rails." }
+      - { text: "RustRover", tier: "medior", fact: "RustRover, the JetBrains IDE for Rust, was announced in 2023." }
+      - { text: "YouTrack", tier: "medior", fact: "YouTrack is JetBrains' issue tracker and project management tool." }
+      - { text: "TeamCity", tier: "medior", fact: "TeamCity is JetBrains' CI/CD server." }
+      - { text: "dotPeek", tier: "medior", fact: "dotPeek is a free .NET decompiler: it turns compiled assemblies back into C#." }
+      - { text: "IdeaVim", tier: "medior", fact: "IdeaVim brings Vim modes and keybindings to every JetBrains IDE." }
+      - { text: "JetBrains Academy", tier: "medior", aliases: ["Hyperskill"], fact: "JetBrains Academy teaches programming through hands-on projects." }
+      - { text: "Qodana", tier: "senior", fact: "Qodana runs the JetBrains IDE inspections in your CI pipeline." }
+      - { text: "Space", tier: "senior", fact: "Space was JetBrains' all-in-one platform for teams: Git hosting, CI, chats and docs." }
+      - { text: "Code With Me", tier: "senior", fact: "Code With Me lets you pair-program inside the IDE in real time." }
+      - { text: "Gateway", tier: "senior", fact: "JetBrains Gateway connects your IDE to a remote machine for remote development." }
+      - { text: "Compose Multiplatform", tier: "senior", aliases: ["Compose for Desktop"], fact: "Compose Multiplatform shares Kotlin UI code across Android, iOS, desktop and web." }
+      - { text: "dotTrace", tier: "senior", fact: "dotTrace is the JetBrains performance profiler for .NET." }
+      - { text: "dotMemory", tier: "senior", fact: "dotMemory is the JetBrains memory profiler for .NET: it helps you find leaks." }
+      - { text: "dotCover", tier: "senior", fact: "dotCover measures code coverage for .NET unit tests." }
+      - { text: "Hub", tier: "senior", fact: "Hub handles users and single sign-on for JetBrains team tools like YouTrack." }
+      - { text: "Kotlin Notebook", tier: "senior", fact: "Kotlin Notebook runs Jupyter-style notebooks in Kotlin, right inside IntelliJ IDEA." }
+      - { text: "Fleet", tier: "staff", fact: "Fleet was discontinued, and JetBrains Air was built on its foundations." }
+      - { text: "Junie", tier: "staff", fact: "Junie is JetBrains' AI coding agent." }
+      - { text: "Writerside", tier: "staff", fact: "Writerside is JetBrains' tool for writing documentation." }
+      - { text: "DataSpell", tier: "staff", fact: "DataSpell is the JetBrains IDE for data science and notebooks." }
+      - { text: "Ktor", tier: "staff", fact: "Ktor is a Kotlin framework for asynchronous servers and clients, made by JetBrains." }
+      - { text: "Aqua", tier: "staff", fact: "Aqua was the JetBrains IDE for test automation." }
+      - { text: "Kotlin Multiplatform", tier: "staff", aliases: ["KMP"], fact: "Kotlin Multiplatform shares business logic between Android, iOS and more." }
+      - { text: "Upsource", tier: "staff", fact: "Upsource was the JetBrains code review tool; it has since been discontinued." }
+      - { text: "Projector", tier: "staff", fact: "Projector ran a JetBrains IDE on a server and showed it in your browser." }
+      - { text: "Amper", tier: "staff", fact: "Amper is an experimental JetBrains build tool with short, declarative project files." }
+      - { text: "Kover", tier: "staff", fact: "Kover measures code coverage for Kotlin projects." }
+      - { text: "Dokka", tier: "staff", fact: "Dokka is the documentation engine for Kotlin, what Javadoc is for Java." }
+      - { text: "PyCharm Edu", tier: "staff", aliases: ["IntelliJ IDEA Edu", "EduTools"], fact: "PyCharm Edu turned the IDE into an interactive course for learning Python." }
+      - { text: "MPS", tier: "jetbrillion", aliases: ["Meta Programming System"], fact: "MPS lets you design your own languages with a projectional editor." }
+      - { text: "Datalore", tier: "jetbrillion", fact: "Datalore is JetBrains' collaborative data science notebook platform." }
+      - { text: "Grazie", tier: "jetbrillion", fact: "Grazie checks grammar and spelling in your IDE, even in code comments." }
+      - { text: "JetBrains Air", tier: "jetbrillion", aliases: ["Air"], fact: "JetBrains Air is JetBrains' platform for building software with AI agents. Hi! 👋" }
+      - { text: "AppCode", tier: "jetbrillion", fact: "AppCode was the JetBrains IDE for iOS and macOS; it was retired in 2023." }
+      - { text: "Exposed", tier: "jetbrillion", fact: "Exposed is the Kotlin SQL library from JetBrains." }
+      - { text: "Mellum", tier: "jetbrillion", fact: "Mellum is the JetBrains language model built just for code completion." }
+      - { text: "Koog", tier: "jetbrillion", fact: "Koog is the JetBrains framework for building AI agents in Kotlin." }
+      - { text: "CodeCanvas", tier: "jetbrillion", fact: "CodeCanvas is the JetBrains platform for cloud development environments." }
+      - { text: "Ring UI", tier: "jetbrillion", fact: "Ring UI is the open-source React component library behind JetBrains web tools." }
+      - { text: "dotUltimate", tier: "jetbrillion", fact: "dotUltimate bundles ReSharper, Rider and the .NET profilers in one license." }
+      - { text: "ReSharper C++", tier: "jetbrillion", fact: "ReSharper C++ brings ReSharper's navigation and refactorings to C++ in Visual Studio." }
+      - { text: "Big Data Tools", tier: "jetbrillion", fact: "Big Data Tools lets you work with Spark, Kafka and cloud storage from the IDE." }

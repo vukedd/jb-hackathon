@@ -79,7 +79,7 @@ For the booth with HTTPS, see `backend/deploy/docker-compose.yml` and `Caddyfile
 |------|---------|--------------------------|
 | Backend: vet + all tests | `cd backend; go vet ./...; go test ./...` | all pass |
 | Content validity | `cd backend; go run ./cmd/jetbrillion validate-content ../content` | 8 sets OK |
-| Frontend unit tests | `cd frontend; npm test` | 112/112 |
+| Frontend unit tests | `cd frontend; npm test` | 114/114 |
 | E2E with the mock and a fake API | `cd frontend; npm run e2e` (first time: `npx playwright install chromium`) | 3/3 |
 | E2E against the real Go server | `cd frontend; npm run e2e:api` | 1/1 |
 | API by hand | open `backend/requests.http`, pick the `dev` environment, Run All | |

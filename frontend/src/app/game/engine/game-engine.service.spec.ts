@@ -8,6 +8,7 @@ import {
   ANSWER_MS,
   CARD_MS,
   FACEPALM_MS,
+  HINT_AT_MS,
   INTRO_MS,
   READ_MS,
   RESOLVED_MS,
@@ -48,6 +49,12 @@ describe('GameEngine (FakeClock)', () => {
   });
 
   afterEach(() => engine.reset());
+
+  /** Today's set with the JetBrains question first (in the real order it is last). */
+  const jetbrainsFirst = () => {
+    const jb = set.questions.find((q) => q.id === 'jetbrains-products')!;
+    TestBed.inject(QuestionSetRepository).sets.set([{ ...set, questions: [jb, ...set.questions.filter((q) => q !== jb)] }]);
+  };
 
   /** intro → reading → answering for question 1. */
   const toAnswering = () => {
@@ -90,6 +97,24 @@ describe('GameEngine (FakeClock)', () => {
     expect(engine.kodeeState()).toBe('panicking');
   });
 
+  it('hint flies over in the last HINT_AT_MS of a question that has one (JetBrains → JetBrains Air)', () => {
+    jetbrainsFirst();
+    toAnswering();
+    clock.advance(ANSWER_MS - HINT_AT_MS - 16);
+    expect(engine.flyingHint()).toBeNull();
+    clock.advance(16);
+    expect(engine.flyingHint()).toBe('JetBrains Air');
+    expect(engine.submitGuess('Fleet')).toBe('accepted');
+    expect(engine.flyingHint()).toBeNull(); // gone once the question is answered
+  });
+
+  it('no hint on questions without one', () => {
+    toAnswering();
+    expect(set.questions[0].id).not.toBe('jetbrains-products');
+    clock.advance(ANSWER_MS - 1000);
+    expect(engine.flyingHint()).toBeNull();
+  });
+
   it('wrong guesses facepalm for FACEPALM_MS, keep the timer running and do not end the question', () => {
     toAnswering();
     expect(engine.submitGuess('Visual Studio')).toBe('wrong');
@@ -112,6 +137,7 @@ describe('GameEngine (FakeClock)', () => {
   });
 
   it('accepted answer: records tier, meters, timeMs and wrong guesses; Kodee climbs, then the card shows', () => {
+    jetbrainsFirst();
     toAnswering();
     engine.submitGuess('Eclipse');
     clock.advance(3000);

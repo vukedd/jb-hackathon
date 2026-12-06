@@ -58,6 +58,13 @@ export const requireUsername: CanActivateFn = () =>
         }
       </section>
 
+      @if (engine.flyingHint(); as hint) {
+        <div class="flying-hint" role="status">
+          <span class="plane" aria-hidden="true">✈</span>
+          <span class="banner">✦ Psst… try <strong>{{ hint }}</strong>!</span>
+        </div>
+      }
+
       <app-office-map
         class="side"
         follow

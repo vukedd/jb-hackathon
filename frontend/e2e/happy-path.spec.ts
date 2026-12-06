@@ -55,7 +55,7 @@ test('happy path', async ({ page }) => {
   await page.getByRole('button', { name: 'Send' }).click();
 
   // Then the results page, which thanks the player for the email.
-  await expect(page.locator('app-summary-view')).toContainText("We'll email you");
+  await expect(page.locator('app-summary-view')).toContainText("We'll stay in touch");
 
   // The results map (whole world) replays the trip: 2800 km from Belgrade, past Yerevan (2500), next Shanghai (3000).
   await expect(page.locator('app-summary-view app-office-map .caption')).toContainText('2800 km from Belgrade');

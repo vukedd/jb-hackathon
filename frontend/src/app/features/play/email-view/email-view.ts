@@ -34,15 +34,9 @@ const PRIZE_PLACES = 3;
         </div>
       }
 
-      <h2 class="heading">
-        @if (inPrizePlaces()) {
-          You're in the top 3: leave your email to get your prize!
-        } @else {
-          Stay in touch with us
-        }
-      </h2>
+      <h2 class="heading">Stay in touch with us</h2>
       <p class="hint">
-        Leave your email and we'll let you know if you win a JetBrains prize today.
+        Leave your email to stay in touch with JetBrains. If you make today's top 3, we'll also tell you about your prize.
       </p>
       <!-- Consent text placeholder for the real fair (plan Part 5: not in the demo). -->
 
@@ -100,10 +94,6 @@ export class EmailView implements OnInit {
     return view.rows.find((row) => row.highlight)?.rank ?? null;
   });
 
-  protected readonly inPrizePlaces = computed(() => {
-    const p = this.place();
-    return p !== null && p <= PRIZE_PLACES && (this.result()?.distance ?? 0) > 0;
-  });
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('emailInput');
 
   protected readonly email = signal('');

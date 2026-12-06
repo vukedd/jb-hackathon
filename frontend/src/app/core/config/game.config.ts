@@ -7,6 +7,15 @@ export const ANSWER_MS = 25000;
 export const NERVOUS_AT_MS = 15000;
 export const PANIC_AT_MS = 5000;
 export const FACEPALM_MS = 900;
+/** Client only: a hint flies over the screen when this much answering time is left (questions in QUESTION_HINTS). */
+export const HINT_AT_MS = 10000;
+/**
+ * Client only: question id → hint text. The JetBrains question (last in the game) hints at
+ * JetBrains Air, a One in a JetBrillion answer: the booth's finale.
+ */
+export const QUESTION_HINTS: Readonly<Record<string, string>> = {
+  'jetbrains-products': 'JetBrains Air',
+};
 /** Pause after a timeout (the card shows straight away). An accepted answer pauses climbMsFor(km) + CARD_MS. */
 export const RESOLVED_MS = 7000; // room to read the JetBrains Air fact; tap skips
 export const IDLE_RESET_MS = 45000;

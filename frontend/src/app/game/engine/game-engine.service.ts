@@ -5,10 +5,12 @@ import {
   ANSWER_MS,
   CARD_MS,
   FACEPALM_MS,
+  HINT_AT_MS,
   INTRO_MS,
   NERVOUS_AT_MS,
   PANIC_AT_MS,
   QUESTIONS_PER_SESSION,
+  QUESTION_HINTS,
   READ_MS,
   RESOLVED_MS,
   climbMsFor,
@@ -89,6 +91,12 @@ export class GameEngine implements OnDestroy {
   readonly remainingMs = computed(() => {
     const d = this.deadline();
     return d === null ? 0 : Math.max(0, d - this.now());
+  });
+  /** The hint that flies over the screen in the last HINT_AT_MS of answering, if this question has one. */
+  readonly flyingHint = computed(() => {
+    const q = this.currentQuestion();
+    if (!q || this.phase() !== 'answering' || this.remainingMs() > HINT_AT_MS) return null;
+    return QUESTION_HINTS[q.id] ?? null;
   });
   readonly phaseTotalMs = computed(() => {
     const d = this.deadline();
