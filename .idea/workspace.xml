@@ -5,20 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a545f274-da8f-494f-87d1-8de301fc9f51" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/audio/sound-effects.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/audio/sound-effects.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/config/game.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/config/game.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/leaderboard/leaderboard.repository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/leaderboard/leaderboard.repository.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/game/scoring/overtakes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/shared/ladder/ladder.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="GOROOT" url="file:///usr/lib/go-1.26" />
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
@@ -81,10 +75,10 @@
       <entry key="W1" value="12.999957254904091" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3N4ZntipzU60mbBWtvEOhsBV9XL" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -96,7 +90,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "fix/logo-colors",
+    "git-widget-placeholder": "main",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "/home/vukasin/jb-hackathon",
     "node.js.detected.package.eslint": "true",
