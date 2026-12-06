@@ -95,10 +95,11 @@
   color: #8C8F97;
 }
 
+/* Every answer in a neat table: level · answer · km, the columns line up across rows. */
 .all {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 4px 0;
   margin: 6px 0 4px;
   padding: 8px;
   list-style: none;
@@ -110,9 +111,10 @@
 
 .all li {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 8px;
+  column-gap: 10px;
   padding: 3px 4px;
   border-radius: 4px;
 }
@@ -125,7 +127,8 @@
 
 .ans-text {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  line-height: 1.35;
   color: #DFE1E5;
 }
 
@@ -153,8 +156,28 @@
   color: #8C8F97;
 }
 
+/* The player's answer: level badge, the answer, its km. Wraps as whole pieces, never mid-word. */
 .a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
   color: var(--accent);
+}
+
+.a .badge {
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+.a-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.a-km {
+  white-space: nowrap;
+  color: #8C8F97;
 }
 
 .badge {
@@ -259,4 +282,15 @@
   .stack {
     max-width: none;
   }
+}
+
+.thanks {
+  margin: 0;
+  color: #28C840;
+  font-size: 14px;
+}
+
+.play-again {
+  min-height: 56px;
+  font-size: 16px;
 }

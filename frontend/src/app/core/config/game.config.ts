@@ -9,7 +9,6 @@ export const PANIC_AT_MS = 5000;
 export const FACEPALM_MS = 900;
 /** Pause after a timeout (the card shows straight away). An accepted answer pauses climbMsFor(km) + CARD_MS. */
 export const RESOLVED_MS = 7000; // room to read the JetBrains Air fact; tap skips
-export const THANK_YOU_MS = 4000;
 export const IDLE_RESET_MS = 45000;
 export const PREFETCH_DAYS = 3;
 export const SYNC_INTERVAL_MS = 60000;

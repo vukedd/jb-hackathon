@@ -50,13 +50,16 @@ export class QuestionView {
     return { result, tier: tierInfo(result.tier, this.content.tiers()) };
   });
 
-  /** Offices Kodee reached with this answer ("📍 Kodee reached Munich"). */
-  protected readonly newOffices = computed(() => {
+  /**
+   * The furthest office Kodee reached with this answer ("📍 Kodee reached Berlin"). When one answer
+   * passes several offices, only the last one is shown.
+   */
+  protected readonly reachedOffice = computed(() => {
     const r = this.engine.lastResult();
-    if (!r?.meters) return [];
+    if (!r?.meters) return null;
     const to = this.engine.totalDistance();
     const from = to - r.meters;
-    return OFFICES.filter((o) => o.km > from && o.km <= to);
+    return OFFICES.filter((o) => o.km > from && o.km <= to).at(-1) ?? null;
   });
 
   /**

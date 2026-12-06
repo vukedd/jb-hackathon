@@ -1,5 +1,4 @@
 import { Component, OnInit, computed, inject } from '@angular/core';
-import { SoundEffectsService } from '../../../core/audio/sound-effects.service';
 import { QuestionSetRepository } from '../../../core/content/question-set.repository';
 import { LeaderboardRepository } from '../../../core/leaderboard/leaderboard.repository';
 import { GameEngine } from '../../../game/engine/game-engine.service';
@@ -21,7 +20,6 @@ export class SummaryView implements OnInit {
   protected readonly engine = inject(GameEngine);
   private readonly content = inject(QuestionSetRepository);
   private readonly leaderboard = inject(LeaderboardRepository);
-  private readonly sound = inject(SoundEffectsService);
 
   protected readonly result = computed(() => this.engine.finalResult());
   protected readonly answered = computed(() => this.result()?.answers.filter((a) => a.answerId).length ?? 0);
@@ -63,7 +61,6 @@ export class SummaryView implements OnInit {
   });
 
   ngOnInit(): void {
-    this.sound.finished();
     const r = this.result();
     if (r) void this.leaderboard.refresh(r.setDate);
   }

@@ -1,6 +1,9 @@
 @if (result(); as r) {
   <div class="stack">
     <p class="eyebrow">// run complete · {{ r.username }}</p>
+    @if (engine.emailSent()) {
+      <p class="thanks" role="status">✔ Thanks! We'll email you if you win a prize.</p>
+    }
     <h1 class="level" [style.color]="level().accent">{{ level().badge }} {{ level().label }}</h1>
 
     <dl class="stats">
@@ -24,7 +27,8 @@
               @if (row.info; as info) {
                 <span class="a" [style.--accent]="info.accent">
                   <span class="badge">{{ info.badge }} {{ info.label }}</span>
-                  {{ row.answerText }} · +{{ row.meters }} km
+                  <span class="a-text">{{ row.answerText }}</span>
+                  <span class="a-km">+{{ row.meters }} km</span>
                 </span>
               } @else {
                 <span class="a none">— time's up · 0 km</span>
@@ -34,7 +38,7 @@
             <ul class="all" [attr.aria-label]="'All answers: ' + row.prompt">
               @for (ans of row.all; track ans.id) {
                 <li [class.mine]="ans.mine" [style.--accent]="ans.info.accent">
-                  <span class="badge">{{ ans.info.badge }} {{ ans.info.label }}</span>
+                  <span class="badge" [title]="ans.info.label">{{ ans.info.badge }}</span>
                   <span class="ans-text">{{ ans.text }}@if (ans.mine) { <em>· you</em> }</span>
                   <span class="ans-km">+{{ ans.info.meters }} km</span>
                 </li>
@@ -84,6 +88,6 @@
       </a>
     </div>
 
-    <button type="button" class="btn btn-primary" (click)="engine.continueToEmail()">Continue →</button>
+    <button type="button" class="btn btn-primary play-again" (click)="engine.playAgain()">Done · next player ✈</button>
   </div>
 }

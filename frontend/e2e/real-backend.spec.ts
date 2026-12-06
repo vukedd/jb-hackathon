@@ -21,11 +21,11 @@ test('full game, email: the real server scores and stores it', async ({ page, re
     await page.getByRole('dialog').click();
   }
 
-  await expect(page.locator('.stats dd').first()).toHaveText('2100 km');
-  await page.getByRole('button', { name: /Continue/ }).click();
   await expect(page.getByLabel('Email address')).toBeFocused();
   await page.keyboard.type('e2e-real@example.com');
   await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.locator('.stats dd').first()).toHaveText('2100 km');
+  await page.getByRole('button', { name: /next player/ }).click();
   await expect(page).toHaveURL(/\/$/, { timeout: 10_000 });
 
   // The server re-scored the run (it never trusts the client's total) and lists it.
