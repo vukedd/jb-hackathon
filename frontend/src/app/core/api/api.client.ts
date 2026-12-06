@@ -71,6 +71,16 @@ export class ApiClient {
     });
   }
 
+  /** False when someone already played under this name that day (names compared by usernameKey). */
+  usernameAvailable(name: string, date: string): Promise<boolean> {
+    return this.call(async () => {
+      const res = await firstValueFrom(
+        this.http.get<{ available: boolean }>('/api/v1/usernames/available', { params: { name, date } }),
+      );
+      return res.available;
+    });
+  }
+
   getLeaderboard(date: string, limit: number): Promise<LeaderboardResponse> {
     return this.call(() =>
       firstValueFrom(

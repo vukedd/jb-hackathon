@@ -156,6 +156,7 @@ export class GameEngine implements OnDestroy {
     this.results.set([]);
     this.finalResult.set(null);
     this.username.set(username);
+    this.player.rememberPlayed(set.date, username);
     this.sessionId.set(randomUuid());
     this.startedAt = new Date(this.clock.wallNow()).toISOString();
     this.resetQuestionState();

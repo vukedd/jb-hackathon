@@ -243,7 +243,15 @@ Responses: `204 No Content`; `404` if the session is not stored yet (the client 
 }
 ```
 
-Order: `distance DESC, finishedAt ASC`. **Emails are never returned by any public endpoint.** `id` is included so the client can remove duplicates when merging local results.
+Order: `distance DESC, finishedAt ASC`, **one entry per username** (its best run; names compared by the username key below). **Emails are never returned by any public endpoint.** `id` is included so the client can remove duplicates when merging local results.
+
+### 1.7a `GET /api/v1/usernames/available?name=andrija1&date=2026-12-10`
+
+Usernames are unique per day. Returns `{ "available": false }` when someone already played under that name that day, else `{ "available": true }`. `date` defaults to today; a missing or blank `name` (reason `required`) or an invalid `date` (reason `invalid_date`) returns `400 validation_failed`.
+
+**Username key** (server `session.UsernameKey`, client `usernameKey()` in `username-rules.ts`): NFKD, drop combining marks, lowercase, keep only letters (any script) and digits. So `Andrija 1`, `andrija1` and `ANDRIJA-1` are one player; Cyrillic names stay distinct.
+
+Client: the name screen checks this device's cached board, then asks the server (2.5 s timeout). A name this device already played under today may be reused (the leaderboard keeps the best run). Offline or on a server error the name is allowed, so offline play keeps working; submissions are never rejected for a taken name.
 
 ### 1.8 Answer normalization (both sides must match exactly)
 
@@ -291,7 +299,7 @@ The shared test vectors live in `contract/normalize_cases.json`. **Both the Go a
 ```
 jb-hackathon/                    ← repository root
 ├── JETBRILLION_PLAN.md          ← this file
-├── README.md                    ← status, how to run and test, open issues
+├── README.md                    ← status, how to run and test
 ├── contract/
 │   ├── normalize_cases.json     ← shared normalization test vectors (hand-maintained)
 │   ├── username_blocklist.json  ← shared username blocklist (§2.6)

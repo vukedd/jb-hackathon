@@ -44,4 +44,27 @@ describe('mergeLeaderboard (plan §3.9)', () => {
     expect(view.rows.map((r) => r.id)).toEqual(['a']);
     expect(view.outsideRow?.distance).toBe(100);
   });
+
+  it('one row per username (its best run), names compared like the server', () => {
+    const view = mergeLeaderboard(
+      [e('a1', 900, '2026-12-10T09:00:00Z', 'andrija1'), e('b', 800, '2026-12-10T09:00:00Z', 'bo')],
+      [e('a2', 1200, '2026-12-10T09:10:00Z', 'Andrija 1')],
+      null,
+      5,
+    );
+    expect(view.rows.map((r) => [r.id, r.rank])).toEqual([
+      ['a2', 1],
+      ['b', 2],
+    ]);
+  });
+
+  it("highlights the player's best row even when the current run is worse", () => {
+    const current = e('now', 300, '2026-12-10T10:00:00Z', 'andrija1');
+    const view = mergeLeaderboard([e('best', 1200, '2026-12-10T09:00:00Z', 'andrija1'), e('b', 800)], [], current, 5);
+    expect(view.rows.map((r) => [r.id, r.highlight])).toEqual([
+      ['best', true],
+      ['b', false],
+    ]);
+    expect(view.outsideRow).toBeNull();
+  });
 });

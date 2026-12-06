@@ -29,6 +29,8 @@ export const FUZZY_MIN_LENGTH = 4;
 export const USERNAME_MIN = 2;
 export const USERNAME_MAX = 16;
 export const TIMEZONE = 'Europe/Belgrade';
+/** The public https address players open from the QR code (offline mode needs https). */
+export const DEFAULT_JOIN_URL = 'https://jb-hackathon.onrender.com';
 
 /** Client-only presentation timings. */
 export const INTRO_MS = 2000;

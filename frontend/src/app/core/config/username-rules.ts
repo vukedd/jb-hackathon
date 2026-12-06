@@ -26,3 +26,16 @@ export function validateUsername(raw: string): string | null {
   if (USERNAME_BLOCKLIST.some((bad) => key.includes(bad))) return 'Please pick another name.';
   return null;
 }
+
+/**
+ * How two usernames are compared for uniqueness (same rule as the server's session.UsernameKey):
+ * NFKD, accents dropped, lowercase, only letters (any script) and digits kept. "Andrija 1",
+ * "andrija1" and "ANDRIJA-1" are one player; Cyrillic names stay distinct.
+ */
+export function usernameKey(raw: string): string {
+  return raw
+    .normalize('NFKD')
+    .replace(/\p{Mn}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{Nd}]/gu, '');
+}

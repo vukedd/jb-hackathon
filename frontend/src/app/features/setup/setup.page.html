@@ -16,6 +16,22 @@
           (input)="serverUrl.set(value($event))"
         />
       </label>
+      <label>
+        <span>QR link <small>(blank = {{ settings.joinLink() }})</small></span>
+        <input
+          class="input"
+          type="url"
+          placeholder="https://jb-hackathon.onrender.com"
+          autocomplete="off"
+          spellcheck="false"
+          [value]="joinUrl()"
+          (input)="joinUrl.set(value($event))"
+        />
+      </label>
+      <div class="qr-preview">
+        <app-join-qr [url]="joinUrl() || null" />
+        <a class="btn btn-secondary" routerLink="/join">Open the "scan to play" screen</a>
+      </div>
       <div class="actions">
         <button type="submit" class="btn btn-primary" [disabled]="busy()">Save &amp; sync</button>
         <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="testConnection()">Test connection</button>

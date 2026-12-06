@@ -1,6 +1,7 @@
 import type { Routes } from '@angular/router';
 import { LeaderboardPage } from './features/leaderboard/leaderboard.page';
 import { Home } from './features/home/home';
+import { JoinPage } from './features/join/join.page';
 import { PlayPage, requireUsername } from './features/play/play.page';
 import { SetupPage } from './features/setup/setup.page';
 import { Username } from './features/username/username';
@@ -12,5 +13,6 @@ export const routes: Routes = [
   { path: 'username', component: Username, title: 'JetBrillion · Player' },
   { path: 'play', component: PlayPage, canActivate: [requireUsername], title: 'JetBrillion · Trip' },
   { path: 'setup', component: SetupPage, title: 'JetBrillion · Setup' },
+  { path: 'join', component: JoinPage, title: 'JetBrillion · Scan to play' },
   { path: '**', redirectTo: '' },
 ];
