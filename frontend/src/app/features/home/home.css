@@ -178,7 +178,10 @@
     position: relative;
     inset: auto;
     width: 100%;
-    height: 150px;
+    /* The map takes all the height the text does not need, so there is no empty space at the bottom. */
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 150px;
     border-bottom: 1px solid #393B40;
   }
 
@@ -186,8 +189,9 @@
     position: static;
     z-index: auto;
     display: block;
+    flex: 0 0 auto;
     height: auto;
-    padding: 20px 16px 28px;
+    padding: 24px 16px 32px;
     background: none;
     text-shadow: none;
     pointer-events: auto;
@@ -196,5 +200,10 @@
   .stack {
     gap: 18px;
     margin: 0 auto;
+  }
+
+  /* Dev-only design controls: not on phones. */
+  .controls {
+    display: none;
   }
 }

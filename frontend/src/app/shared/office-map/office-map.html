@@ -67,7 +67,7 @@
   @if (kodeeAt(); as k) {
     <div class="kodee" [class.at-office]="k.atOffice" [style.left.%]="k.left" [style.top.%]="k.top" [style.--kodee-size.px]="kodeeSize()">
       <app-kodee [state]="kodeeState()" />
-      @if (me()!.username) {
+      @if (me()!.username && !world()) {
         <span class="me-label">{{ me()!.username }}</span>
       }
     </div>
@@ -79,13 +79,6 @@
       <span class="hud-office">📍 {{ l.reached.city }}</span>
       @if (l.next; as n) {
         <span class="hud-line">next office: {{ n.city }} in {{ (n.km - shownKm()).toFixed(0) }} km</span>
-      }
-      @if (nextRival(); as r) {
-        @if (r.username) {
-          <span class="hud-line rival">↑ {{ r.username }} in {{ r.gap }} km</span>
-        } @else {
-          <span class="hud-line lead">★ furthest today</span>
-        }
       }
     </div>
   }

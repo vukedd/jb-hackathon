@@ -247,15 +247,9 @@ text {
   :host(.side) .hud-line {
     display: none;
   }
-
-  :host(.side) .hud-line.rival,
-  :host(.side) .hud-line.lead {
-    display: inline;
-    flex-basis: auto;
-  }
 }
 
-/* Follow-mode HUD: km, last office, next office, next player. */
+/* Follow-mode HUD: km, last office, next office. */
 .hud {
   position: absolute;
   top: 8px;
@@ -285,14 +279,6 @@ text {
 .hud-line {
   flex-basis: 100%;
   color: #BCBEC4;
-}
-
-.hud-line.rival {
-  color: #FDB60D;
-}
-
-.hud-line.lead {
-  color: #28C840;
 }
 
 .me-label {

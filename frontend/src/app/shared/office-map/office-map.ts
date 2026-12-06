@@ -354,16 +354,6 @@ export class OfficeMap {
           .map((p) => ({ ...p, near: legAt(p.meters).reached.city })),
   );
 
-  /** Follow mode: the next player ahead of Kodee ("↑ ana_dev in 120 km"). */
-  protected readonly nextRival = computed(() => {
-    if (!this.me()) return null;
-    const km = this.targetKm();
-    const ahead = this.players().filter((r) => r.meters >= km);
-    if (!ahead.length) return this.players().length ? { username: null, gap: 0, rank: 1 } : null;
-    const next = ahead.reduce((a, b) => (b.meters < a.meters ? b : a));
-    return { username: next.username, gap: next.meters - km, rank: ahead.length + 1 };
-  });
-
   /** Players whose pins would overlap are merged: "ana_dev +2". */
   protected readonly pins = computed<Pin[]>(() => {
     const u = this.officeUnit(); // player labels shrink with the zoom like office names
